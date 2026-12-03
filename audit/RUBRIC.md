@@ -37,12 +37,12 @@ The matrix shows grades 0 and 1 with one symbol. A grade of 0 describes the mate
 
 1. Code that explicitly implements a convention counts as a statement about that processing step.
 2. A numeric storage type, a file syntax, or a reader's data type supports an inference about storage. It does not state how readings were acquired or reported.
-3. A scalar antenna specification, such as a gain, a beamwidth, or an array geometry, is a partial statement of the responses. A pattern measured on another unit of the same model, or linked from another testbed's page, does not identify the measured unit.
+3. A stated gain or beamwidth of the measuring antenna, or a pattern printed in the release's own material, is a partial statement of the responses. An element count or an array geometry alone is not, because it gives no beam's response. A pattern measured on another unit of the same model, or linked from another testbed's page, does not identify the measured unit.
 4. The order of columns in a file does not establish the order of acquisition. A frame rate or a frame time stamp does not give the timing of the beams inside the frame.
 5. An explicit invalid-value convention alone is a partial statement of the report format, with the scenes it covers recorded.
 6. A best-beam label defined as the maximum of the stored vector describes that vector. It does not state that the beam strongest before encoding can still be identified.
 7. A public scalar, table, or formula must itself give the entry. Naming a gated parameter file in public code does not disclose its content.
-8. Where two public sources disagree, the entry is open and the datasheet records both.
+8. Where two public sources give incompatible accounts of one entry, for example simultaneous against sequential transmission, the entry is open and the datasheet records both. An offset applied by a plotting script is recorded in the datasheet and does not by itself open the entry.
 9. Each required entry is counted once, and only with direct support. Inferred entries, unresolved links, and examples that do not cover the release are not counted.
 10. For an entry that was not found, the evidence table names the nearest relevant public source and the entry left open. Maintainers know their releases best, and a grade changes as soon as a maintainer points to the statement.
 
@@ -67,6 +67,6 @@ No entry states all six items in full, and none states more than two. In the mer
 |---|---:|---:|---|
 | DeepSense-V2V, beam index map | 2 | 3 | Whether a stated left-to-right order over an approximate sector stands in for a pointing angle per beam |
 | DeepSense-V2V, value units and reference | 2 | 3 | Whether "squared baseband amplitude, not calibrated to watts" states a reference |
-| DeepSense Testbed 1 and Yokohama 24 GHz, measured responses | 3 | 2 | Whether naming the testbed or the sounder identifies the unit, or a serial identity and calibration per scene are required |
+| DeepSense Testbed 1 and Yokohama 24 GHz, measured responses | 3 | 2 | Whether naming the testbed or the sounder identifies the unit, or a serial identity and calibration per scene are required. For Testbed 1 also whether the readme's grid of 0 to 180 degrees stands when the release's plotting script shifts it by 4 degrees (rule 8) |
 
 Under any combination of these readings, five or six entries state the index map in full, five or six the units, and between none and two the measured responses; no entry states the report format or the scene-to-unit map in full, and none states all six items.

@@ -125,7 +125,7 @@ Arms of the checks and of the remaining files:
 | File | What was varied or measured | Receivers | Use in the article |
 |---|---|---|---|
 | `A1.csv` | Selectors and injected record errors on all scene groups and single scenes; probe counts 2, 4, 8, 16 | Testbed 1 | Headline gains; cost of errors; Table 1 (responses); Figs. 3(a), 4(a), 5(a) |
-| `A2.csv` | Accuracy metrics; extra measurements after the first decision; 5, 6, 8 probes | Testbed 1 | Four probes with the record against six with the probe rule |
+| `A2.csv` | Accuracy metrics; extra measurements after the first decision; 5, 6, 8 probes | Testbed 1 | Probe-budget paragraph (extra measurements) |
 | `A3.csv` | Gain by tercile of sweep dynamic range; loss against a smoothed reference | Testbed 1 | Not used in the article |
 | `B1.csv` | Record selector with 0 to 800 local sweeps per scene against learners trained on local sweeps only | Testbed 1 | Local-sweeps paragraph; Fig. 4; lesson 4 |
 | `B2.csv` | Learners trained on measured sweeps of other scenes of the same unit | Testbed 1 | Loss of the lookup trained on other scenes; Fig. 4(b), dotted line; lesson 4 |
@@ -133,7 +133,7 @@ Arms of the checks and of the remaining files:
 | `COMMON.csv` | `STRONG`, `PUB`, `NOM45` at four probes, five metrics | Testbed 1 | Same values as the headline rows of `A1.csv` |
 | `D1.csv` | Detection of index and unit errors with the transmitter's bearing known, by number of sweeps | Testbed 1; V2V front panel; Scenario 41 panels | Sweeps that reveal errors; Fig. 2 |
 | `D2.csv` | Detection without positions: candidate tables against measured sweeps; 2 dB grid check | Testbed 1 | Sweeps that reveal errors; Fig. 2 |
-| `D3.csv` | Verdicts of the record check in `checkers/verify_record` by true state and number of sweeps | Testbed 1; V2V front panel; Scenario 41 panels | Twenty-sweep results; one-sided check; abstract |
+| `D3.csv` | Verdicts of the record check in `checkers/verify_record` by true state and number of sweeps | Testbed 1; V2V front panel; Scenario 41 panels | Twenty-sweep results; one-sided check |
 | `G1.csv` | Ten injected errors at 2, 4, 8 probes; per-receiver losses and costs; summaries across receivers | 12 receivers of five collections, plus Testbed 1 on all eleven scenes | Table 1 cost column; Fig. 5(b); 12-receiver section; lesson 1; abstract |
 | `G1_per_receiver_wide.csv` | One row per receiver with the four-probe points and intervals of `G1.csv` (own header) | Same | Fig. 5(b) |
 | `G1x.csv` | Further rows of the same experiment: table sizes, shifted probes, differences to `STRONG`, counts by collection, choice among five candidate conventions | Same 12 receivers | Counts by collection; receivers where an error puts the lookup behind the probe rule |
@@ -141,7 +141,7 @@ Arms of the checks and of the remaining files:
 | `S3.csv` | Record selector, idealized array, and reversed order on all points and by route | Yokohama receive rings, 58.32 and 24.15 GHz | Open challenges (Yokohama receive ring) |
 | `S4.csv` | Correlations between average sweep shapes: file against measured, scene against scene, panel against panel | Testbed 1 and other DeepSense receivers | Lesson 4 |
 | `S4_scenes.csv` | Per-scene table of the eleven Testbed 1 scenes (own header) | Testbed 1 | Setup |
-| `S5.csv` | Selectors trained on pooled measured sweeps of other receivers, with stored, mapped, or scrambled column order | Nine DeepSense receivers | Not used in the article |
+| `S5.csv` | Selectors trained on pooled measured sweeps of other receivers, with stored, mapped, or scrambled column order | Nine DeepSense receivers | Local-sweeps paragraph (pooled sweeps of other receivers) |
 | `T1.csv` | Response descriptions from the idealized array up to the full published responses | Testbed 1 | Beam-shape paragraph |
 | `T2.csv` | Coarser forms of the responses: angular step, clipping, rounding, rank, lobes (five table seeds) | Testbed 1 | 1 dB steps and record size |
 | `T2_absolute_db.csv`, `T2_three_seed.csv` | Mean loss of the `T2.csv` arms; the same analysis with three table seeds | Testbed 1 | Not used in the article |
@@ -154,7 +154,7 @@ Arms of the checks and of the remaining files:
 | `V48.csv` | Independent recomputation of `B2.csv`, with learners that leave out a whole site | Testbed 1 | Not used in the article |
 | `V49.csv` | Independent recomputation of `G1.csv` at four probes, with six resampling seeds | Same 12 receivers | Not used in the article |
 | `X01.csv` | Four-probe layouts: 14 evenly spaced offsets, 200 random, named layouts; layout ranking; random-probe reference | Testbed 1 and other receivers | Median gain over the 14 placements; Fig. 5(a) |
-| `X02.csv` | Generator and lookup settings changed one at a time and together; replay on the fitting split | Testbed 1 | Setup (19 alternative values; two combined runs) |
+| `X02.csv` | Generator and lookup settings changed one at a time and together; replay on the fitting split | Testbed 1 | Setup (19 alternative values; two combined runs; edge beams admitted) |
 | `X03.csv` | Responses estimated from sweeps with positions; comparison of scene groups | Testbed 1; V2V front panel | Not used in the article |
 | `X04.csv` | Probe timing and probe record: scoring on the next frame, delayed decisions, shifted or reordered probes | Testbed 1; Scenario 41 front panel; V2V front panel | Swapped and stale probe readings; next-frame share; Fig. 3(a) |
 | `X05.csv` | Public chamber pattern sets of one router model compared sector by sector | Talon AD7200 patterns; MERL | Not used in the article |
@@ -162,7 +162,7 @@ Arms of the checks and of the remaining files:
 | `X07.csv` | Detection of a wrong record from the probe readings and the chosen beam alone | DeepSense receivers | Not used in the article |
 | `X08.csv` | Visibility of errors under other priors and distances; loss floor with two equally likely numbering conventions | Testbed 1 | Not used in the article |
 | `X09.csv` | Randomized textbook arrays against the published responses | Testbed 1 | Not used in the article |
-| `X10.csv` | Beam order checked against the transmitter's bearing on 39 receiver-and-scene units | DeepSense receivers | Not used in the article |
+| `X10.csv` | Beam order checked against the transmitter's bearing on 39 receiver-and-scene units | DeepSense receivers | 12-receiver section (20 units) |
 | `X11.csv` | Yokohama additions: synthetic mirror test, noise-floor source, transmit ring, sample-size planning | Yokohama rings | Not used in the article |
 | `X13.csv` | Readings of the response file (as stored, squared, fitted exponent); jitter and training length chosen on the fitting split | Testbed 1 | Not used in the article |
 | `X14.csv` | Where to spend extra measurements after the first decision | Testbed 1 | Not used in the article |

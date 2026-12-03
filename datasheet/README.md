@@ -6,7 +6,7 @@ A radio datasheet is a JSON file with one block per item of the radio record. Ea
 |---|---|
 | `release`, `radio_units` | The release and the radio units behind it: role, carrier, array, codebook |
 | `index_map` | Which file column or array index holds which beam; the index base; where each beam points; offsets between panels or bands |
-| `units_reference` | Quantity, scale, and reference of the stored values; invalid-value codes; the convention of the response file |
+| `units_reference` | Quantity, scale, and reference of the stored values; the convention of the response file. The block also holds the invalid-value codes, which the audit grades with the report format |
 | `probe_set_order_timing` | Beams measured per sample, their order, dwell or sweep duration, the time field |
 | `report_format` | Quantization step, range or clipping, encoding, whether the strongest beam stays identifiable |
 | `scene_unit_map` | For each scene, scenario or session: the unit, its calibration identifier or date, its firmware or configuration |

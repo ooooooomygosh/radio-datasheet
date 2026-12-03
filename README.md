@@ -11,9 +11,9 @@ Browse the datasheets: <https://wireless-dataset-atlas.vercel.app/en/radio/>
 | Tier | Item | A full statement gives |
 |---|---|---|
 | 0 | Beam index map | which file column holds which beam, the index base, where each beam points |
-| 0 | Value units and reference | quantity, linear or dB scale, reference level, invalid-value codes |
+| 0 | Value units and reference | quantity, linear or dB scale, reference level |
 | 0 | Probe set, order, and timing | beams measured per sample, their order, dwell or time stamps |
-| 0 | Report format | quantization or encoding, clipping, whether the strongest beam stays identifiable |
+| 0 | Report format | quantization or encoding, clipping, invalid-value codes, whether the beam strongest before encoding stays identifiable |
 | 0 | Scene-to-unit map | the radio unit behind each scene and its calibration state |
 | 1 | Measured per-beam responses | every swept beam's response over angle, from the unit that took the sweeps |
 
@@ -97,4 +97,4 @@ See [`CITATION.cff`](CITATION.cff). The accompanying article, *Record the Radio,
 
 ## License
 
-Code is under the [MIT License](LICENSE). Datasheets, audit tables, and result tables are under [CC BY 4.0](LICENSE-DATA.md). Quotations remain the work of the cited releases, and no third-party measurement data are redistributed here; see [`NOTICE.md`](NOTICE.md).
+Code is under the [MIT License](LICENSE). Datasheets, audit tables, and result tables are under [CC BY 4.0](LICENSE-DATA.md). The cited sources remain the work of their authors, and no third-party measurement data are redistributed here; see [`NOTICE.md`](NOTICE.md).

@@ -2,7 +2,7 @@
 """Grade a filled radio datasheet (JSON) on the six items of the radio record.
 
 Grades: 3 = stated in full, 2 = stated in part, 1 = inferred by the auditor,
-0 = not stated. "In full" means every required entry of the item is filled and
+0 = not found in the material read. "In full" means every required entry of the item is filled and
 a source is given; "in part" means at least one required entry is filled. An
 item marked in the `inferred` block is capped at 1. An item may be marked not
 applicable (NA) under the two exemptions of audit/RUBRIC.md.

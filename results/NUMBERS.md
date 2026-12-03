@@ -19,7 +19,8 @@ How to read a row:
 | Two swapped probe readings, median over 12 receivers | 1.1 dB | `results/G1.csv` | `4 / midpoint / PROBE_SWAP@stat=median / LOCAL_TRUE / ALLRX / cost_db` |
 | Record selector gain over the strongest probe, seven main scenes, no local sweeps | 1.08 dB | `results/A1.csv` | `4 / anchor / PUB / STRONG / DS7 / gain_db` |
 | Same gain over all eleven scenes | 0.54 dB | `results/A1.csv` | `4 / anchor / PUB / STRONG / ALL11 / gain_db` |
-| Share of draws of 20 sweeps at known positions in which a reversed index is flagged | twenty sweeps (flagged in 99.96 percent of draws) | `results/D3.csv` | `receiver=TB1 · 0 / scattered / REV / inconsistent / DS7 / share · local_sweeps=20` |
+| Receivers; hardware families (64-beam DeepSense arrays, 36-beam routers); collections | 12; two; five | `results/G1.csv` | rows with `note.in_primary_cohort` true: distinct `receiver`; `dataset` with `n_beams`; `note.collection` |
+| The seven scenes with the most data: every main scene holds more sweeps than any of the four others (fewest 909 fitting and 268 evaluation sweeps, against at most 530 and 226) | seven | `results/S4_scenes.csv` | columns `group`, `n_frame_fit`, `n_frame_eval` |
 | Releases audited; none with all six items in full | 15; none | `audit/grades.csv` | 15 rows; no row has grade 3 in all six item columns |
 
 ## Audit and Table 1 matrix
@@ -27,14 +28,14 @@ How to read a row:
 | Quantity | Value as reported | File | Row key or DERIVED key |
 |---|---|---|---|
 | Releases in the audit; month the sources were read | 15; December 2026 | `audit/grades.csv`, `audit/RUBRIC.md` | 15 rows; "Scope" paragraph |
-| Marks of the matrix on which the two passes agree; marks settled by rereading | 80 of 90; ten | `audit/grades.csv`, `CHANGELOG.md` | the six item columns against the same file in version 1.0.0 of the repository, compared as full (3), part (2), or open (0 or 1); `CHANGELOG.md` lists the ten cells |
+| Marks of the matrix changed by the second pass; of them, marks moved to a lower grade | ten of 90; nine | `CHANGELOG.md`, `audit/grades.csv` | table of the ten cells under version 1.1.0 (nine lower, one higher: `usc_beam_pair_iq_60` / `probe_set_order_timing`); the six item columns against the same file in version 1.0.0 |
 | Grades with cited sources | each of 90 | `audit/evidence.csv`, `audit/sources.csv` | 90 rows with `sources` filled; `audit/sources.csv` gives a URL and a locator for every release and item |
 | Releases stating each item in full: index map, units, probe record, report format, scene-to-unit map, responses | 5, 5, 2, 0, 0, 2 | `audit/grades.csv` | count of grade 3 in columns `index_map`, `units_reference`, `probe_set_order_timing`, `report_format`, `scene_unit_map`, `responses` |
 | Most items any release states in full | two | `audit/grades.csv` | rows `yokohama_24`, `mmwave_radio_slam`, `usc_beam_pair_iq_60`, `wicon_28ghz`, `wicon_29ghz` (two grades of 3 each); no row has more |
 | Releases with measured responses in full | Testbed 1, Yokohama 24 GHz | `audit/grades.csv` | rows with `responses` = 3 |
 | Yokohama 60 GHz: one response array stored for two pairs of transmit panels (grade 2) | two pairs | `datasheets/yokohama_60.json`, `audit/evidence.csv` | field `responses.shared_templates`; row `yokohama_60` / `responses`, column `documented` |
 | Releases graded from documentation, papers, and public code; why their data files were not read | Beam map, USC IQ, Radio SLAM, FLASH; subscription, login, refused link | `audit/grades.csv`, `audit/RUBRIC.md` | column `graded_from`; "Access" paragraph |
-| Releases that tie each scene to a beam or gain calibration | none | `audit/evidence.csv` | 15 rows with `item` = scene_unit_map: grade 2 in each, and `open` names the calibration in each |
+| Releases that describe the radio setup behind their scenes; releases that tie each scene to a beam or gain calibration | every release; none | `audit/evidence.csv` | 15 rows with `item` = scene_unit_map: grade 2 in each; `documented` gives the setup and `open` names the calibration in each |
 | Marks of the Table 1 matrix | full, part, open circle | `audit/grades.csv` | grade 3, grade 2, grade 0 or 1; all 90 marks and the six in-full counts |
 | Testbed 1 pages for Scenarios 1 to 9: a time of day per sweep; no capture date | as stated | `audit/evidence.csv`, `results/S4_scenes.csv` | rows `deep_sense_tb1` / `probe_set_order_timing` (`documented`) and `scene_unit_map` (`open`); columns `date_first`, `date_last` (all "unknown") |
 
@@ -57,7 +58,8 @@ How to read a row:
 | Array elements and codebook size of the Testbed 1 receiver | 16; 64 | `datasheets/deep_sense_tb1.json` | fields `radio_units[0].array.elements`, `radio_units[0].codebook.n_beams` |
 | Main scenes and the four other scenes | Scenarios 1 to 5, 8, 9; 6, 7, 12, 15 | `results/S4_scenes.csv` | column `group` (DS7, NEW4) |
 | Evaluation frames in the main scenes and in the other four | 4,290; 620 | `results/S4_scenes.csv` | sum of `n_frame_eval` by `group`; also `n_frame` of DS7 and NEW4 rows in `results/A1.csv` |
-| Share of evaluation frames whose best beam is an edge beam | never (0) | `results/A1.csv` | `4 / anchor / EDGE_ANY_POOLED / – / DS7, NEW4, ALL11 / share` |
+| Peak of the published response of edge beam 63 and of edge beam 0, relative to the highest peak in the file | 9 and 11 dB lower | `results/DERIVED.json` | `p0_edge63_peak_db_re_file_max`, `p0_edge0_peak_db_re_file_max` |
+| Gain with the two edge beams admitted, against the gain without them (both 1.0780 dB on the main scenes; cost of admitting them 0.0000 dB) | unchanged | `results/X02.csv`, `results/A1.csv` | `4 / anchor / PUB@actions=0-63 / STRONG / DS7 / gain_db · note.endpoint=mean_loss_db`; `4 / anchor / PUB_FULL_ACTION / PUB / DS7, ALL11 / cost_db · note.endpoint=mean_loss_db` |
 | Synthetic sweeps in the lookup table; neighbors per decision | 2 million; 256 | `bench/configs/anchor.json` | fields `table_rows`, `neighbors` |
 | Generator and lookup settings changed one at a time and alternative values tried | six; 19 | `results/X02.csv` | `4 / anchor / PUB@<setting>=<value> / STRONG / DS7 / gain_db · note.endpoint=mean_loss_db` with setting in `floor_mean_db`, `floor_spread_db`, `jitter_db`, `neighbors`, `table_rows`, `actions` |
 | Smallest and largest gain over the probe rule among those 19 runs, main scenes | 0.52 to 1.15 dB | `results/DERIVED.json` | `x02_ds7_gain_one_at_a_time_min_db`, `x02_ds7_gain_one_at_a_time_max_db` |
@@ -108,6 +110,7 @@ How to read a row:
 | Share of draws of 20 sweeps that flag two swapped blocks | every draw | `results/D3.csv` | `receiver=TB1 · 0 / scattered / SWAP16 / inconsistent / DS7 / share · local_sweeps=20` |
 | Share of draws of 20 sweeps that flag a correct record | 1.1 percent | `results/D3.csv` | `receiver=TB1 · 0 / scattered / TRUE / inconsistent / DS7 / share · local_sweeps=20` |
 | Share of draws in which a correct record is returned as consistent, at 5 to 100 sweeps; share returned as undecided at 20 sweeps | does not certify (0; 0.989) | `results/D3.csv` | `receiver=TB1 · 0 / scattered / TRUE / consistent / DS7 / share · local_sweeps=5 … 100`; `TRUE / cannot_tell` with `local_sweeps=20` |
+| Sweeps on which the thresholds of the record check were set: the fitting split of the seven main scenes | the testbed's own sweeps (12,603) | `results/D3.csv` | `note.reference_sweeps_by_scene` of the rows above |
 | Mean step in pointing angle between neighboring interior beams | 1.4 degrees | `results/V46.csv` | `0 / scattered / D1_UNIT_READING / – / DS7 / share`, `note.adjacent_steps_deg.mean_interior` |
 
 ## Value of a correct record (Testbed 1, four probes)
@@ -129,6 +132,7 @@ How to read a row:
 | Local sweeps per scene a network needs to match the record selector with 20 local sweeps | 171 | `results/B1.csv` | `4 / anchor / PUB_FIT / LOCAL_TF / DS7 / equiv_local_sweeps · local_sweeps=20` |
 | Same for a lookup | 220 | `results/B1.csv` | `4 / anchor / PUB_FIT / M1_KNN / DS7 / equiv_local_sweeps · local_sweeps=20` |
 | Mean loss of a lookup trained on the measured sweeps of the six other main scenes | 1.45 dB | `results/B2.csv` | `4 / anchor / LOSO_KNN / – / DS7 / mean_loss_db` |
+| Lookup trained on the pooled sweeps of the eight other 64-beam DeepSense receivers, columns as stored, against the probe rule on the main scenes of Testbed 1 (the gain is negative) | 0.39 dB behind | `results/S5.csv` | `receiver=TB1 · 4 / anchor / POOL_MAP / STRONG / eval / gain_db` |
 | Textbook lobes with each beam's published peak angle, gain, and width against the probe rule, no local sweeps (the gain is negative) | 0.91 dB behind | `results/T1.csv` | `4 / anchor / PEAK_GAIN_W / STRONG / DS7 / gain_db` |
 
 ## Probe budget (Testbed 1)
@@ -137,7 +141,11 @@ How to read a row:
 |---|---|---|---|
 | Spacing of four evenly spaced probes in beamwidths | more than two (2.27) | `results/earlier/E3.csv` | `receiver=TB1 · 4 / anchor / STRONG / – / DS7 / spacing_beamwidths` |
 | Spacing of 16 probes in beamwidths | half a beamwidth (0.51) | `results/earlier/E3.csv` | `receiver=TB1 · 16 / center / STRONG / – / DS7 / spacing_beamwidths` |
-| Four probes with the record against six probes with the probe rule, main scenes | equal within the 0.15 dB band (difference −0.00 dB, interval −0.11 to 0.11) | `results/A2.csv` | `4 / anchor / PUB / STRONG@K=6 / DS7 / gain_db` |
+| Gain over the probe rule of measuring two more beams, at the midpoints of the gaps beside the strongest probe, main scenes | 1.43 dB | `results/A2.csv` | `6 / anchor / STRONG_MID@r=2 / STRONG / DS7 / gain_db` |
+| One extra measurement: record selector with its best predicted beam measured, against the best refinement without a record, main scenes | 0.63 dB | `results/A2.csv` | `5 / anchor / PUB_TOP@r=1 / STRONG_DIR@r=1 / DS7 / gain_db` |
+| Same, all eleven scenes | 0.36 dB | `results/A2.csv` | `5 / anchor / PUB_TOP@r=1 / STRONG_DIR@r=1 / ALL11 / gain_db` |
+| Two extra measurements: same comparison against the best refinement without a record, main scenes | 0.23 dB | `results/A2.csv` | `6 / anchor / PUB_TOP@r=2 / STRONG_MID@r=2 / DS7 / gain_db` |
+| Same, all eleven scenes (interval −0.08 to 0.04) | ties (−0.02 dB) | `results/A2.csv` | `6 / anchor / PUB_TOP@r=2 / STRONG_MID@r=2 / ALL11 / gain_db` |
 | Loss of the probe rule at 16 probes, main scenes | 0.31 dB | `results/A1.csv` | `16 / center / STRONG / – / DS7 / mean_loss_db` |
 | Gain of the record selector at 16 probes | 0.07 dB | `results/A1.csv` | `16 / center / PUB / STRONG / DS7 / gain_db` |
 | Median gain over the 14 evenly spaced placements of four probes, main scenes | 0.72 dB | `results/X01.csv` | `receiver=TB1 · 4 / offset / PUB / STRONG / DS7 / mean_gain_median_db` |
@@ -162,6 +170,7 @@ How to read a row:
 | Collections in which every receiver clears 0.15 dB, reversed index | four of five | `results/G1x.csv` | `4 / midpoint / REV@stat=all_in_collection / – / ALLRX / count` |
 | Same, swapped probe readings | four of five | `results/G1x.csv` | `4 / midpoint / PROBE_SWAP@stat=all_in_collection / – / ALLRX / count` |
 | Same, swapped blocks | three of five | `results/G1x.csv` | `4 / midpoint / SWAPQ@stat=all_in_collection / – / ALLRX / count` |
+| DeepSense receiver-and-scene units in which the stored beam order could be tested against the bearing; all agree with it (39 units examined, 19 without a verdict) | 20 | `results/X10.csv` | `receiver=all_releases · 0 / audit / VERDICT_CONSISTENT, VERDICT_CANNOT_TELL / – / all_units / count`; per unit: `0 / full_fold / STATED / – / <scene> / verdict` (1 agrees, 0 no verdict) |
 
 ## Lessons
 
@@ -186,9 +195,10 @@ How to read a row:
 | Share of the gain over the idealized array kept by responses stored in 1 dB steps | nine tenths or more (0.99) | `results/T2.csv` | `4 / anchor / PUB@quant_db=1 / NOM45 / DS7 / gain_kept` |
 | Size of the 64-beam response record in 1 dB steps | 3.9 kB (3,893 bytes) | `results/T2.csv` | `note.bytes` of the same row |
 | Filled datasheets | 15 | `datasheets/` | 15 JSON files |
-| Directional tensors per band in the Yokohama release | 92 | `results/S3.csv`, `datasheets/yokohama_24.json` | `note.points_in_release_band` in every row; the text "92 tensors per band" |
+| Points per band in the Yokohama release; points scored (three routes) | 92; 63 | `results/S3.csv` | `note.points_in_release_band` in every row; `note.n_eval_points` of the `Y_all` rows |
 | Yokohama receive ring at 24 GHz: gain of the selector built from the published responses over the probe rule (interval 0.14 to 1.69) | 1.06 dB | `results/S3.csv` | `receiver=Y24-rx-ring · 4 / ring / PUB / STRONG / Y_all / gain_db` |
 | Same for a nominal pattern in place of the published responses | does as well (1.27 dB) | `results/S3.csv` | `receiver=Y24-rx-ring · 4 / ring / NOM45 / STRONG / Y_all / gain_db` |
+| Gain at 24 GHz by route (4.31, −0.13, −1.01 dB) | one of three routes carries the gain | `results/S3.csv` | `receiver=Y24-rx-ring · 4 / ring / PUB / STRONG / Y_all@route=WP, Y_all@route=NTTCom_S, Y_all@route=Yuraku / gain_db` |
 | Yokohama receive ring at 60 GHz (58.32 GHz in the table): gain of the same selector and its interval | nothing (−0.04 dB, −0.26 to 0.12) | `results/S3.csv` | `receiver=Y60-rx-ring · 4 / ring / PUB / STRONG / Y_all / gain_db` |
 
 ## Figures
