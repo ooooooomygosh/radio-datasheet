@@ -136,7 +136,7 @@ Arms of the checks and of the remaining files:
 | `D3.csv` | Verdicts of the record check in `checkers/verify_record` by true state and number of sweeps | Testbed 1; V2V front panel; Scenario 41 panels | Twenty-sweep results; abstract |
 | `G1.csv` | Ten injected errors at 2, 4, 8 probes; per-receiver losses and costs; summaries across receivers | 12 receivers of five collections, plus Testbed 1 on all eleven scenes | Table 1 cost column; Fig. 5(b); 12-receiver section; lesson 1; abstract |
 | `G1_per_receiver_wide.csv` | One row per receiver with the four-probe points and intervals of `G1.csv` (own header) | Same | Fig. 5(b) |
-| `G1x.csv` | Further rows of the same experiment: table sizes, shifted probes, differences to `STRONG`, counts by collection, choice among five candidate conventions | Same 12 receivers | Counts by collection; worse-than-probe-rule counts; open challenges |
+| `G1x.csv` | Further rows of the same experiment: table sizes, shifted probes, differences to `STRONG`, counts by collection, choice among five candidate conventions | Same 12 receivers | Counts by collection; receivers where an error puts the lookup behind the probe rule; open challenges |
 | `S2.csv` | Column-to-sector maps inferred from local sweeps; selectors rendered from public chamber patterns of the router model | Three MERL access points | Lesson 3 |
 | `S3.csv` | Record selector, idealized array, and reversed order on all points and by route | Yokohama receive rings, 58.32 and 24.15 GHz | Points per band (setup) |
 | `S4.csv` | Correlations between average sweep shapes: file against measured, scene against scene, panel against panel | Testbed 1 and other DeepSense receivers | Lesson 4 |
@@ -162,7 +162,7 @@ Arms of the checks and of the remaining files:
 | `X07.csv` | Detection of a wrong record from the probe readings and the chosen beam alone | DeepSense receivers | Not used in the article |
 | `X08.csv` | Visibility of errors under other priors and distances; loss floor with two equally likely numbering conventions | Testbed 1 | Lesson 1 |
 | `X09.csv` | Randomized textbook arrays against the published responses | Testbed 1 | Not used in the article |
-| `X10.csv` | Beam order checked against the transmitter's bearing on 39 receiver-and-scene units | DeepSense receivers | 12-receiver section (20 units) |
+| `X10.csv` | Beam order checked against the transmitter's bearing on 39 receiver-and-scene units | DeepSense receivers | 12-receiver section (20 of 39 units) |
 | `X11.csv` | Yokohama additions: synthetic mirror test, noise-floor source, transmit ring, sample-size planning | Yokohama rings | Not used in the article |
 | `X13.csv` | Readings of the response file (as stored, squared, fitted exponent); jitter and training length chosen on the fitting split | Testbed 1 | Not used in the article |
 | `X14.csv` | Where to spend extra measurements after the first decision | Testbed 1 | Not used in the article |
@@ -174,7 +174,7 @@ The folder `earlier/` holds two tables of an earlier run under their original na
 
 | File | What was measured | Receivers | Use in the article |
 |---|---|---|---|
-| `earlier/E3.csv` | Loss of the probe rule, gain of a lookup trained on local sweeps, and probe spacing in beamwidths, at 1 to 16 probes | 26 receivers at 24 to 63 GHz | Probe spacing; Fig. 5(a) top axis; lesson 2 |
+| `earlier/E3.csv` | Loss of the probe rule, gain of a lookup trained on local sweeps, and probe spacing in beamwidths, at 1 to 16 probes | 26 receivers at 24 to 63 GHz | Probe spacing; Fig. 5(a) top axis; carrier frequencies of the 13 receivers; lesson 2 |
 | `earlier/E9.csv` | Five paired differences on passes over the seven main scenes that were held out and scored once | Testbed 1 | Held-out gain and costs; Fig. 3(a), circles |
 
 The six files in [`../bench/results/`](../bench/results/) are older aggregate tables with a shorter header of 14 columns. They have no `dataset`, band, support, `note`, or digest columns, and `endpoint` and `energy_distance` are columns of their own.
