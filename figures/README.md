@@ -14,7 +14,7 @@ Redraw all three from the repository root:
     python3 figures/fig3.py && python3 figures/fig4.py && python3 figures/fig5.py
 
 Each script writes a PDF and a 600 dpi PNG to `figures/out/`. `figstyle.py` holds the shared style and the
-table reader. `results/earlier/` holds two aggregate tables of an earlier run under their original names.
+table reader. `results/README.md` lists the tables and their columns.
 
 The files in `out/` were drawn with Python 3.12.3, matplotlib 3.10.3 and NumPy 2.3.1, with Arial installed.
 Without Arial, matplotlib falls back to another sans-serif face and a text-overlap check may stop a run.

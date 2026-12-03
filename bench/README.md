@@ -41,7 +41,7 @@ If a copy of the evaluation-only cache already exists, use its directory as the 
 | `score.py` | Scores those native integer actions against the best of all 64 measured columns. |
 | `configs/` | Renderer, lookup, reference, response registration, release identity and cache defaults. Native actions are 1–62 inclusive. |
 | `splits/` | Public row IDs, roles (0 fit, 1 evaluation) and capture-segment labels for all eleven study scenes. The headline uses seven evaluation splits. |
-| `results/` | Aggregate results of earlier runs that the figure scripts in `../figures/` read. |
+| `results/` | The table of mean loss at 2 to 16 probes that `../figures/fig5.py` reads. |
 | `layout_reference/`, `monitor/` | Exact random-layout reference and online monitoring. Each directory has a README. |
 | `../checkers/` | Record check against measured sweeps and loader test vectors. |
 

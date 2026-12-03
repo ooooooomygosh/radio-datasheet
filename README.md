@@ -34,7 +34,7 @@ Tier 0 holds conventions that are known when the data are recorded and take no n
 
 ● stated in full · ◐ stated in part · ○ not stated, or inferred by the auditors. Read from public material in December 2026. Beam map, USC IQ, Radio SLAM, and FLASH were graded from documentation, papers, and public code; their data files sit behind a subscription, a login, or a link that refused access.
 
-Every one of the 90 grades cites its sources, each with a URL and the place inside it (page, section, code lines, or archive member), in [`audit/evidence.csv`](audit/evidence.csv) and [`audit/sources.csv`](audit/sources.csv); the rules are in [`audit/RUBRIC.md`](audit/RUBRIC.md). The grades were assigned in two passes over the sources, and the second pass changed ten of the 90 marks ([`CHANGELOG.md`](CHANGELOG.md)). No release states all six items in full, and none states more than two. The sheets await review by the releases' maintainers: if a grade misreads your release, or the item is documented where we did not look, [open an issue](../../issues/new/choose) and the sheet will be corrected.
+Every one of the 90 grades cites its sources, each with a URL and the place inside it (page, section, code lines, or archive member), in [`audit/evidence.csv`](audit/evidence.csv) and [`audit/sources.csv`](audit/sources.csv); the rules are in [`audit/RUBRIC.md`](audit/RUBRIC.md). No release states all six items in full, and none states more than two. The sheets await review by the releases' maintainers: if a grade misreads your release, or the item is documented where we did not look, [open an issue](../../issues/new/choose) and the sheet will be corrected.
 
 ## What errors in the record cost
 
@@ -49,7 +49,7 @@ Each error below was injected alone on 12 receivers from five public collections
 | Power read as amplitude | 0.45 dB | 0.03 to 1.14 dB | 7 of 12 |
 | 2 dB report steps, strongest beam unnamed | 0.25 dB | −0.23 to 0.98 dB | 6 of 12 |
 
-Source: [`results/G1.csv`](results/G1.csv), one row per receiver in [`results/G1_per_receiver_wide.csv`](results/G1_per_receiver_wide.csv). The receivers are those on which four probes leave more than 1 dB of headroom; panels of one collection share an environment.
+Source: [`results/G1.csv`](results/G1.csv), one row per receiver in [`results/G1_per_receiver_wide.csv`](results/G1_per_receiver_wide.csv). The receivers are those on which four probes leave more than 1 dB of headroom.
 
 On DeepSense 6G Testbed 1, the one audited release that pairs measured responses with thousands of full sweeps, a selector built from a correct record and no local sweeps gains 1.08 dB over the strongest probe on the seven main scenes and 0.54 dB over all eleven ([`bench/`](bench/) reproduces the seven-scene result from the public release).
 
@@ -78,7 +78,7 @@ On DeepSense 6G Testbed 1, the one audited release that pairs measured responses
 | [`audit/`](audit/) | Rubric, the grade matrix, the evidence table, the cited sources |
 | [`checkers/`](checkers/) | Record check against measured sweeps; loader test vectors |
 | [`bench/`](bench/) | Reproduces the seven-scene Testbed 1 result from the public DeepSense files |
-| [`results/`](results/) | Long-form result tables behind every reported number |
+| [`results/`](results/) | Result tables behind the article's figures and reported numbers |
 | [`figures/`](figures/) | Scripts that draw the result figures from `results/` |
 
 ## Run the checks

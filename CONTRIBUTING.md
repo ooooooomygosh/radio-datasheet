@@ -2,7 +2,7 @@
 
 ## Correct a datasheet or contest a grade
 
-Open a "Correct a datasheet" issue and give the release, the item, and the place where the entry is documented (URL and page, section, line or file field). A correction changes three files together: `datasheets/<release>.json`, the row of `audit/evidence.csv`, and the card in `audit/source_cards/`; `audit/grades.csv` follows from the checker. `python3 tools/check_audit.py` must pass, and the change is recorded in `CHANGELOG.md` with its date and source.
+Open a "Correct a datasheet" issue and give the release, the item, and the place where the entry is documented (URL and page, section, line or file field). A correction changes three files together: `datasheets/<release>.json`, the row of `audit/evidence.csv`, and the rows of `audit/sources.csv`; `audit/grades.csv` follows from the checker. `python3 tools/check_audit.py` must pass, and the change is recorded in `CHANGELOG.md` with its date and source.
 
 ## Add a release
 

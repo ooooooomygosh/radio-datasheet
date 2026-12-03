@@ -7,7 +7,6 @@ The unit of the audit is one release entry and one item of the radio record. A g
 - **Release entries.** Public measured millimeter-wave releases that store a reading for every swept beam or beam pair, or raw I/Q records indexed by beam. Fifteen entries meet this rule. The Yokohama release counts once per band and the WiCON traces once per archive; the two carriers of the USC recordings share one record and one entry.
 - **Material.** First-hand material only: release pages, bundled documentation and code, file fields where the files are open, and the publishers' own papers and repositories. Read in December 2026.
 - **Access.** Eleven entries were graded with their files open. Four were graded from documentation, papers, and public code: the data files of the Indoor 60 GHz Channel Map and of the USC recordings need an IEEE DataPort subscription, those of the Radio SLAM set need a free DataPort login, and both archive links of FLASH returned HTTP 403 to an anonymous request. Each datasheet states in its first line what was read.
-- **Two passes.** Every cell was graded twice. The second pass reread each source, changed ten of the 90 marks of the published matrix, and is the version shown here. [`CHANGELOG.md`](../CHANGELOG.md) lists the ten cells.
 
 ## Required entries
 
@@ -60,13 +59,3 @@ Counts are reported for grade 3 ("in full") and for grades 2 or 3 ("at least in 
 | Measured per-beam responses | 2 | 9 | 1 |
 
 No entry states all six items in full, and none states more than two. In the merged count a pair counts only when both members state the item in full.
-
-## Where a second reading is defensible
-
-| Entry, item | Published | Other reading | What decides it |
-|---|---:|---:|---|
-| DeepSense-V2V, beam index map | 2 | 3 | Whether a stated left-to-right order over an approximate sector stands in for a pointing angle per beam |
-| DeepSense-V2V, value units and reference | 2 | 3 | Whether "squared baseband amplitude, not calibrated to watts" states a reference |
-| DeepSense Testbed 1 and Yokohama 24 GHz, measured responses | 3 | 2 | Whether naming the testbed or the sounder identifies the unit, or a serial identity and calibration per scene are required. For Testbed 1 also whether the readme's grid of 0 to 180 degrees stands when the release's plotting script shifts it by 4 degrees (rule 8) |
-
-Under any combination of these readings, five or six entries state the index map in full, five or six the units, and between none and two the measured responses; no entry states the report format or the scene-to-unit map in full, and none states all six items.

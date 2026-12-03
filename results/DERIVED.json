@@ -1,73 +1,35 @@
 {
  "p0_edge0_peak_db_re_file_max": {
-  "experiment": "P0",
   "value": -10.776,
   "lo": null,
   "hi": null,
-  "rows": [
-   "derived/edge_beams.json:native_0/peak_db_re_global_max",
-   "results_aux/documentary_endpoints.csv:2"
-  ],
-  "csv_lines": [
-   "results_aux/documentary_endpoints.csv:2"
-  ]
+  "source": "published response file of Testbed 1; peak of this beam's response relative to the highest peak over all beams, in dB"
  },
  "p0_edge63_peak_db_re_file_max": {
-  "experiment": "P0",
   "value": -8.639,
   "lo": null,
   "hi": null,
-  "rows": [
-   "derived/edge_beams.json:native_63/peak_db_re_global_max",
-   "results_aux/documentary_endpoints.csv:3"
-  ],
-  "csv_lines": [
-   "results_aux/documentary_endpoints.csv:3"
-  ]
- },
- "v42_gain_sigma_50pct_strong_ref_DS7_db": {
-  "value": 0.547499,
-  "lo": 0.508292,
-  "hi": 0.579666,
-  "rows": [
-   "results_extra/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.05|PUB|DS7|cost_db",
-   "results_extra/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.1|PUB|DS7|cost_db",
-   "results_extra/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.15|PUB|DS7|cost_db",
-   "results_extra/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.25|PUB|DS7|cost_db",
-   "results_extra/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.5|PUB|DS7|cost_db",
-   "results_extra/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=1|PUB|DS7|cost_db"
-  ],
-  "experiment": "V42",
-  "csv_lines": [
-   "results_extra/V42.csv:216",
-   "results_extra/V42.csv:224,336",
-   "results_extra/V42.csv:232",
-   "results_extra/V42.csv:240",
-   "results_extra/V42.csv:248,344",
-   "results_extra/V42.csv:256"
-  ]
+  "source": "published response file of Testbed 1; peak of this beam's response relative to the highest peak over all beams, in dB"
  },
  "v42_gain_sigma_90pct_strong_ref_DS7_db": {
   "value": 0.197214,
   "lo": 0.179364,
   "hi": 0.219789,
   "rows": [
-   "results_extra/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.05|PUB|DS7|cost_db",
-   "results_extra/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.1|PUB|DS7|cost_db",
-   "results_extra/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.15|PUB|DS7|cost_db",
-   "results_extra/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.25|PUB|DS7|cost_db",
-   "results_extra/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.5|PUB|DS7|cost_db",
-   "results_extra/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=1|PUB|DS7|cost_db"
+   "results/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.05|PUB|DS7|cost_db",
+   "results/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.1|PUB|DS7|cost_db",
+   "results/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.15|PUB|DS7|cost_db",
+   "results/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.25|PUB|DS7|cost_db",
+   "results/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=0.5|PUB|DS7|cost_db",
+   "results/V42.csv:V42|TB1|K4|anchor|PUB@gain_sigma_db=1|PUB|DS7|cost_db"
   ],
-  "experiment": "V42",
-  "citation": "Recommended fine-grid result; interval conditional on the error seeds.",
   "csv_lines": [
-   "results_extra/V42.csv:216",
-   "results_extra/V42.csv:224,336",
-   "results_extra/V42.csv:232",
-   "results_extra/V42.csv:240",
-   "results_extra/V42.csv:248,344",
-   "results_extra/V42.csv:256"
+   "results/V42.csv:2",
+   "results/V42.csv:3,8",
+   "results/V42.csv:4",
+   "results/V42.csv:5",
+   "results/V42.csv:6,9",
+   "results/V42.csv:7"
   ]
  },
  "x02_ds7_gain_one_at_a_time_max_db": {
@@ -75,13 +37,10 @@
   "lo": 1.037916756913509,
   "hi": 1.2601750075397906,
   "rows": [
-   "X02.csv:4/anchor/PUB@floor_spread_db=11.6/STRONG/DS7/gain_db"
+   "results/X02.csv:4/anchor/PUB@floor_spread_db=11.6/STRONG/DS7/gain_db"
   ],
-  "setting": "floor_spread_db=11.6",
-  "protocol_sha": "1736734de2b0645da6d722fc7871f0f1d9b9de8438f50b83620f34866d99bff4",
-  "experiment": "X02",
   "csv_lines": [
-   "results_extra/X02.csv:700"
+   "results/X02.csv:8"
   ]
  },
  "x02_ds7_gain_one_at_a_time_min_db": {
@@ -89,13 +48,10 @@
   "lo": 0.44569318239341554,
   "hi": 0.6030126413009351,
   "rows": [
-   "X02.csv:4/anchor/PUB@jitter_db=2/STRONG/DS7/gain_db"
+   "results/X02.csv:4/anchor/PUB@jitter_db=2/STRONG/DS7/gain_db"
   ],
-  "setting": "jitter_db=2",
-  "protocol_sha": "1736734de2b0645da6d722fc7871f0f1d9b9de8438f50b83620f34866d99bff4",
-  "experiment": "X02",
   "csv_lines": [
-   "results_extra/X02.csv:1052"
+   "results/X02.csv:12"
   ]
  }
 }
