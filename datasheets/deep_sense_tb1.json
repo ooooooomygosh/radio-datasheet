@@ -1,9 +1,9 @@
 {
   "datasheet_version": "1.1",
   "release": {
-    "name": "DeepSense 6G, Testbed 1 scenarios (S1-S15, S35) with attached beam codebook",
-    "version_or_date": "portal read 2026-12-01; codebook ZIP files dated 2022-01",
-    "url_or_doi": "https://www.deepsense6g.net/scenarios",
+    "name": "DeepSense 6G Testbed 1",
+    "version_or_date": "S1-S15 and S35 portal groups plus Testbed 1 codebook ZIP",
+    "url_or_doi": "https://www.deepsense6g.net/api/scenarios/all",
     "contact": ""
   },
   "radio_units": [
@@ -24,10 +24,13 @@
   ],
   "index_map": {
     "_what": "Which file column or array index holds which beam, for every swept beam.",
-    "column_to_beam": "element k of the 64-element power vector is beam k; unit1_beam_index = argmax position",
-    "index_base": "",
-    "beam_to_pointing": "",
-    "panel_offsets": "single panel"
+    "column_to_beam": "Scenario labels identify the argmax vector position",
+    "index_base": null,
+    "beam_to_pointing": null,
+    "panel_offsets": "single panel",
+    "response_file_id_base": 0,
+    "inferred_analysis_file_map": "Native zero-based b to MAT suffix 63-b, based on authors' companion digital-twin plot; direct deployment association to confirm",
+    "companion_plot_angle_axis": "176 degrees to -4 degrees on the same 211-sample file vector"
   },
   "units_reference": {
     "_what": "What the stored numbers are and what they are relative to.",
@@ -43,27 +46,49 @@
     "beam_order": "",
     "dwell_per_beam_s": null,
     "sweep_duration_s": null,
-    "timestamp_field": "time_stamp[UTC] (hr-mins-secs-ms), per sample"
+    "timestamp_field": "time_stamp[UTC], time of day for S1-S9 and S35, documented per sample",
+    "time_coverage_note": "Equivalent documentation for S10-S15 was not established"
   },
   "report_format": {
     "_what": "How readings were quantized or encoded before storage, if at all.",
     "quantization_step_db": null,
     "range_or_clipping": "",
     "encoding": "",
-    "strongest_beam_identity_kept": "yes: unit1_beam_index in the scenario CSV",
+    "strongest_beam_identity_kept": null,
     "_release_statement": "invalid values: NaN (S35 page only)",
     "applicability": "applicable",
     "na_reason": "",
-    "strongest_beam_identity_basis": "maximum_of_reported_vector"
+    "strongest_beam_identity_basis": "maximum_of_reported_vector",
+    "reported_vector_label": "unit1_beam_index in documented scenario CSV fields, maximum of reported vector"
   },
   "scene_unit_map": {
     "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
     "scenes": [
       {
-        "scene_id": "S1-S15, S35",
-        "unit_id": "DeepSense Testbed #1 unit 1 (stationary receiver)",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "S1-S9",
+        "unit_id": "Testbed 1 stationary Unit 1 in scenario metadata",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null
+      },
+      {
+        "scene_id": "S10-S12",
+        "unit_id": "Testbed 1 RX",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null,
+        "notes": "Pedestrian-to-infrastructure"
+      },
+      {
+        "scene_id": "S13-S15",
+        "unit_id": "Testbed 1 RX",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null,
+        "notes": "V2I deployment, S15 University Drive"
+      },
+      {
+        "scene_id": "S35",
+        "unit_id": "Testbed 1 stationary Unit 1",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null
       }
     ],
     "applicability": "applicable",
@@ -75,23 +100,24 @@
     "file": "DeepSense_beam_codebook/codebook_beams/built_in_beam_pattern_{0..63}.mat",
     "measured_on_unit_id": "Testbed 1 phased array (script header)",
     "covers_all_swept_beams": "yes",
-    "angular_cut": "0-180 deg, 211 equally spaced directions (plane not named)",
-    "angular_grid_deg": "0:180/210:180",
-    "measurement_method": "measured (readme 'Each beam is measured')",
+    "angular_cut": "211 samples; plane and boresight reference unconfirmed",
+    "angular_grid_deg": "README: 0:180/210:180; plot: -4:180/210:176",
+    "measurement_method": "Published as measured; setup, frequency and amplitude/power reference unconfirmed",
     "parametric": {
       "peak_angle_deg": "",
       "half_power_widths_deg": "",
       "peak_gain_db": "",
       "lobe_shape": ""
-    }
+    },
+    "plot_processing": "The official plot replaces the first angular sample with the second"
   },
   "sources": {
-    "report_format": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-35#:~:text=In%20the%20context%20of%20received%20power%2C%20NaNs%20can%20be%20considered%20as%20zeros. — scenario-35.data.resources.additionalInfo.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=This%20data%20is%20provided%20in%20the%20column%207%20%20%5B%27unit1_beam_index%27%5D%20of%20the%20scenario1.csv — scenario-1.data.resources.dataLabels.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=the%20index%20with%20the%20maximum%20received%20power%20value%20is%20selected%20as%20the%20optimal%20beam%20index. — scenario-1.data.resources.dataLabels.content (scenario API field; rendered page linked)",
-    "scene_unit_map": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=2%20%28using%20DeepSense%20Testbed%20%231%29 — scenario-1.data.collectedData.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=Sensors%20at%20Unit%201%3A%20%28Stationary%20Receiver%29 — scenario-1.data.collectedData.content (scenario API field; rendered page linked)",
-    "responses": "https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip — DeepSense_beam_codebook/readme.txt, line 2; ZIP local header byte 3404, compressed length 138 | https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip — DeepSense_beam_codebook/plot_codebook_beams.m, line 1; ZIP local header byte 2077, compressed length 422 | https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip — DeepSense_beam_codebook/plot_codebook_beams.m, line 5; ZIP local header byte 2077, compressed length 422",
-    "index_map": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=For%20each%20received%20power%20vector%20of%20dimension%20%5B64%20x%201%5D%2C%20the%20index%20with%20the%20maximum%20received%20power%20value%20is%20selected%20as%20the%20optimal%20beam%20index. — scenario-1.data.resources.dataLabels.content (scenario API field; rendered page linked)",
-    "units_reference": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=RGB%20images%2C%2064%2Ddimensional%20received%20power%20vector%2C%20GPS%20locations — scenario-1.data.collectedData.content (scenario API field; rendered page linked)",
-    "probe_set_order_timing": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=This%20represents%20the%20time%20of%20data%20capture%20in — scenario-1.data.resources.additionalInfo.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=A%2016%2Delement%20antenna%20array%20operating%20in%20the%2060%20GHz%20frequency%20band%20and%20receives%20the%20transmitted%20signal%20using%20an%20over%2Dsampled%20codebook%20of%2064%20pre%2Ddefined%20beams — scenario-1.data.collectedData.content (scenario API field; rendered page linked)"
+    "report_format": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-35 — Additional Information > Warning on NaN values | https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1 — Resources > Data Labels",
+    "scene_unit_map": "https://www.deepsense6g.net/scenarios/Scenarios%2010-19/scenarios-10-12 — Overview and Collected Data | https://www.deepsense6g.net/scenarios/Scenarios%2010-19/scenarios-13-15 — Overview and Collected Data | https://arxiv.org/pdf/2211.09769 — Table I | https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-35 — Collected Data",
+    "responses": "https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip — readme.txt; plot_codebook_beams.m lines 1–14, 20–28; codebook_beams/*.mat",
+    "index_map": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1 — Resources > Data Labels | https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip — plot_codebook_beams.m lines 5–16 | https://github.com/acyiobs/digital_twin/blob/3a6c77f2200fe036d9ed26875f65cbb0855a21fe/maltab/plot_beam_codebooks.m — lines 39–56; matched digital-twin codebook comparison",
+    "units_reference": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1 — Collected Data and Resources | https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-35 — Additional Information > Warning on NaN values",
+    "probe_set_order_timing": "https://www.deepsense6g.net/api/scenarios/all — scenario-1 through scenario-9; scenarios-10-12 and scenarios-13-15, resources and collectedData"
   },
   "inferred": {
     "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
@@ -102,5 +128,123 @@
     "scene_unit_map": false,
     "responses": false
   },
-  "evidence_level": "public_documentation_and_release_metadata"
+  "evidence_level": "public_documentation_and_release_metadata",
+  "maintainer_review": {
+    "scope": "Scenario portal and codebook ZIP. Article evaluation: S1-S9, S12 and S15. S35 appears in the documentation audit only.",
+    "grades": {
+      "responses": {
+        "rating": "Full",
+        "grade": 3,
+        "observed": "The Testbed 1 ZIP supplies 64 measured curves, each with 211 angular samples.",
+        "open": "The readme grid is 0-180 degrees. The supplied plot shifts it by -4 degrees. Curve scale and calibration link are open.",
+        "evidence": [
+          {
+            "label": "DeepSense codebook ZIP",
+            "url": "https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip",
+            "locator": "readme.txt; plot_codebook_beams.m lines 1–14, 20–28; codebook_beams/*.mat"
+          }
+        ]
+      },
+      "index_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "Scenario labels identify argmax positions. The authors' separate digital-twin plot reverses pattern file order and angle axis.",
+        "open": "Confirm the experiment's inferred vector index b to file 63-b mapping for the released scenarios.",
+        "evidence": [
+          {
+            "label": "DeepSense Scenario 1",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1",
+            "locator": "Resources > Data Labels"
+          },
+          {
+            "label": "DeepSense codebook ZIP",
+            "url": "https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip",
+            "locator": "plot_codebook_beams.m lines 5–16"
+          },
+          {
+            "label": "Dataset-author digital-twin plotting script",
+            "url": "https://github.com/acyiobs/digital_twin/blob/3a6c77f2200fe036d9ed26875f65cbb0855a21fe/maltab/plot_beam_codebooks.m",
+            "locator": "lines 39–56; matched digital-twin codebook comparison"
+          }
+        ]
+      },
+      "units_reference": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The per-beam values are labelled received power. S35 gives a scoped NaN convention.",
+        "open": "Confirm power-vector scale and reference, separately from the pattern-file convention.",
+        "evidence": [
+          {
+            "label": "DeepSense Scenario 1",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1",
+            "locator": "Collected Data and Resources"
+          },
+          {
+            "label": "DeepSense Scenario 35",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-35",
+            "locator": "Additional Information > Warning on NaN values"
+          }
+        ]
+      },
+      "probe_set_order_timing": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The release defines 64 beams. The S1-S9 scenario pages describe capture times as UTC time of day.",
+        "open": "Within-sweep order, dwell and full timing coverage across the evaluated scenarios remain unverified.",
+        "evidence": [
+          {
+            "label": "DeepSense scenario API",
+            "url": "https://www.deepsense6g.net/api/scenarios/all",
+            "locator": "scenario-1 through scenario-9; scenarios-10-12 and scenarios-13-15, resources and collectedData"
+          }
+        ]
+      },
+      "report_format": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The S35 documentation identifies NaN and permits treating it as zero. A stored-vector argmax is documented.",
+        "open": "Quantization, clipping and whether any pre-encoding winner was retained remain open.",
+        "evidence": [
+          {
+            "label": "DeepSense Scenario 35",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-35",
+            "locator": "Additional Information > Warning on NaN values"
+          },
+          {
+            "label": "DeepSense Scenario 1",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1",
+            "locator": "Resources > Data Labels"
+          }
+        ]
+      },
+      "scene_unit_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The portal labels the groups Testbed 1. S12 is pedestrian-to-infrastructure. S15 is a University Drive V2I scene.",
+        "open": "Capture-date ranges, physical receiver/codebook continuity and calibration by scene are open.",
+        "evidence": [
+          {
+            "label": "DeepSense Scenarios 10–12",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%2010-19/scenarios-10-12",
+            "locator": "Overview and Collected Data"
+          },
+          {
+            "label": "DeepSense Scenarios 13–15",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%2010-19/scenarios-13-15",
+            "locator": "Overview and Collected Data"
+          },
+          {
+            "label": "DeepSense dataset paper",
+            "url": "https://arxiv.org/pdf/2211.09769",
+            "locator": "Table I"
+          },
+          {
+            "label": "DeepSense Scenario 35",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-35",
+            "locator": "Collected Data"
+          }
+        ]
+      }
+    }
+  }
 }

@@ -1,8 +1,8 @@
 {
   "datasheet_version": "1.1",
   "release": {
-    "name": "WiCON 29 GHz indoor/outdoor channel traces (Univ. Arizona)",
-    "version_or_date": "Google Drive files dated 2019-12; free with acknowledgement",
+    "name": "WiCON 29 GHz channel traces",
+    "version_or_date": "Published 29 GHz Drive ZIP, five results matrices",
     "url_or_doi": "https://wicon.arizona.edu/software",
     "contact": ""
   },
@@ -14,7 +14,12 @@
       "array": {
         "elements": 16,
         "geometry": "planar",
-        "element_spacing_wavelengths": 0.5
+        "element_spacing_wavelengths": null,
+        "documented_spacing_wavelengths": {
+          "horizontal": 0.5,
+          "vertical_archive": 0.8,
+          "vertical_paper": 0.6
+        }
       },
       "codebook": {
         "n_beams": null,
@@ -39,17 +44,34 @@
   },
   "probe_set_order_timing": {
     "_what": "Which beams are measured in one sample, in what order, and when.",
-    "beams_per_sample": "121x121 (1 deg) or 25x25 (5 deg)",
+    "beams_per_sample": "121 x 121 or 25 x 25 RX directions per matrix",
     "beam_order": "",
     "dwell_per_beam_s": null,
     "sweep_duration_s": null,
-    "timestamp_field": ""
+    "timestamp_field": "",
+    "alternatives": [
+      {
+        "scenario": 1,
+        "rx_elevation": 121,
+        "rx_azimuth": 121
+      },
+      {
+        "scenarios": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "rx_elevation": 25,
+        "rx_azimuth": 25
+      }
+    ]
   },
   "report_format": {
     "_what": "How readings were quantized or encoded before storage, if at all.",
     "quantization_step_db": null,
     "range_or_clipping": "",
-    "encoding": "MAT variable stored as double; reporting encoding inferred from container only",
+    "encoding": "MATLAB double; 0.001 dBm observed numerical grid, device/export origin unconfirmed",
     "strongest_beam_identity_kept": "",
     "applicability": "applicable",
     "na_reason": ""
@@ -101,19 +123,17 @@
     "angular_grid_deg": "",
     "measurement_method": "",
     "parametric": {
-      "peak_angle_deg": "",
-      "half_power_widths_deg": "",
-      "peak_gain_db": "4x4 array, 0.5/0.8 lambda spacing, boresight gain 12 dB",
-      "lobe_shape": ""
+      "peak_gain_db": "12 dB at broadside per archive instructions",
+      "array_spacing_note": "0.5 lambda horizontal; vertical 0.8 in ZIP Instructions, 0.6 in linked paper"
     }
   },
   "sources": {
-    "report_format": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view — Instructions.pdf, PDF page 3; ZIP local header byte 67541, compressed length 449076 | https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view — Channel MAT files/scenario1.mat; ZIP local header byte 48, compressed length 55508; MAT directory: results (121, 121) double",
-    "scene_unit_map": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view — Instructions.pdf, PDF page 1; ZIP local header byte 67541, compressed length 449076",
-    "responses": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view — Instructions.pdf, PDF page 1; ZIP local header byte 67541, compressed length 449076",
-    "index_map": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view — Instructions.pdf, PDF page 3; ZIP local header byte 67541, compressed length 449076",
-    "units_reference": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view — Instructions.pdf, PDF page 3; ZIP local header byte 67541, compressed length 449076",
-    "probe_set_order_timing": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view — Instructions.pdf, PDF page 3; ZIP local header byte 67541, compressed length 449076"
+    "report_format": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view — scenario1.mat through scenario5.mat, results",
+    "scene_unit_map": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view — Instructions.pdf pp. 1–2 | https://wicon.arizona.edu/sites/default/files/2023-02/twc_final_compressed.pdf — Section VIII-A",
+    "responses": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view — Instructions.pdf p. 1 | https://wicon.arizona.edu/sites/default/files/2023-02/twc_final_compressed.pdf — Section VIII-A",
+    "index_map": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view — Instructions.pdf pp. 1–3 and all five scenario MAT headers",
+    "units_reference": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view — Instructions.pdf p. 3 | https://wicon.arizona.edu/sites/default/files/2023-02/twc_final_compressed.pdf — Fig. 7 and discussion",
+    "probe_set_order_timing": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view — Instructions.pdf pp. 1, 3"
   },
   "inferred": {
     "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
@@ -124,5 +144,103 @@
     "scene_unit_map": false,
     "responses": false
   },
-  "evidence_level": "public_documentation_and_release_metadata"
+  "evidence_level": "public_documentation_and_release_metadata",
+  "maintainer_review": {
+    "scope": "WiCON 29 GHz archive, all five results matrices, Instructions.pdf and linked TWC paper.",
+    "grades": {
+      "responses": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "Archive instructions give array geometry and broadside gain. Vertical spacing is 0.8 wavelengths in the archive and 0.6 in the TWC paper.",
+        "open": "Confirm which spacing applies to these five files and whether measured responses are available.",
+        "evidence": [
+          {
+            "label": "WiCON 29 GHz ZIP",
+            "url": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view",
+            "locator": "Instructions.pdf p. 1"
+          },
+          {
+            "label": "WiCON TWC paper",
+            "url": "https://wicon.arizona.edu/sites/default/files/2023-02/twc_final_compressed.pdf",
+            "locator": "Section VIII-A"
+          }
+        ]
+      },
+      "index_map": {
+        "rating": "Full",
+        "grade": 3,
+        "observed": "The results axes are RX elevation (rows) and azimuth (columns). Entry (1,1) is (-60,-60) degrees.",
+        "open": "The 1- or 5-degree increments and five matrix shapes resolve the index map.",
+        "evidence": [
+          {
+            "label": "WiCON 29 GHz ZIP",
+            "url": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view",
+            "locator": "Instructions.pdf pp. 1–3 and all five scenario MAT headers"
+          }
+        ]
+      },
+      "units_reference": {
+        "rating": "Full",
+        "grade": 3,
+        "observed": "The results matrices contain received power in dBm (1 mW reference). TX power is 5 dBm.",
+        "open": "The measurement units are documented.",
+        "evidence": [
+          {
+            "label": "WiCON 29 GHz ZIP",
+            "url": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view",
+            "locator": "Instructions.pdf p. 3"
+          },
+          {
+            "label": "WiCON TWC paper",
+            "url": "https://wicon.arizona.edu/sites/default/files/2023-02/twc_final_compressed.pdf",
+            "locator": "Fig. 7 and discussion"
+          }
+        ]
+      },
+      "probe_set_order_timing": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "Fixed TX direction and 2-D RX grids are explicit, with 1-degree or 5-degree resolution.",
+        "open": "Confirm the physical scan sequence, dwell and timestamps.",
+        "evidence": [
+          {
+            "label": "WiCON 29 GHz ZIP",
+            "url": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view",
+            "locator": "Instructions.pdf pp. 1, 3"
+          }
+        ]
+      },
+      "report_format": {
+        "rating": "Inferred",
+        "grade": 1,
+        "observed": "MAT doubles in the five files lie on a 0.001 dBm value grid.",
+        "open": "Confirm where that numerical spacing is introduced and whether clipping or censoring occurs.",
+        "evidence": [
+          {
+            "label": "WiCON 29 GHz ZIP",
+            "url": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view",
+            "locator": "scenario1.mat through scenario5.mat, results"
+          }
+        ]
+      },
+      "scene_unit_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The literature and file guide name TX/RX transceivers, instruments, and five alignments.",
+        "open": "Confirm RF calibration and the instruments’ assignment across the recording sessions.",
+        "evidence": [
+          {
+            "label": "WiCON 29 GHz ZIP",
+            "url": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view",
+            "locator": "Instructions.pdf pp. 1–2"
+          },
+          {
+            "label": "WiCON TWC paper",
+            "url": "https://wicon.arizona.edu/sites/default/files/2023-02/twc_final_compressed.pdf",
+            "locator": "Section VIII-A"
+          }
+        ]
+      }
+    }
+  }
 }

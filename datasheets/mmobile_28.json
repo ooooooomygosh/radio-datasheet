@@ -1,8 +1,8 @@
 {
   "datasheet_version": "1.1",
   "release": {
-    "name": "mMobile mobility dataset (UCSD)",
-    "version_or_date": "GitHub ucsdwcsng/mMobile @ d8192cc (2022-05-24); no license file",
+    "name": "mMobile 28 GHz mobility dataset",
+    "version_or_date": "ucsdwcsng/mMobile, commit d8192cc",
     "url_or_doi": "https://github.com/ucsdwcsng/mMobile",
     "contact": ""
   },
@@ -24,10 +24,11 @@
   ],
   "index_map": {
     "_what": "Which file column or array index holds which beam, for every swept beam.",
-    "column_to_beam": "rssi(:,k) = beam k (analysis script)",
-    "index_base": "",
-    "beam_to_pointing": "0-30 deg axis label in analyse_mmobile_data.m",
-    "panel_offsets": "single array"
+    "column_to_beam": "31 ordered TX selections in rssi and rx_h_est_vec; physical steering mapping open",
+    "index_base": "1 for MATLAB storage indexing",
+    "beam_to_pointing": null,
+    "panel_offsets": "single array",
+    "plot_angles": "0:30 axis labels in analyse_mmobile_data.m"
   },
   "units_reference": {
     "_what": "What the stored numbers are and what they are relative to.",
@@ -58,28 +59,29 @@
     "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
     "scenes": [
       {
-        "scene_id": "indoor 2.5 m",
-        "unit_id": "mMobile gNB and UE",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "Indoor 2.5 m",
+        "unit_id": "mMobile gNB / UE setup",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null
       },
       {
-        "scene_id": "indoor 4.2 m",
-        "unit_id": "mMobile gNB and UE",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "Indoor 4.2 m",
+        "unit_id": "mMobile gNB / UE setup",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null
       },
       {
-        "scene_id": "outdoor 10 m",
-        "unit_id": "mMobile gNB and UE",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "Outdoor 10 m",
+        "unit_id": "mMobile gNB / UE setup",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null
       },
       {
-        "scene_id": "outdoor 30 m",
-        "unit_id": "mMobile gNB and UE",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "Outdoor 30 m",
+        "unit_id": "mMobile gNB / UE setup",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null,
+        "notes": "README and paper: 0.6 m spacing; plotting script: 0.3 m"
       }
     ],
     "applicability": "applicable",
@@ -88,12 +90,12 @@
   "responses": {
     "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
     "form": "figure in paper (chamber)",
-    "file": "",
+    "file": "mMobile mmNets paper Fig. 3(d)",
     "measured_on_unit_id": "",
     "covers_all_swept_beams": "",
     "angular_cut": "",
     "angular_grid_deg": "",
-    "measurement_method": "chamber",
+    "measurement_method": "anechoic chamber for testbed illustration; link to released sweep arrays open",
     "parametric": {
       "peak_angle_deg": "",
       "half_power_widths_deg": "",
@@ -102,12 +104,12 @@
     }
   },
   "sources": {
-    "report_format": "https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m#:~:text=load%28filename%29%3B%20%25loads%20%27rssi%27%2C%20%27rx_h_est_vec%27 — analyse_mmobile_data.m, line 19 | https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/dataset/indoor_2_5m_data.mat — dataset/indoor_2_5m_data.mat; MAT directory: rssi (21, 31) double",
-    "scene_unit_map": "https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/README.md#:~:text=In%20each%20experiment%2C%20we%20fixed%20the%20location%20of%20the%20gNB%20and%20move%20the%20UE%20with%20an%20increment%20of%20roughly%20one%20degrees. — README.md, line 15",
-    "responses": "https://wcsng.ucsd.edu/mmobile/#:~:text=our%20phased%20array%20module%20can%20produce%20the%20desired%20beam%20patterns%20when%20measured%20in%20an%20anechoic%20chamber. — System validation",
-    "index_map": "https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m#:~:text=imagesc%280%3A30%2Ctrxangle%2Crssi%29%3B%20axis%20xy — analyse_mmobile_data.m, line 51 | https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m#:~:text=xlabel%28%27Beam%20angle%20%28degree%29%27%29 — analyse_mmobile_data.m, line 53",
-    "units_reference": "https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m#:~:text=title%28%5B%27RSS%20power%20%28dB%29%7C%20%27%2C%20titlename%5D%29 — analyse_mmobile_data.m, line 55",
-    "probe_set_order_timing": "https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/README.md#:~:text=At%20each%20location%2C%20we%20scan%20the%20transmission%20beam%20and%20collect%20data%20for%20each%20beam. — README.md, line 15 | https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m#:~:text=imagesc%280%3A30%2Ctrxangle%2Crssi%29%3B%20axis%20xy — analyse_mmobile_data.m, line 51"
+    "report_format": "https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c — dataset/indoor_2_5m_data.mat and outdoor_30m_data.mat",
+    "scene_unit_map": "https://wcsng.ucsd.edu/files/mmobile.pdf — Phased array and Calibration, Table 2 | https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m — lines 6–12",
+    "responses": "https://wcsng.ucsd.edu/files/mmobile.pdf — Phased array and Calibration; Fig. 3(d); Mobility Dataset | https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c — repository file inventory",
+    "index_map": "https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m — lines 31–35 and 50–55 | https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c — dataset/indoor_2_5m_data.mat and outdoor_30m_data.mat variable directories",
+    "units_reference": "https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m — lines 19 and 34–55 | https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c — README and sample MAT headers",
+    "probe_set_order_timing": "https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c — README > Overview | https://wcsng.ucsd.edu/files/mmobile.pdf — Mobility Dataset and Table 2 | https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m — lines 38–46"
   },
   "inferred": {
     "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
@@ -118,5 +120,118 @@
     "scene_unit_map": false,
     "responses": false
   },
-  "evidence_level": "public_documentation_and_release_metadata"
+  "evidence_level": "public_documentation_and_release_metadata",
+  "maintainer_review": {
+    "scope": "Pinned public repository, two representative MAT variable directories and mmNets paper.",
+    "grades": {
+      "responses": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "Fig. 3(d) compares chamber and theoretical patterns. The paper describes an array calibration method.",
+        "open": "Confirm which measured patterns apply to the 31 released beams and any table containing them.",
+        "evidence": [
+          {
+            "label": "mMobile mmNets paper",
+            "url": "https://wcsng.ucsd.edu/files/mmobile.pdf",
+            "locator": "Phased array and Calibration; Fig. 3(d); Mobility Dataset"
+          },
+          {
+            "label": "mMobile public repository",
+            "url": "https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c",
+            "locator": "repository file inventory"
+          }
+        ]
+      },
+      "index_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "MAT matrices have 31 beam columns. The script uses a 0:30 plotting axis and a 1-based MATLAB slice example.",
+        "open": "Confirm the physical steering angles and their zero/sign convention for those columns.",
+        "evidence": [
+          {
+            "label": "mMobile analysis script",
+            "url": "https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m",
+            "locator": "lines 31–35 and 50–55"
+          },
+          {
+            "label": "mMobile public repository",
+            "url": "https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c",
+            "locator": "dataset/indoor_2_5m_data.mat and outdoor_30m_data.mat variable directories"
+          }
+        ]
+      },
+      "units_reference": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The script plots stored RSS in dB. The archive also contains complex channel estimates.",
+        "open": "Confirm the RSS reference and its relationship to the stored channel estimates.",
+        "evidence": [
+          {
+            "label": "mMobile analysis script",
+            "url": "https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m",
+            "locator": "lines 19 and 34–55"
+          },
+          {
+            "label": "mMobile public repository",
+            "url": "https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c",
+            "locator": "README and sample MAT headers"
+          }
+        ]
+      },
+      "probe_set_order_timing": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "One set of TX-beam readings is taken at each location. The MAT directories confirm 31 beams and 256 channel samples.",
+        "open": "Actual switching order, dwell and per-beam timing remain open.",
+        "evidence": [
+          {
+            "label": "mMobile public repository",
+            "url": "https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c",
+            "locator": "README > Overview"
+          },
+          {
+            "label": "mMobile mmNets paper",
+            "url": "https://wcsng.ucsd.edu/files/mmobile.pdf",
+            "locator": "Mobility Dataset and Table 2"
+          },
+          {
+            "label": "mMobile analysis script",
+            "url": "https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m",
+            "locator": "lines 38–46"
+          }
+        ]
+      },
+      "report_format": {
+        "rating": "Inferred",
+        "grade": 1,
+        "observed": "The inspected MAT files store rssi and rx_h_est_vec as double.",
+        "open": "The acquisition/reporting step and clipping are open.",
+        "evidence": [
+          {
+            "label": "mMobile public repository",
+            "url": "https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c",
+            "locator": "dataset/indoor_2_5m_data.mat and outdoor_30m_data.mat"
+          }
+        ]
+      },
+      "scene_unit_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "Four location settings are documented, along with an array calibration procedure for one hardware family.",
+        "open": "Confirm the physical array, gain and calibration configuration used for the four settings.",
+        "evidence": [
+          {
+            "label": "mMobile mmNets paper",
+            "url": "https://wcsng.ucsd.edu/files/mmobile.pdf",
+            "locator": "Phased array and Calibration, Table 2"
+          },
+          {
+            "label": "mMobile analysis script",
+            "url": "https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m",
+            "locator": "lines 6–12"
+          }
+        ]
+      }
+    }
+  }
 }

@@ -1,8 +1,8 @@
 {
   "datasheet_version": "1.1",
   "release": {
-    "name": "IQ data for a given TX-RX beam index pair for link-level analysis in the 60 GHz band (Univ. South Carolina)",
-    "version_or_date": "DataPort, 2023-01-02 (updated 2023-02-17), CC BY 4.0",
+    "name": "USC 60 GHz-band beam-pair I/Q recordings",
+    "version_or_date": "IEEE DataPort 10.21227/cm3m-2f84, both carrier files",
     "url_or_doi": "https://doi.org/10.21227/cm3m-2f84",
     "contact": ""
   },
@@ -10,7 +10,7 @@
     {
       "unit_id": "mobile SDR EVK06002",
       "role": "transmitter",
-      "carrier_ghz": 60.48,
+      "carrier_ghz": null,
       "array": {
         "elements": null,
         "geometry": "other",
@@ -19,12 +19,16 @@
       "codebook": {
         "n_beams": 64,
         "kind": "vendor"
-      }
+      },
+      "capture_carriers_ghz": [
+        60.48,
+        65.34
+      ]
     },
     {
       "unit_id": "fixed SDR EVK06002",
       "role": "receiver",
-      "carrier_ghz": 60.48,
+      "carrier_ghz": null,
       "array": {
         "elements": null,
         "geometry": "other",
@@ -33,56 +37,73 @@
       "codebook": {
         "n_beams": 64,
         "kind": "vendor"
-      }
+      },
+      "capture_carriers_ghz": [
+        60.48,
+        65.34
+      ]
     }
   ],
   "index_map": {
     "_what": "Which file column or array index holds which beam, for every swept beam.",
     "column_to_beam": "location{l}.rxBeam{b}.transfer{t} with beamIndexRX, beamIndexTXdetect",
-    "index_base": "RX 1-64",
-    "beam_to_pointing": "",
-    "panel_offsets": "single array per end"
+    "index_base": "0-based TX and RX, mainAnalysis.m adds 1 to stored fields for MATLAB",
+    "beam_to_pointing": null,
+    "panel_offsets": "single array per end",
+    "derived_snr_matrix_axes": "mainAnalysis.m V(TX+1,RX+1); displayed labels at lines 41-42 reverse the axis roles"
   },
   "units_reference": {
     "_what": "What the stored numbers are and what they are relative to.",
-    "quantity": "SNR estimate per decoded PPDU (plus raw IQ)",
+    "quantity": "derived decoded PPDU SNR",
     "scale": "dB (SNRdBEst)",
-    "reference": "estimated noise variance on noise subcarriers",
+    "reference": "estimated noise on noise subcarriers",
     "invalid_value_codes": "PPDUinfo.isValid/reason",
-    "applies_to_response_file": ""
+    "applies_to_response_file": "",
+    "raw_iq_scaling": "Public RX reader: int16 components times 2^-11, saved as complex128",
+    "zero_noise_estimate_substitute": 0.0001
   },
   "probe_set_order_timing": {
     "_what": "Which beams are measured in one sample, in what order, and when.",
-    "beams_per_sample": 4096,
-    "beam_order": "",
-    "dwell_per_beam_s": 2.0,
-    "sweep_duration_s": null,
-    "timestamp_field": ""
+    "beams_per_sample": "64 x 64 attempted beam pairs per location and band; not a valid-record count",
+    "beam_order": "TX announcements loop 0-63 at fixed RX; RX AWVs step 0-63",
+    "dwell_per_beam_s": null,
+    "sweep_duration_s": "<2 s for the 64 TX AWV announcements, per DataPort",
+    "timestamp_field": "",
+    "attempted_beam_pair_grid": [
+      64,
+      64
+    ],
+    "timing_scope": "DataPort RX wait about 2 s; public example 2.2 s; TX announcement cycle under 2 s",
+    "receiver_wait_s_approx": 2
   },
   "report_format": {
     "_what": "How readings were quantized or encoded before storage, if at all.",
     "quantization_step_db": null,
     "range_or_clipping": "",
-    "encoding": "",
+    "encoding": "Public RX script writes scaled 12-bit ADC-baseband I/Q; data record gives PPDU validity/reason",
     "strongest_beam_identity_kept": "",
     "_release_statement": "PPDUinfo.isValid and reason",
     "applicability": "applicable",
-    "na_reason": ""
+    "na_reason": "",
+    "example_no_transfer_value": "NaN in public measurement example, archive applicability to confirm",
+    "archived_failed_tx_decode": "beamIndexTXdetect=NaN; recommended analyzer leaves the cell NaN",
+    "derived_cir_processing": "Code zeros taps below 0.01 of peak amplitude after decoding; not an RF clipping setting"
   },
   "scene_unit_map": {
     "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
     "scenes": [
       {
-        "scene_id": "60.48 GHz, 25 locations",
-        "unit_id": "fixed SDR / mobile SDR (EVK06002 + RFSoC2x2)",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "60.48 GHz, 25 distances",
+        "unit_id": "mobile and fixed EVK06002 / RFSoC2x2 SDRs",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null
       },
       {
-        "scene_id": "65.34 GHz, 25 locations",
-        "unit_id": "fixed SDR / mobile SDR (EVK06002 + RFSoC2x2)",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "65.34 GHz, 25 distances",
+        "unit_id": "mobile and fixed EVK06002 / RFSoC2x2 SDRs",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null,
+        "notes": "Paper says both carriers use AWVs designed for 60.48 GHz"
       }
     ],
     "applicability": "applicable",
@@ -105,12 +126,12 @@
     }
   },
   "sources": {
-    "report_format": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=data.PPDUinfo.isValid — abstract-tab-pane | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=data.PPDUinfo.reason — abstract-tab-pane",
-    "scene_unit_map": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=we%20use%20one%20fixed%20SDR%20and%20a%20mobile%20SDR — abstract-tab-pane | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=by%20using%20Sivers%20EVK06002%20and%20RFSoC2x2. — abstract-tab-pane | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=25%20locations — abstract-tab-pane",
-    "responses": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=We%20use%20the%20default%20set%20of%2064%20AWV%20for%2060.48%20GHz%2C%20provided%20by%20Sivers%2C%20sweeping%20the%20azimuth%20between%20%2D45%20and%2045%20degrees%2C%20uniformly. — abstract-tab-pane",
-    "index_map": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=data.beamIndexRX — abstract-tab-pane | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=data.beamIndexTXdetect — abstract-tab-pane | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=We%20use%20the%20default%20set%20of%2064%20AWV%20for%2060.48%20GHz — abstract-tab-pane",
-    "units_reference": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#:~:text=Includes%20mainPostProcess.py — libraryCommunications.py, line 425; ZIP local header byte 0, compressed length 6370 | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#:~:text=Includes%20mainPostProcess.py — libraryCommunications.py, line 218; ZIP local header byte 0, compressed length 6370 | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#:~:text=Includes%20mainPostProcess.py — libraryCommunications.py, line 213; ZIP local header byte 0, compressed length 6370",
-    "probe_set_order_timing": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=the%20CC%20completes%20the%20announcements%20of%2064%20TX%20AWV%20indices%20in%20less%20than%202%20sec. — abstract-tab-pane | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=It%20waits%20for%202%20sec. — abstract-tab-pane"
+    "report_format": "https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/librarySDR.py#L228-L240 — lines 228–240 | https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainRX.py#L45-L79 — lines 76–79 | https://arxiv.org/pdf/2302.08444 — Sections II and IV | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band — scripts.zip > mainPostProcess.py lines 45–55 and libraryCommunications.py lines 207–236",
+    "scene_unit_map": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band — Description | https://arxiv.org/pdf/2302.08444 — Section IV and Fig. 6",
+    "responses": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band — Description and data fields | https://arxiv.org/pdf/2302.08444 — Section IV and Fig. 6",
+    "index_map": "https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainTX.py#L26-L33 — lines 26–33 | https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainRX.py#L45-L79 — lines 45–79 | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band — data.beamIndexRX / data.beamIndexTXdetect | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band — scripts.zip > mainAnalysis.m lines 18–44; mainPostProcess.py lines 45–55",
+    "units_reference": "https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/libraryCommunications.py — lines 207–218 and 420–425 | https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/librarySDR.py#L228-L240 — lines 228–240",
+    "probe_set_order_timing": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band — Description, acquisition procedure | https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainTX.py#L26-L33 — lines 26–33 | https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainRX.py#L45-L79 — lines 45–58"
   },
   "inferred": {
     "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
@@ -121,5 +142,143 @@
     "scene_unit_map": false,
     "responses": false
   },
-  "evidence_level": "documentation_only"
+  "evidence_level": "documentation_only",
+  "maintainer_review": {
+    "scope": "DataPort record, associated paper and public experiment code. The .mat payload is access-restricted and was not inspected.",
+    "grades": {
+      "responses": {
+        "rating": "Not found",
+        "grade": 0,
+        "observed": "The dataset names the 60.48 GHz Sivers AWV set, also used at 65.34 GHz.",
+        "open": "Are there measured response tables for these radios at the two carriers?",
+        "evidence": [
+          {
+            "label": "USC DataPort release",
+            "url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band",
+            "locator": "Description and data fields"
+          },
+          {
+            "label": "USC platform and experiment paper",
+            "url": "https://arxiv.org/pdf/2302.08444",
+            "locator": "Section IV and Fig. 6"
+          }
+        ]
+      },
+      "index_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "Acquisition scripts use IDs 0-63 on both ends. The released analyzer adds 1 to both stored IDs when indexing MATLAB.",
+        "open": "Confirm the signed AWV-to-angle mapping. The plotted TX/RX labels are reversed relative to array subscripts.",
+        "evidence": [
+          {
+            "label": "USC TX sweep example",
+            "url": "https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainTX.py#L26-L33",
+            "locator": "lines 26–33"
+          },
+          {
+            "label": "USC RX sweep example",
+            "url": "https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainRX.py#L45-L79",
+            "locator": "lines 45–79"
+          },
+          {
+            "label": "USC DataPort release",
+            "url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band",
+            "locator": "data.beamIndexRX / data.beamIndexTXdetect"
+          },
+          {
+            "label": "USC DataPort release",
+            "url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band",
+            "locator": "scripts.zip > mainAnalysis.m lines 18–44; mainPostProcess.py lines 45–55"
+          }
+        ]
+      },
+      "units_reference": {
+        "rating": "Full",
+        "grade": 3,
+        "observed": "SNRdBEst is 10 log10 of a signal-to-estimated-noise ratio. The I/Q reader documents sample scaling separately.",
+        "open": "This grade applies to decoded SNR. The RF reference remains open for absolute power.",
+        "evidence": [
+          {
+            "label": "USC SNR decoder",
+            "url": "https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/libraryCommunications.py",
+            "locator": "lines 207–218 and 420–425"
+          },
+          {
+            "label": "USC I/Q reader",
+            "url": "https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/librarySDR.py#L228-L240",
+            "locator": "lines 228–240"
+          }
+        ]
+      },
+      "probe_set_order_timing": {
+        "rating": "Full",
+        "grade": 3,
+        "observed": "TX cycles 0-63 in under 2 s. RX steps 0-63 and waits about 2 s (2.2 s in the public example).",
+        "open": "Attempted acquisition is documented. Verify valid-pair coverage in the stored archive separately.",
+        "evidence": [
+          {
+            "label": "USC DataPort release",
+            "url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band",
+            "locator": "Description, acquisition procedure"
+          },
+          {
+            "label": "USC TX sweep example",
+            "url": "https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainTX.py#L26-L33",
+            "locator": "lines 26–33"
+          },
+          {
+            "label": "USC RX sweep example",
+            "url": "https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainRX.py#L45-L79",
+            "locator": "lines 45–58"
+          }
+        ]
+      },
+      "report_format": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The public decoder flags failures and writes NaN for undecoded TX IDs. I/Q reader scales signed numbers by 2^-11.",
+        "open": "Confirm archive coverage for missing/failed/saturated transfers. The CIR denoise rule applies after decoding.",
+        "evidence": [
+          {
+            "label": "USC I/Q reader",
+            "url": "https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/librarySDR.py#L228-L240",
+            "locator": "lines 228–240"
+          },
+          {
+            "label": "USC RX sweep example",
+            "url": "https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainRX.py#L45-L79",
+            "locator": "lines 76–79"
+          },
+          {
+            "label": "USC platform and experiment paper",
+            "url": "https://arxiv.org/pdf/2302.08444",
+            "locator": "Sections II and IV"
+          },
+          {
+            "label": "USC DataPort release",
+            "url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band",
+            "locator": "scripts.zip > mainPostProcess.py lines 45–55 and libraryCommunications.py lines 207–236"
+          }
+        ]
+      },
+      "scene_unit_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "One fixed and one mobile SDR, 25 distances, two carriers and fixed gains are described.",
+        "open": "Confirm which physical units and beam/gain calibration cover the two carrier recordings.",
+        "evidence": [
+          {
+            "label": "USC DataPort release",
+            "url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band",
+            "locator": "Description"
+          },
+          {
+            "label": "USC platform and experiment paper",
+            "url": "https://arxiv.org/pdf/2302.08444",
+            "locator": "Section IV and Fig. 6"
+          }
+        ]
+      }
+    }
+  }
 }

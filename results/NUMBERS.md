@@ -19,7 +19,6 @@ How to read a row:
 | Two swapped probe readings, median over 12 receivers | 1.1 dB | `results/G1.csv` | `4 / midpoint / PROBE_SWAP@stat=median / LOCAL_TRUE / ALLRX / cost_db` |
 | Record selector gain over the strongest probe, seven main scenes, no local sweeps | 1.08 dB | `results/A1.csv` | `4 / anchor / PUB / STRONG / DS7 / gain_db` |
 | Same gain over all eleven scenes | 0.54 dB | `results/A1.csv` | `4 / anchor / PUB / STRONG / ALL11 / gain_db` |
-| Gain over all eleven scenes with the noise floor fitted to 20 local sweeps per scene (the row stores selector minus probe rule, so the gain is the negative of `point`) | 0.73 dB | `results/B1.csv` | `4 / anchor / PUB_FIT / STRONG / ALL11 / cost_db · local_sweeps=20` |
 | Share of draws of 20 sweeps at known positions in which a reversed index is flagged | twenty sweeps (flagged in 99.96 percent of draws) | `results/D3.csv` | `receiver=TB1 · 0 / scattered / REV / inconsistent / DS7 / share · local_sweeps=20` |
 | Releases audited; none with all six items in full | 15; none | `audit/grades.csv` | 15 rows; no row has grade 3 in all six item columns |
 
@@ -27,17 +26,17 @@ How to read a row:
 
 | Quantity | Value as reported | File | Row key or DERIVED key |
 |---|---|---|---|
-| Releases and repositories in the audit | 15 in 13 | `audit/RUBRIC.md`, `audit/grades.csv` | "Scope" paragraph; 15 rows |
-| Grades, each with a quotation, a URL, and a locator | 90 | `audit/evidence.csv` | 90 rows; `quotation`, `source_url`, `locator` filled in every row |
-| Releases stating each item in full: index map, units, probe record, report format, scene-to-unit map, responses | 7, 5, 2, 0, 0, 3 | `audit/grades.csv` | count of grade 3 in columns `index_map`, `units_reference`, `probe_set_order_timing`, `report_format`, `scene_unit_map`, `responses` |
-| Most items any release states in full | three | `audit/grades.csv` | row `mmwave_radio_slam` (three grades of 3); no row has more |
-| Releases with measured responses in full | Testbed 1, Yokohama 60, Yokohama 24 | `audit/grades.csv` | rows with `responses` = 3 |
-| Releases graded from public documentation only | FLASH, Beam map, Radio SLAM, USC IQ | `audit/grades.csv` | rows with `graded_from` = public documentation |
-| Releases that name the unit behind each scene; releases that record its calibration state | 12 of 15; none | `audit/evidence.csv` | rows with `item` = scene_unit_map: `required_entries_stated` is 2 of 3 in 12 rows and 1 of 3 in `yokohama_60`, `yokohama_24`, `radio_vision_slam_isac`; `finding` names the entry left open |
-| Grades that turn on how a rule is read; largest change of an in-full count under the other readings | six; at most one | `audit/RUBRIC.md` | section "Where a second reading is defensible" |
-| Rubric exemptions met | none | `audit/RUBRIC.md` | sentence under the table "Required entries" |
-| Marks of the Table 1 matrix | full, part, open circle | `audit/grades.csv` | grade 3, grade 2, grade 0 or 1 |
-| Testbed 1: each sweep carries a time of capture; no capture date or calibration entry per scene | as stated | `audit/evidence.csv`, `results/S4_scenes.csv` | rows `deep_sense_tb1` / `probe_set_order_timing` and `scene_unit_map`; columns `date_first`, `date_last` (all "unknown") |
+| Releases in the audit; month the sources were read | 15; December 2026 | `audit/grades.csv`, `audit/RUBRIC.md` | 15 rows; "Scope" paragraph |
+| Marks of the matrix on which the two passes agree; marks settled by rereading | 80 of 90; ten | `audit/grades.csv`, `CHANGELOG.md` | the six item columns against the same file in version 1.0.0 of the repository, compared as full (3), part (2), or open (0 or 1); `CHANGELOG.md` lists the ten cells |
+| Grades with cited sources | each of 90 | `audit/evidence.csv`, `audit/sources.csv` | 90 rows with `sources` filled; `audit/sources.csv` gives a URL and a locator for every release and item |
+| Releases stating each item in full: index map, units, probe record, report format, scene-to-unit map, responses | 5, 5, 2, 0, 0, 2 | `audit/grades.csv` | count of grade 3 in columns `index_map`, `units_reference`, `probe_set_order_timing`, `report_format`, `scene_unit_map`, `responses` |
+| Most items any release states in full | two | `audit/grades.csv` | rows `yokohama_24`, `mmwave_radio_slam`, `usc_beam_pair_iq_60`, `wicon_28ghz`, `wicon_29ghz` (two grades of 3 each); no row has more |
+| Releases with measured responses in full | Testbed 1, Yokohama 24 GHz | `audit/grades.csv` | rows with `responses` = 3 |
+| Yokohama 60 GHz: one response array stored for two pairs of transmit panels (grade 2) | two pairs | `datasheets/yokohama_60.json`, `audit/evidence.csv` | field `responses.shared_templates`; row `yokohama_60` / `responses`, column `documented` |
+| Releases graded from documentation, papers, and public code; why their data files were not read | Beam map, USC IQ, Radio SLAM, FLASH; subscription, login, refused link | `audit/grades.csv`, `audit/RUBRIC.md` | column `graded_from`; "Access" paragraph |
+| Releases that tie each scene to a beam or gain calibration | none | `audit/evidence.csv` | 15 rows with `item` = scene_unit_map: grade 2 in each, and `open` names the calibration in each |
+| Marks of the Table 1 matrix | full, part, open circle | `audit/grades.csv` | grade 3, grade 2, grade 0 or 1; all 90 marks and the six in-full counts |
+| Testbed 1 pages for Scenarios 1 to 9: a time of day per sweep; no capture date | as stated | `audit/evidence.csv`, `results/S4_scenes.csv` | rows `deep_sense_tb1` / `probe_set_order_timing` (`documented`) and `scene_unit_map` (`open`); columns `date_first`, `date_last` (all "unknown") |
 
 ## Table 1, cost column
 
@@ -53,16 +52,18 @@ How to read a row:
 
 | Quantity | Value as reported | File | Row key or DERIVED key |
 |---|---|---|---|
-| Measurement points per band in the Yokohama sets | 92 | `results/S3.csv` | `note.points_in_release_band` in every row (receivers `Y60-rx-ring`, `Y24-rx-ring`) |
-| Directions per beam in the Testbed 1 response file | 211 | `audit/evidence.csv` | row `deep_sense_tb1` / `responses`, column `quotation` |
-| Array elements and codebook size of the Testbed 1 receiver | 16; 64 | `datasheets/deep_sense_tb1.json` | fields `elements`, `n_beams` |
+| Directions per beam in the Testbed 1 response file; range given by its readme | 211; 0 to 180 degrees | `audit/evidence.csv` | row `deep_sense_tb1` / `responses`, columns `documented` and `open` |
+| Axis of the release's plotting script; mapping used here from sweep column b to response file; reading of the values | −4 to 176 degrees; file 63 − b on a mirrored axis; power | `bench/configs/tb1.json`, `datasheets/deep_sense_tb1.json` | fields `file_angles_deg`, `column_to_row`, `angle_sign`, `response_unit`; fields `index_map.inferred_analysis_file_map`, `index_map.companion_plot_angle_axis` |
+| Array elements and codebook size of the Testbed 1 receiver | 16; 64 | `datasheets/deep_sense_tb1.json` | fields `radio_units[0].array.elements`, `radio_units[0].codebook.n_beams` |
 | Main scenes and the four other scenes | Scenarios 1 to 5, 8, 9; 6, 7, 12, 15 | `results/S4_scenes.csv` | column `group` (DS7, NEW4) |
 | Evaluation frames in the main scenes and in the other four | 4,290; 620 | `results/S4_scenes.csv` | sum of `n_frame_eval` by `group`; also `n_frame` of DS7 and NEW4 rows in `results/A1.csv` |
-| Peak of the published response of edge beam 63 and of edge beam 0, relative to the highest peak in the file | 9 and 11 dB lower | `results/DERIVED.json` | `p0_edge63_peak_db_re_file_max`, `p0_edge0_peak_db_re_file_max` |
 | Share of evaluation frames whose best beam is an edge beam | never (0) | `results/A1.csv` | `4 / anchor / EDGE_ANY_POOLED / – / DS7, NEW4, ALL11 / share` |
 | Synthetic sweeps in the lookup table; neighbors per decision | 2 million; 256 | `bench/configs/anchor.json` | fields `table_rows`, `neighbors` |
 | Generator and lookup settings changed one at a time and alternative values tried | six; 19 | `results/X02.csv` | `4 / anchor / PUB@<setting>=<value> / STRONG / DS7 / gain_db · note.endpoint=mean_loss_db` with setting in `floor_mean_db`, `floor_spread_db`, `jitter_db`, `neighbors`, `table_rows`, `actions` |
 | Smallest and largest gain over the probe rule among those 19 runs, main scenes | 0.52 to 1.15 dB | `results/DERIVED.json` | `x02_ds7_gain_one_at_a_time_min_db`, `x02_ds7_gain_one_at_a_time_max_db` |
+| Gain with five settings at their least favorable tested values and the action set at its default (jitter 2 dB) | 0.16 dB | `results/X02.csv` | `4 / anchor / PUB@corner=1 / STRONG / DS7 / gain_db · note.endpoint=mean_loss_db` |
+| Same with the per-beam jitter kept at its default of 0.5 dB | 0.97 dB | `results/X02.csv` | `4 / anchor / PUB@corner_excl_jitter=1 / STRONG / DS7 / gain_db · note.endpoint=mean_loss_db` |
+| Default per-beam jitter; settings of the two combined runs | 0.5 dB | `bench/configs/anchor.json`, `results/X02.csv` | field `jitter_sd_db`; `note.corner_settings` of the two rows above |
 
 ## Bookkeeping errors on Testbed 1 (four probes, seven main scenes)
 
@@ -107,7 +108,6 @@ How to read a row:
 | Share of draws of 20 sweeps that flag two swapped blocks | every draw | `results/D3.csv` | `receiver=TB1 · 0 / scattered / SWAP16 / inconsistent / DS7 / share · local_sweeps=20` |
 | Share of draws of 20 sweeps that flag a correct record | 1.1 percent | `results/D3.csv` | `receiver=TB1 · 0 / scattered / TRUE / inconsistent / DS7 / share · local_sweeps=20` |
 | Share of draws in which a correct record is returned as consistent, at 5 to 100 sweeps; share returned as undecided at 20 sweeps | does not certify (0; 0.989) | `results/D3.csv` | `receiver=TB1 · 0 / scattered / TRUE / consistent / DS7 / share · local_sweeps=5 … 100`; `TRUE / cannot_tell` with `local_sweeps=20` |
-| Share of draws of 10 sweeps in which the idealized array is told from the measured responses, default noise floor (10 is the smallest number tried) | ten sweeps (1.0) | `results/D2.csv` | `0 / scattered / NOM45 / ENERGY_DEFAULT / DS7 / detect_power · local_sweeps=10` |
 | Mean step in pointing angle between neighboring interior beams | 1.4 degrees | `results/V46.csv` | `0 / scattered / D1_UNIT_READING / – / DS7 / share`, `note.adjacent_steps_deg.mean_interior` |
 
 ## Value of a correct record (Testbed 1, four probes)
@@ -131,7 +131,7 @@ How to read a row:
 | Mean loss of a lookup trained on the measured sweeps of the six other main scenes | 1.45 dB | `results/B2.csv` | `4 / anchor / LOSO_KNN / – / DS7 / mean_loss_db` |
 | Textbook lobes with each beam's published peak angle, gain, and width against the probe rule, no local sweeps (the gain is negative) | 0.91 dB behind | `results/T1.csv` | `4 / anchor / PEAK_GAIN_W / STRONG / DS7 / gain_db` |
 
-## Where the record pays (Testbed 1)
+## Probe budget (Testbed 1)
 
 | Quantity | Value as reported | File | Row key or DERIVED key |
 |---|---|---|---|
@@ -140,7 +140,6 @@ How to read a row:
 | Four probes with the record against six probes with the probe rule, main scenes | equal within the 0.15 dB band (difference −0.00 dB, interval −0.11 to 0.11) | `results/A2.csv` | `4 / anchor / PUB / STRONG@K=6 / DS7 / gain_db` |
 | Loss of the probe rule at 16 probes, main scenes | 0.31 dB | `results/A1.csv` | `16 / center / STRONG / – / DS7 / mean_loss_db` |
 | Gain of the record selector at 16 probes | 0.07 dB | `results/A1.csv` | `16 / center / PUB / STRONG / DS7 / gain_db` |
-| Four-probe layouts tried (220 rows; `anchor` and `offset_08` are the same probes) and layouts whose interval lies above 0.15 dB | 219; all | `results/X01.csv` | `receiver=TB1 · 4 / <layout> / PUB / STRONG / DS7 / gain_db`, column `lo` |
 | Median gain over the 14 evenly spaced placements of four probes, main scenes | 0.72 dB | `results/X01.csv` | `receiver=TB1 · 4 / offset / PUB / STRONG / DS7 / mean_gain_median_db` |
 | Placement with the largest gain among the 14 | the one used in the article (probes 8, 24, 40, 56) | `results/X01.csv` | `receiver=TB1 · 4 / offset_01 … offset_14 / PUB / STRONG / DS7 / gain_db`; largest is `offset_08` |
 
@@ -155,7 +154,6 @@ How to read a row:
 | Reversed index: median, range, and receivers whose interval lies above 0.15 dB | 1.49 dB; 0.19 to 6.16 dB; 11 of 12 | `results/G1.csv` | `4 / midpoint / REV@stat=median, min, max / LOCAL_TRUE / ALLRX / cost_db`; `REV@stat=clear / – / ALLRX / n_receivers_clear` |
 | Two swapped blocks: median and receivers whose interval lies above 0.15 dB | 3.07 dB; 9 of 12 | `results/G1.csv` | `4 / midpoint / SWAPQ@stat=median / LOCAL_TRUE / ALLRX / cost_db`; `SWAPQ@stat=clear / – / ALLRX / n_receivers_clear` |
 | Two swapped probe readings: median and receivers whose interval lies above 0.15 dB | 1.09 dB; 11 of 12 | `results/G1.csv` | `4 / midpoint / PROBE_SWAP@stat=median / LOCAL_TRUE / ALLRX / cost_db`; `PROBE_SWAP@stat=clear / – / ALLRX / n_receivers_clear` |
-| Probe set two beams off the recorded one: median and receivers whose interval lies above 0.15 dB | 0.50 dB; 8 of 12 | `results/G1.csv` | `4 / midpoint / PROBE_SHIFT2@stat=median / LOCAL_SHIFT2_TRUE / ALLRX / cost_db`; `PROBE_SHIFT2@stat=clear / – / ALLRX / n_receivers_clear` |
 | Power read as amplitude: median and receivers whose interval lies above 0.15 dB | 0.45 dB; 7 of 12 | `results/G1.csv` | `4 / midpoint / SQUARE@stat=median / LOCAL_TRUE / ALLRX / cost_db`; `SQUARE@stat=clear / – / ALLRX / n_receivers_clear` |
 | 2 dB steps without the identity of the strongest beam: median and receivers whose interval lies above 0.15 dB | 0.25 dB; 6 of 12 | `results/G1.csv` | `4 / midpoint / Q2_NOID@stat=median / LOCAL_TRUE / ALLRX / cost_db`; `Q2_NOID@stat=clear / – / ALLRX / n_receivers_clear` |
 | Receivers on which the correct lookup has a lower mean loss than the probe rule (all but `V2V-right` and `V2V-left`) | 10 of 12 | `results/G1.csv` | `receiver=<each> · 4 / midpoint / LOCAL_TRUE, STRONG / – / <scene_group> / mean_loss_db`, column `point` |
@@ -164,22 +162,19 @@ How to read a row:
 | Collections in which every receiver clears 0.15 dB, reversed index | four of five | `results/G1x.csv` | `4 / midpoint / REV@stat=all_in_collection / – / ALLRX / count` |
 | Same, swapped probe readings | four of five | `results/G1x.csv` | `4 / midpoint / PROBE_SWAP@stat=all_in_collection / – / ALLRX / count` |
 | Same, swapped blocks | three of five | `results/G1x.csv` | `4 / midpoint / SWAPQ@stat=all_in_collection / – / ALLRX / count` |
-| Receiver-and-scene units in which the beam-order check against the bearing reaches a verdict, of the units examined; collections with a verdict; units that agree with the stored order | 20 of 39; four of six; all 20 | `results/X10.csv` | `receiver=all_releases · 0 / audit / VERDICT_CONSISTENT, VERDICT_CANNOT_TELL / – / all_units / count`; per unit: `0 / full_fold / STATED / – / <scene> / verdict` (1 agrees, 0 no verdict), grouped by `receiver` |
 
 ## Lessons
 
 | Quantity | Value as reported | File | Row key or DERIVED key |
 |---|---|---|---|
-| Smallest cost of a reversed index over 2, 4, 8, and 16 probes, main scenes | at least 0.17 dB | `results/A1.csv` | `K / center (anchor at K=4) / PUB_REV / PUB / DS7 / cost_db · note.endpoint=mean_loss_db`, K = 2, 4, 8, 16 |
-| Loss floor when two numbering conventions are equally likely and one beam must serve both, all eleven scenes | at least 1.5 dB | `results/X08.csv` | `4 / anchor / SHARED_ORACLE / INFORMED_LEGAL / ALL11 / cost_db` |
+| Reversed index and two swapped probe readings: median over 12 receivers (1.49 and 1.09 dB); receivers whose interval lies above 0.15 dB | more than a decibel; 11 of 12 each | `results/G1.csv` | `4 / midpoint / REV@stat=median, PROBE_SWAP@stat=median / LOCAL_TRUE / ALLRX / cost_db`; `REV@stat=clear, PROBE_SWAP@stat=clear / – / ALLRX / n_receivers_clear` |
 | Loss of the probe rule at four probes at a second site of the Testbed 1 unit (receiver `S35`, Scenario 35) | 0.55 dB | `results/earlier/E3.csv` | `receiver=S35 · 4 / anchor / STRONG / ORACLE / S35 / headroom_db` |
 | Gain of a lookup trained on local sweeps over the probe rule on that receiver | 0.23 dB | `results/earlier/E3.csv` | `receiver=S35 · 4 / anchor / LOCAL_KNN / STRONG / S35 / gain_db` |
 | Columns per indoor access point; column order does not follow angle | 36 | `results/G1.csv` | `n_beams` and `note.beams_not_in_angular_order` of the `MERL-AP*` rows |
 | Local sweeps used to infer the column-to-sector maps | about ten thousand (9,874) | `results/S2.csv` | column `local_sweeps` of the `MAP_*` rows |
 | Share of the 36 columns on which the three inferred maps agree, two inference methods | at most one of 36 (1/36; 0) | `results/S2.csv` | `receiver=MERL-AP-macro · 0 / mapping / MAP_AGREEMENT, MAP_AGREEMENT_OVERLAP / – / fit / share` |
-| Median correlation between published pattern sets of the router model, matched by sector number, three pairs of sets | 0.13 or less (0.13, 0.02, 0.04) | `results/X05.csv` | `receiver=Talon-AD7200 · 0 / audit / MEDIAN / – / AP_to_STA, AP_to_PRECISE, STA_to_PRECISE / correlation` |
 | Correlation between the sweep shape the response file predicts and the measured shape, main scenes | 0.62 | `results/S4.csv` | `receiver=TB1 · 0 / full_sweep / FILE_MEAS / – / DS7 / correlation` |
-| Same, four other scenes | zero (−0.00) | `results/S4.csv` | `receiver=TB1 · 0 / full_sweep / FILE_MEAS / – / NEW4 / correlation` |
+| Same, four other scenes | uncorrelated (−0.00) | `results/S4.csv` | `receiver=TB1 · 0 / full_sweep / FILE_MEAS / – / NEW4 / correlation` |
 | Record selector against the probe rule on the four other scenes, default noise floor (negative gain: behind) | 0.40 dB short | `results/A1.csv` | `4 / anchor / PUB / STRONG / NEW4 / gain_db` |
 | Lookup trained on the unit's measured sweeps from the other ten scenes against the probe rule on the four other scenes (negative gain: behind) | a similar margin (0.47 dB short) | `results/B2.csv` | `4 / anchor / LOSO11_KNN / STRONG / NEW4 / gain_db` |
 | Record selector with the noise floor fitted to 20 local sweeps per scene, four other scenes (selector minus probe rule) | within about 0.1 dB (+0.08 dB) | `results/B1.csv` | `4 / anchor / PUB_FIT / STRONG / NEW4 / cost_db · local_sweeps=20` |
@@ -190,19 +185,20 @@ How to read a row:
 |---|---|---|---|
 | Share of the gain over the idealized array kept by responses stored in 1 dB steps | nine tenths or more (0.99) | `results/T2.csv` | `4 / anchor / PUB@quant_db=1 / NOM45 / DS7 / gain_kept` |
 | Size of the 64-beam response record in 1 dB steps | 3.9 kB (3,893 bytes) | `results/T2.csv` | `note.bytes` of the same row |
-| Per-beam accuracy at which nine tenths of the gain remain | about 0.2 dB | `results/DERIVED.json` | `v42_gain_sigma_90pct_strong_ref_DS7_db` |
 | Filled datasheets | 15 | `datasheets/` | 15 JSON files |
-| Share of 200 draws of 20 local sweeps, drawn with replacement, in which the stated convention has the lowest loss among five candidates: three indoor access points; other nine receivers | every draw; 28 to 82 percent (27.5 to 81.5) | `results/G1x.csv` | `receiver=<each> · 4 / midpoint / LOCAL_TRUE@check_n=20 / – / <scene_group> / share` |
-| Of those nine, receivers on which an offset of one beam is the most frequent wrong pick (the exception is `S41-front`) | eight | `results/G1x.csv` | `receiver=<each> · 4 / midpoint / PLUS1@check_n=20, MINUS1@check_n=20, REV@check_n=20, SWAPQ@check_n=20 / – / <scene_group> / share` |
+| Directional tensors per band in the Yokohama release | 92 | `results/S3.csv`, `datasheets/yokohama_24.json` | `note.points_in_release_band` in every row; the text "92 tensors per band" |
+| Yokohama receive ring at 24 GHz: gain of the selector built from the published responses over the probe rule (interval 0.14 to 1.69) | 1.06 dB | `results/S3.csv` | `receiver=Y24-rx-ring · 4 / ring / PUB / STRONG / Y_all / gain_db` |
+| Same for a nominal pattern in place of the published responses | does as well (1.27 dB) | `results/S3.csv` | `receiver=Y24-rx-ring · 4 / ring / NOM45 / STRONG / Y_all / gain_db` |
+| Yokohama receive ring at 60 GHz (58.32 GHz in the table): gain of the same selector and its interval | nothing (−0.04 dB, −0.26 to 0.12) | `results/S3.csv` | `receiver=Y60-rx-ring · 4 / ring / PUB / STRONG / Y_all / gain_db` |
 
 ## Figures
 
 | Quantity | Value as reported | File | Row key or DERIVED key |
 |---|---|---|---|
-| Fig. 2, sweeps that expose each error: idealized array, squared values, reversed index, 2 dB steps | 10; 2; 5; 10 | `results/D2.csv`, `results/D1.csv` | rows listed under "Errors that measured sweeps reveal" |
+| Fig. 2, sweeps that expose each error: idealized array, squared values, reversed index, 2 dB steps | 10; 2; 5; 10 | `results/D2.csv`, `results/D1.csv` | `0 / scattered / NOM45 / ENERGY_DEFAULT / DS7 / detect_power · local_sweeps=10` (1.0 at 10 sweeps, the smallest number tried); the other three are listed under "Errors that measured sweeps reveal" |
 | Fig. 3(a), bars (main scenes), diamonds (all eleven scenes), and circles (held-out passes) | plotted | `results/A1.csv`, `results/X04.csv`, `results/T4.csv`, `results/earlier/E9.csv` | `4 / anchor / <arm> / <ref_arm> / DS7, ALL11 / cost_db · note.endpoint=mean_loss_db` for the arms listed above, `PUB_Q2_NOID`, `PUB_SETB_SHIFT@shift=2` against `PUB_SETB_DOC@shift=2`, `PUB_NLOS`, and `NET-50000` against `PUB-50000` |
 | Fig. 3(b), cost against the size of the error | plotted | `results/T3.csv`, `results/V42.csv`, `results/T4.csv` | `4 / anchor / PUB@gain_sigma_db=…, PUB@point_sigma_deg=…, PUB@prior_rot_deg=… / PUB / DS7 / cost_db` |
 | Fig. 4(a), mean loss of four selectors by scene group | plotted | `results/A1.csv`, `results/B1.csv` | `4 / anchor / STRONG, NOM45, PUB / – / DS7, NEW4, ALL11 / mean_loss_db`; `PUB_FIT` with `local_sweeps=20` in `results/B1.csv` |
 | Fig. 4(b), learners on local sweeps and the lookup trained on the six other scenes | plotted | `results/B1.csv`, `results/B2.csv` | `4 / anchor / LOCAL_TF, M1_KNN / – / DS7 / mean_loss_db` by `local_sweeps`; `4 / anchor / LOSO_KNN / – / DS7 / mean_loss_db` |
 | Fig. 5(a), loss from 2 to 16 probes, the 14 placements of four probes, and the probe spacing on the top axis | plotted | `bench/results/X6.csv`, `results/A1.csv`, `results/X01.csv`, `results/earlier/E3.csv` | `K / center (anchor at K=4) / STRONG, PUB / – / DS7 / mean_loss_db`; ALL11 at K = 2, 8, 16 in `results/A1.csv`; `receiver=TB1 · 4 / offset_01 … offset_14 / STRONG, PUB / – / DS7 / mean_loss_db`; `receiver=TB1 · K / center (anchor at K=4) / STRONG / – / DS7 / spacing_beamwidths` |
-| Fig. 5(b), points, intervals, and the counts at the right | 11, 9, 11, 8, 7, 6 | `results/G1_per_receiver_wide.csv`, `results/G1.csv` | first 12 rows of the wide file; `4 / midpoint / <arm>@stat=clear / – / ALLRX / n_receivers_clear` |
+| Fig. 5(b), six errors: points, intervals, medians, and the counts at the right | 11, 9, 11, 8, 7, 6 | `results/G1_per_receiver_wide.csv`, `results/G1.csv` | first 12 rows of the wide file; `4 / midpoint / <arm>@stat=clear / – / ALLRX / n_receivers_clear` |

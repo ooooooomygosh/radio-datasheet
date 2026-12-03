@@ -30,3 +30,7 @@ Two items can be marked not applicable by setting `applicability` to `not_applic
 ## Precision of the response layer
 
 On DeepSense 6G Testbed 1, responses kept nine tenths of their value for beam selection when accurate to about 0.2 dB per beam, or when stored in 1 dB steps, which take 3.9 kB for 64 beams. The tables are indexed in [`../results/README.md`](../results/README.md).
+
+## Sheets filled by an auditor
+
+The 15 sheets in [`../datasheets/`](../datasheets/) were filled from public material by readers of the releases, and each carries one more block, `maintainer_review`: a line on what was read and, for every item, the rating, what the material documents, what remains open, and the sources with their locators. The checker ignores this block; a publisher who fills a sheet for their own release does not need it.

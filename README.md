@@ -24,17 +24,17 @@ Tier 0 holds conventions that are known when the data are recorded and take no n
 <!-- MATRIX:BEGIN -->
 | Item | [TB1](datasheets/deep_sense_tb1.json) | [3-panel](datasheets/deep_sense_s41.json) | [V2V](datasheets/deep_sense_v2v.json) | [FLASH](datasheets/flash.json) | [Yokohama 60](datasheets/yokohama_60.json) | [Yokohama 24](datasheets/yokohama_24.json) | [MERL](datasheets/merl_mmbsf.json) | [Beam map](datasheets/indoor_60ghz_beam_map.json) | [Radio SLAM](datasheets/mmwave_radio_slam.json) | [USC IQ](datasheets/usc_beam_pair_iq_60.json) | [Radio-vision](datasheets/radio_vision_slam_isac.json) | [KU Leuven](datasheets/ku_leuven_26.json) | [WiCON 28](datasheets/wicon_28ghz.json) | [WiCON 29](datasheets/wicon_29ghz.json) | [mMobile](datasheets/mmobile_28.json) | In full |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|--:|
-| Beam index map | ◐ | ◐ | ● | ◐ | ● | ● | ◐ | ● | ● | ◐ | ◐ | ◐ | ● | ● | ◐ | 7 |
+| Beam index map | ◐ | ◐ | ◐ | ◐ | ● | ● | ◐ | ● | ◐ | ◐ | ◐ | ◐ | ● | ● | ◐ | 5 |
 | Value units and reference | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ● | ◐ | ● | ● | ◐ | ◐ | ● | ● | ◐ | 5 |
-| Probe set, order, and timing | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | 2 |
-| Report format | ◐ | ○ | ○ | ○ | ○ | ○ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ○ | ○ | ○ | 0 |
+| Probe set, order, and timing | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ● | ● | ◐ | ◐ | ◐ | ◐ | ◐ | 2 |
+| Report format | ◐ | ○ | ○ | ○ | ○ | ○ | ◐ | ○ | ○ | ◐ | ○ | ◐ | ○ | ○ | ○ | 0 |
 | Scene-to-unit map | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | 0 |
-| Measured per-beam responses | ● | ◐ | ◐ | ○ | ● | ● | ◐ | ○ | ◐ | ○ | ○ | ◐ | ◐ | ◐ | ◐ | 3 |
+| Measured per-beam responses | ● | ○ | ○ | ○ | ◐ | ● | ◐ | ○ | ◐ | ○ | ○ | ◐ | ◐ | ◐ | ◐ | 2 |
 <!-- MATRIX:END -->
 
-● stated in full · ◐ stated in part · ○ not stated, or inferred by the auditors. Read from public material on 1 December 2026. FLASH, Beam map, Radio SLAM, and USC IQ gate their data files and were graded from public documentation.
+● stated in full · ◐ stated in part · ○ not stated, or inferred by the auditors. Read from public material in December 2026. Beam map, USC IQ, Radio SLAM, and FLASH were graded from documentation, papers, and public code; their data files sit behind a subscription, a login, or a link that refused access.
 
-Every one of the 90 grades is tied to a verbatim quotation and a public locator in [`audit/evidence.csv`](audit/evidence.csv); the rules are in [`audit/RUBRIC.md`](audit/RUBRIC.md). Maintainer review of the sheets is pending. If a grade misreads your release, or the item is documented where we did not look, [open an issue](../../issues/new/choose) and the sheet will be corrected.
+Every one of the 90 grades cites its sources, each with a URL and the place inside it (page, section, code lines, or archive member), in [`audit/evidence.csv`](audit/evidence.csv) and [`audit/sources.csv`](audit/sources.csv); the rules are in [`audit/RUBRIC.md`](audit/RUBRIC.md). The grades were assigned in two passes over the sources, and the second pass changed ten of the 90 marks ([`CHANGELOG.md`](CHANGELOG.md)). No release states all six items in full, and none states more than two. The sheets await review by the releases' maintainers: if a grade misreads your release, or the item is documented where we did not look, [open an issue](../../issues/new/choose) and the sheet will be corrected.
 
 ## What errors in the record cost
 
@@ -75,7 +75,7 @@ On DeepSense 6G Testbed 1, the one audited release that pairs measured responses
 |---|---|
 | [`datasheet/`](datasheet/) | Template (version 1.1) and the completeness checker |
 | [`datasheets/`](datasheets/) | 15 filled datasheets (JSON) and a one-page PDF of each |
-| [`audit/`](audit/) | Rubric, the grade matrix, the evidence table, one source card per grade |
+| [`audit/`](audit/) | Rubric, the grade matrix, the evidence table, the cited sources |
 | [`checkers/`](checkers/) | Record check against measured sweeps; loader test vectors |
 | [`bench/`](bench/) | Reproduces the seven-scene Testbed 1 result from the public DeepSense files |
 | [`results/`](results/) | Long-form result tables behind every reported number |

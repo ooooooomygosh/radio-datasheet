@@ -1,8 +1,8 @@
 {
   "datasheet_version": "1.1",
   "release": {
-    "name": "Millimeter-Wave Radio SLAM: 60 GHz Indoor Sensing Dataset (Tampere Univ.)",
-    "version_or_date": "DataPort Open Access (login for data), CC BY 4.0",
+    "name": "Millimeter-Wave Radio SLAM: 60 GHz Indoor Sensing",
+    "version_or_date": "IEEE DataPort 10.21227/xskh-dk87, Open Access after login",
     "url_or_doi": "https://doi.org/10.21227/xskh-dk87",
     "contact": ""
   },
@@ -38,18 +38,22 @@
   ],
   "index_map": {
     "_what": "Which file column or array index holds which beam, for every swept beam.",
-    "column_to_beam": "data_sorted(:, tx, rx) with TX_angles/RX_angles outputs (load_IQ_data.m)",
+    "column_to_beam": "load_IQ_data.m returns data_sorted(tx, rx, sample) and transformed angle arrays",
     "index_base": "PRS ID 0-62 per rotation",
-    "beam_to_pointing": "1.5 deg step within +/-45 deg per rotation; TX rotations -45/+45, RX 90/0/-90/-180",
-    "panel_offsets": "mechanical rotations"
+    "beam_to_pointing": null,
+    "panel_offsets": "mechanical rotations",
+    "documented_geometry": "PRS 0-62 per block; nominal 1.5-degree spacing and mechanical rotations",
+    "required_angle_file": "measParam.mat fields TX_angles and RX_angles"
   },
   "units_reference": {
     "_what": "What the stored numbers are and what they are relative to.",
-    "quantity": "beam-pair received power from raw I/Q",
-    "scale": "linear (mW) and dBm",
-    "reference": "1 mW (dBm)",
+    "quantity": "derived beam-pair power map",
+    "scale": "linear mW and log dBm",
+    "reference": "1 mW for derived dBm; code computes 10log10(1000*var(IQ)/50)",
     "invalid_value_codes": "",
-    "applies_to_response_file": ""
+    "applies_to_response_file": "",
+    "raw_reference": null,
+    "alternative_derived_power": "Example computes 14 * mean(abs(IQ)^2) for slot-equivalent power, separate from loader variance conversion"
   },
   "probe_set_order_timing": {
     "_what": "Which beams are measured in one sample, in what order, and when.",
@@ -63,7 +67,7 @@
     "_what": "How readings were quantized or encoded before storage, if at all.",
     "quantization_step_db": null,
     "range_or_clipping": "",
-    "encoding": "raw I and Q as float64 binary (load_IQ_data.m)",
+    "encoding": "Double I/Q requested by loader; no acquisition quantizer established",
     "strongest_beam_identity_kept": "",
     "applicability": "applicable",
     "na_reason": ""
@@ -79,7 +83,8 @@
       }
     ],
     "applicability": "applicable",
-    "na_reason": ""
+    "na_reason": "",
+    "delay_calibration": "Delay/ToA calibration provided in Instructions; scope differs from gain/beam calibration"
   },
   "responses": {
     "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
@@ -98,21 +103,119 @@
     }
   },
   "sources": {
-    "report_format": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=This%20archive%20provides%20supportive%20scripts%20how%20to%20take%20the%20data%20into%20use%20in%20Matlab%20and%20how%20to%20illustrate%20the%20data — TAU_sensing_scripts/Auxiliary_functions/load_IQ_data.m, line 26; ZIP local header byte 3909498, compressed length 750 | https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=This%20archive%20provides%20supportive%20scripts%20how%20to%20take%20the%20data%20into%20use%20in%20Matlab%20and%20how%20to%20illustrate%20the%20data — TAU_sensing_scripts/Auxiliary_functions/load_IQ_data.m, line 30; ZIP local header byte 3909498, compressed length 750",
-    "scene_unit_map": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 1 | https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 6",
-    "responses": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 1",
-    "index_map": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 2 | https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=This%20archive%20provides%20supportive%20scripts%20how%20to%20take%20the%20data%20into%20use%20in%20Matlab%20and%20how%20to%20illustrate%20the%20data — TAU_sensing_scripts/Auxiliary_functions/load_IQ_data.m, line 19; ZIP local header byte 3909498, compressed length 750",
-    "units_reference": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 6",
-    "probe_set_order_timing": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 2 | https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 1 | https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 4"
+    "report_format": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset — TAU_sensing_scripts.zip > load_IQ_data.m lines 21–31",
+    "scene_unit_map": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset — Dataset_Description_and_Instructions.pdf pp. 1, 4–5 | https://arxiv.org/pdf/2312.13741 — Section V-B",
+    "responses": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset — Dataset_Description_and_Instructions.pdf Table I | https://arxiv.org/pdf/2312.13741 — Section V-B",
+    "index_map": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset — Instructions Fig. 2; TAU_sensing_scripts.zip > Auxiliary_functions/load_IQ_data.m lines 19, 34–41",
+    "units_reference": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset — Instructions pp. 5–6; load_IQ_data.m lines 25–41; load_measurements_IQ_example.m lines 59–63",
+    "probe_set_order_timing": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset — Instructions Fig. 2 and naming convention | https://arxiv.org/pdf/2312.13741 — Section V-B"
   },
   "inferred": {
     "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
     "index_map": false,
     "units_reference": false,
     "probe_set_order_timing": false,
-    "report_format": false,
+    "report_format": true,
     "scene_unit_map": false,
     "responses": false
   },
-  "evidence_level": "documentation_only"
+  "evidence_level": "documentation_only",
+  "maintainer_review": {
+    "scope": "IEEE DataPort Open Access after login. The audit inspected the public instructions, MATLAB scripts and companion paper.",
+    "grades": {
+      "responses": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The measurement documentation gives TX/RX beamwidths and an angular grid for the Sivers system.",
+        "open": "Confirm availability of measured curves or more detailed per-beam parameters.",
+        "evidence": [
+          {
+            "label": "Tampere DataPort record and supporting files",
+            "url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset",
+            "locator": "Dataset_Description_and_Instructions.pdf Table I"
+          },
+          {
+            "label": "Tampere JSAC paper",
+            "url": "https://arxiv.org/pdf/2312.13741",
+            "locator": "Section V-B"
+          }
+        ]
+      },
+      "index_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The 0-62 PRS segment, mechanical rotations and returned TX/RX axes are documented. The reader reverses and negates the angle vectors.",
+        "open": "The exact mapping depends on TX_angles/RX_angles in measParam.mat, whose values were outside this review.",
+        "evidence": [
+          {
+            "label": "Tampere DataPort record and supporting files",
+            "url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset",
+            "locator": "Instructions Fig. 2; TAU_sensing_scripts.zip > Auxiliary_functions/load_IQ_data.m lines 19, 34–41"
+          }
+        ]
+      },
+      "units_reference": {
+        "rating": "Full",
+        "grade": 3,
+        "observed": "The reader computes derived power in dBm from complex-sample variance and a 50-ohm conversion. Documentation also uses mW.",
+        "open": "The PRS example normalizes by 14 for a slot-equivalent map. Absolute raw I/Q scale remains open.",
+        "evidence": [
+          {
+            "label": "Tampere DataPort record and supporting files",
+            "url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset",
+            "locator": "Instructions pp. 5–6; load_IQ_data.m lines 25–41; load_measurements_IQ_example.m lines 59–63"
+          }
+        ]
+      },
+      "probe_set_order_timing": {
+        "rating": "Full",
+        "grade": 3,
+        "observed": "The trigger diagram identifies PRS 0-62, reset/rotation and timing. The paper gives the 126 TX and 252 RX grid.",
+        "open": "The acquisition schedule is documented.",
+        "evidence": [
+          {
+            "label": "Tampere DataPort record and supporting files",
+            "url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset",
+            "locator": "Instructions Fig. 2 and naming convention"
+          },
+          {
+            "label": "Tampere JSAC paper",
+            "url": "https://arxiv.org/pdf/2312.13741",
+            "locator": "Section V-B"
+          }
+        ]
+      },
+      "report_format": {
+        "rating": "Inferred",
+        "grade": 1,
+        "observed": "The reader requests double-precision I and Q from the binary files.",
+        "open": "Acquisition scaling, clipping and winner retention remain open.",
+        "evidence": [
+          {
+            "label": "Tampere DataPort record and supporting files",
+            "url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset",
+            "locator": "TAU_sensing_scripts.zip > load_IQ_data.m lines 21–31"
+          }
+        ]
+      },
+      "scene_unit_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The release describes its measurement days, position IDs, shared-clock setup and delay calibration.",
+        "open": "Link any beam/gain calibration to the captures and physical units.",
+        "evidence": [
+          {
+            "label": "Tampere DataPort record and supporting files",
+            "url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset",
+            "locator": "Dataset_Description_and_Instructions.pdf pp. 1, 4–5"
+          },
+          {
+            "label": "Tampere JSAC paper",
+            "url": "https://arxiv.org/pdf/2312.13741",
+            "locator": "Section V-B"
+          }
+        ]
+      }
+    }
+  }
 }

@@ -1,8 +1,8 @@
 {
   "datasheet_version": "1.1",
   "release": {
-    "name": "mm-Wave Dual-Band Channel Sounding Dataset, 24 GHz band (Niigata Univ., Yokohama)",
-    "version_or_date": "Zenodo 21109349, 2026-07-01, CC-BY-4.0",
+    "name": "Yokohama dual-band channel sounding, 24 GHz",
+    "version_or_date": "Zenodo v1 21109349, 24 GHz archive members",
     "url_or_doi": "https://doi.org/10.5281/zenodo.21109349",
     "contact": ""
   },
@@ -12,9 +12,10 @@
       "role": "transmitter",
       "carrier_ghz": 24.15,
       "array": {
-        "elements": null,
+        "elements": 16,
         "geometry": "planar",
-        "element_spacing_wavelengths": null
+        "element_spacing_wavelengths": null,
+        "per_panel": true
       },
       "codebook": {
         "n_beams": 20,
@@ -26,9 +27,10 @@
       "role": "receiver",
       "carrier_ghz": 24.15,
       "array": {
-        "elements": null,
+        "elements": 16,
         "geometry": "planar",
-        "element_spacing_wavelengths": null
+        "element_spacing_wavelengths": null,
+        "per_panel": true
       },
       "codebook": {
         "n_beams": 20,
@@ -46,10 +48,11 @@
   "units_reference": {
     "_what": "What the stored numbers are and what they are relative to.",
     "quantity": "complex double-directional impulse response; ADPS = |h|^2",
-    "scale": "",
-    "reference": "",
+    "scale": "complex DDIR; ADPS = linear abs(DDIR)^2",
+    "reference": null,
     "invalid_value_codes": "",
-    "applies_to_response_file": ""
+    "applies_to_response_file": "",
+    "reference_note": "OTA system calibration documented; absolute reference for these MAT arrays open"
   },
   "probe_set_order_timing": {
     "_what": "Which beams are measured in one sample, in what order, and when.",
@@ -57,7 +60,9 @@
     "beam_order": "",
     "dwell_per_beam_s": null,
     "sweep_duration_s": null,
-    "timestamp_field": ""
+    "timestamp_field": "",
+    "published_dual_band_cycle_s_approx": 300,
+    "timing_note": "Campaign procedure per RX point, not per-beam time"
   },
   "report_format": {
     "_what": "How readings were quantized or encoded before storage, if at all.",
@@ -66,54 +71,51 @@
     "encoding": "floating point (MAT double), inferred",
     "strongest_beam_identity_kept": "",
     "applicability": "applicable",
-    "na_reason": ""
+    "na_reason": "",
+    "downstream_clustering_threshold_db": -140
   },
   "scene_unit_map": {
     "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
     "scenes": [
       {
-        "scene_id": "Kannai NW",
-        "unit_id": "Niigata dual-band sounder, 24 GHz modules",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "NTTCom_E, 29 public entries",
+        "unit_id": "24 GHz sounder configuration",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null
       },
       {
-        "scene_id": "Kannai SW",
-        "unit_id": "Niigata dual-band sounder, 24 GHz modules",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "NTTCom_S, 23 public entries",
+        "unit_id": "24 GHz sounder configuration",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null
       },
       {
-        "scene_id": "China Town S",
-        "unit_id": "Niigata dual-band sounder, 24 GHz modules",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "WP, 25 public entries",
+        "unit_id": "24 GHz sounder configuration",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null
       },
       {
-        "scene_id": "China Town E",
-        "unit_id": "Niigata dual-band sounder, 24 GHz modules",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
-      },
-      {
-        "scene_id": "World Porters NW",
-        "unit_id": "Niigata dual-band sounder, 24 GHz modules",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "Yuraku, 15 public entries",
+        "unit_id": "24 GHz sounder configuration",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null
       }
     ],
     "applicability": "applicable",
-    "na_reason": ""
+    "na_reason": "",
+    "calibration_method": "OTA frequency-response calibration described by the laboratory",
+    "route_scope": "ADPS_fixed directory; 92 tensors per band, campaign and derived products have broader coverage"
   },
   "responses": {
     "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
     "form": "full",
     "file": "clustering/antenna/AntPat_Tx_360_Avg_24GHz.mat, AntPat_Rx_360_Avg_24GHz.mat (per-panel AntPat_*_24GHz)",
-    "measured_on_unit_id": "sounder Tx panels 1-4 and Rx panels 1-4 (OTA-calibration normalization in Gen_AntPat)",
+    "measured_on_unit_id": "documented 24 GHz TX/RX sounder panels (release-level identification)",
     "covers_all_swept_beams": "yes",
     "angular_cut": "azimuth, -180:179 deg, 1 deg",
     "angular_grid_deg": "-180:1:179",
-    "measurement_method": "not stated (OTA calibration referenced)",
+    "measurement_method": "measured azimuth responses, normalized to OTA reference beam in Gen_AntPat_24GHz.m",
     "parametric": {
       "peak_angle_deg": "",
       "half_power_widths_deg": "",
@@ -122,12 +124,12 @@
     }
   },
   "sources": {
-    "report_format": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/README.pdf, PDF page 5; ZIP local header byte 8625304385, compressed length 1864974 | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/ADPS_fixed/NTTCom_E/NTTCom_001_24GHz.mat; ZIP local header byte 471849, compressed length 4705251; MAT directory: ADPS (20, 20, 512) double | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/ADPS_fixed/NTTCom_E/NTTCom_001_24GHz.mat; ZIP local header byte 471849, compressed length 4705251; MAT directory: DDIR (20, 20, 512) double",
-    "scene_unit_map": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/README.pdf, PDF page 2; ZIP local header byte 8625304385, compressed length 1864974 | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/antenna/Gen_AntPat_24GHz.m, line 41; ZIP local header byte 5025966693, compressed length 1167",
-    "responses": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/antenna/Gen_AntPat_24GHz.m, line 11; ZIP local header byte 5025966693, compressed length 1167 | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/antenna/Gen_AntPat_24GHz.m, line 9; ZIP local header byte 5025966693, compressed length 1167 | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/antenna/Gen_AntPat_24GHz.m, line 12; ZIP local header byte 5025966693, compressed length 1167 | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/antenna/Gen_AntPat_24GHz.m, line 20; ZIP local header byte 5025966693, compressed length 1167 | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/antenna/Gen_AntPat_24GHz.m, line 54; ZIP local header byte 5025966693, compressed length 1167",
-    "index_map": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 39; ZIP local header byte 8551569979, compressed length 1103 | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 40; ZIP local header byte 8551569979, compressed length 1103 | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 41; ZIP local header byte 8551569979, compressed length 1103 | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 42; ZIP local header byte 8551569979, compressed length 1103 | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 44; ZIP local header byte 8551569979, compressed length 1103 | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 45; ZIP local header byte 8551569979, compressed length 1103",
-    "units_reference": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/README.pdf, PDF page 5; ZIP local header byte 8625304385, compressed length 1864974",
-    "probe_set_order_timing": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 49; ZIP local header byte 8551569979, compressed length 1103 | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 50; ZIP local header byte 8551569979, compressed length 1103 | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — MmWave_24_60GHz/clustering/ADPS_fixed/NTTCom_E/NTTCom_001_24GHz.mat; ZIP local header byte 471849, compressed length 4705251; MAT directory: DDIR (20, 20, 512) double"
+    "report_format": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — main_clustering.m lines 299–329; NTTCom_001_24GHz.mat",
+    "scene_unit_map": "https://radio.eng.niigata-u.ac.jp/datasets/mm-wave/ — Measurement Method and routes | https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — README.pdf pp. 2–4 and Gen_AntPat_24GHz.m",
+    "responses": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — clustering/antenna/AntPat/*_24GHz.mat; Gen_AntPat_24GHz.m lines 9–81, 90–105 | https://doi.org/10.1109/ICCWorkshops53468.2022.9814563 — Sounder and measured pattern description",
+    "index_map": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — configure_24GHz.m lines 34–51; plot_spectra_yokohama.m lines 97, 164, 203",
+    "units_reference": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — README.pdf p. 5; ADPS_fixed/NTTCom_E/NTTCom_001_24GHz.mat; plot_spectra_yokohama.m | https://radio.eng.niigata-u.ac.jp/datasets/mm-wave/ — Measurement Method | https://doi.org/10.1109/ICCWorkshops53468.2022.9814563 — Section II",
+    "probe_set_order_timing": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1 — configure_24GHz.m lines 37–51 | https://radio.eng.niigata-u.ac.jp/datasets/mm-wave/ — Measurement Method | https://doi.org/10.1109/ICCWorkshops53468.2022.9814563 — Measurement sequence"
   },
   "inferred": {
     "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
@@ -138,5 +140,118 @@
     "scene_unit_map": false,
     "responses": false
   },
-  "evidence_level": "public_documentation_and_release_metadata"
+  "evidence_level": "public_documentation_and_release_metadata",
+  "maintainer_review": {
+    "scope": "Zenodo v1 release 21109349, its README and MATLAB scripts, lab campaign notes and representative MAT headers/arrays.",
+    "grades": {
+      "responses": {
+        "rating": "Full",
+        "grade": 3,
+        "observed": "Per-panel measured pattern files and the assembled azimuth arrays cover the selected TX/RX beams.",
+        "open": "The applied OTA reference is described. Session-level calibration association is assessed separately.",
+        "evidence": [
+          {
+            "label": "Yokohama release ZIP",
+            "url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+            "locator": "clustering/antenna/AntPat/*_24GHz.mat; Gen_AntPat_24GHz.m lines 9–81, 90–105"
+          },
+          {
+            "label": "Dual-band sounder paper",
+            "url": "https://doi.org/10.1109/ICCWorkshops53468.2022.9814563",
+            "locator": "Sounder and measured pattern description"
+          }
+        ]
+      },
+      "index_map": {
+        "rating": "Full",
+        "grade": 3,
+        "observed": "DDIR and ADPS use [TX, RX, delay]. The configured one-based azimuth grids use five beams per panel.",
+        "open": "The MATLAB config and marginal plots resolve the index map.",
+        "evidence": [
+          {
+            "label": "Yokohama release ZIP",
+            "url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+            "locator": "configure_24GHz.m lines 34–51; plot_spectra_yokohama.m lines 97, 164, 203"
+          }
+        ]
+      },
+      "units_reference": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The delivered DDIR is complex and ADPS is linear |DDIR|^2. The lab documents OTA system calibration.",
+        "open": "Confirm the released tensor’s electrical reference and conversion to calibrated absolute path gain.",
+        "evidence": [
+          {
+            "label": "Yokohama release ZIP",
+            "url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+            "locator": "README.pdf p. 5; ADPS_fixed/NTTCom_E/NTTCom_001_24GHz.mat; plot_spectra_yokohama.m"
+          },
+          {
+            "label": "Niigata lab release notes",
+            "url": "https://radio.eng.niigata-u.ac.jp/datasets/mm-wave/",
+            "locator": "Measurement Method"
+          },
+          {
+            "label": "Dual-band sounder paper",
+            "url": "https://doi.org/10.1109/ICCWorkshops53468.2022.9814563",
+            "locator": "Section II"
+          }
+        ]
+      },
+      "probe_set_order_timing": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "There are 20 x 20 direction combinations. The campaign report describes about 5 min per point in a dual-band cycle.",
+        "open": "Confirm the acquisition order, per-beam dwell and available timestamps for the tensors.",
+        "evidence": [
+          {
+            "label": "Yokohama release ZIP",
+            "url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+            "locator": "configure_24GHz.m lines 37–51"
+          },
+          {
+            "label": "Niigata lab release notes",
+            "url": "https://radio.eng.niigata-u.ac.jp/datasets/mm-wave/",
+            "locator": "Measurement Method"
+          },
+          {
+            "label": "Dual-band sounder paper",
+            "url": "https://doi.org/10.1109/ICCWorkshops53468.2022.9814563",
+            "locator": "Measurement sequence"
+          }
+        ]
+      },
+      "report_format": {
+        "rating": "Inferred",
+        "grade": 1,
+        "observed": "MAT stores DDIR/ADPS in double. The clustering code applies a -140 dB threshold after loading.",
+        "open": "Confirm acquisition or export quantization, clipping and invalid values.",
+        "evidence": [
+          {
+            "label": "Yokohama release ZIP",
+            "url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+            "locator": "main_clustering.m lines 299–329; NTTCom_001_24GHz.mat"
+          }
+        ]
+      },
+      "scene_unit_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The release documents routes and the sounder, with an OTA method for removing system response.",
+        "open": "Confirm physical panel assignments and RF calibration record for each batch or route.",
+        "evidence": [
+          {
+            "label": "Niigata lab release notes",
+            "url": "https://radio.eng.niigata-u.ac.jp/datasets/mm-wave/",
+            "locator": "Measurement Method and routes"
+          },
+          {
+            "label": "Yokohama release ZIP",
+            "url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+            "locator": "README.pdf pp. 2–4 and Gen_AntPat_24GHz.m"
+          }
+        ]
+      }
+    }
+  }
 }

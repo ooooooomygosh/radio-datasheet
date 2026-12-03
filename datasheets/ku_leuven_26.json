@@ -1,8 +1,8 @@
 {
   "datasheet_version": "1.1",
   "release": {
-    "name": "26 GHz Communication Channel Dataset for Domain Shift Invariant Blockage Prediction",
-    "version_or_date": "KU Leuven RDR doi:10.48804/UBHZKF v2, released 2024-07-01, CC-BY-NC-4.0",
+    "name": "KU Leuven 26 GHz communication channel data",
+    "version_or_date": "KU Leuven RDR V2, version release 2024-07-01",
     "url_or_doi": "https://doi.org/10.48804/UBHZKF",
     "contact": ""
   },
@@ -41,29 +41,30 @@
     "column_to_beam": "rx_idx = Rx beam, tx_idx = Tx beam in each record",
     "index_base": "0",
     "beam_to_pointing": "",
-    "panel_offsets": "single Butler unit per end"
+    "panel_offsets": "single Butler unit per end",
+    "physical_port_note": "paper: RX 1-8, TX 4 and 5; exact mapping to logical indices awaits confirmation"
   },
   "units_reference": {
     "_what": "What the stored numbers are and what they are relative to.",
     "quantity": "complex channel estimate (amplitude, phase in rad)",
-    "scale": "",
-    "reference": "",
+    "scale": "linear normalized channel amplitude and phase in radians",
+    "reference": null,
     "invalid_value_codes": "",
     "applies_to_response_file": ""
   },
   "probe_set_order_timing": {
     "_what": "Which beams are measured in one sample, in what order, and when.",
     "beams_per_sample": 16,
-    "beam_order": "",
+    "beam_order": null,
     "dwell_per_beam_s": null,
     "sweep_duration_s": null,
-    "timestamp_field": "sym_idx with 0.5 ms x interval per capture"
+    "timestamp_field": "sym_idx and 5 ms inter-capture interval derived from 10 x 0.5 ms"
   },
   "report_format": {
     "_what": "How readings were quantized or encoded before storage, if at all.",
     "quantization_step_db": null,
     "range_or_clipping": "",
-    "encoding": "int16 big-endian I/Q scaled by 1/16384 (binary2npy.c)",
+    "encoding": "signed int16 I/Q, big endian Q then I, each component scaled by 1/16384 (binary2npy.c)",
     "strongest_beam_identity_kept": "",
     "applicability": "applicable",
     "na_reason": ""
@@ -95,10 +96,10 @@
   },
   "responses": {
     "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
-    "form": "figure in paper",
-    "file": "",
+    "form": "labelled pattern figure in paper",
+    "file": "Van Berlo et al., Fig. 1(c)",
     "measured_on_unit_id": "",
-    "covers_all_swept_beams": "",
+    "covers_all_swept_beams": null,
     "angular_cut": "",
     "angular_grid_deg": "",
     "measurement_method": "",
@@ -110,12 +111,12 @@
     }
   },
   "sources": {
-    "report_format": "https://rdr.kuleuven.be/api/access/datafile/27546#:~:text=double%20freal16%20%3D%20real16%2A%281.0%2F16384%29%3B — binary_to_csv_converter/parse_program/binary2npy.c, line 215 | https://rdr.kuleuven.be/api/access/datafile/27546#:~:text=int16_t%20im16%20%3D%20%28%28%28%28int%29%28inputdata%5Bi%2A4%5D%29%29%3C%3C8%29%7C%28inputdata%5Bi%2A4%2B1%5D%29%29%3B — binary_to_csv_converter/parse_program/binary2npy.c, line 213 | https://rdr.kuleuven.be/api/access/datafile/27546#:~:text=int16_t%20real16%20%3D%20%28%28%28%28int%29%28inputdata%5Bi%2A4%2B2%5D%29%29%3C%3C8%29%7C%28inputdata%5Bi%2A4%2B3%5D%29%29%3B — binary_to_csv_converter/parse_program/binary2npy.c, line 214 | https://rdr.kuleuven.be/api/access/datafile/27546#:~:text=double%20fim16%20%3D%20im16%2A%281.0%2F16384%29%3B — binary_to_csv_converter/parse_program/binary2npy.c, line 216",
-    "scene_unit_map": "https://rdr.kuleuven.be/api/access/datafile/27326#page=2 — Description of Comms Data.pdf, PDF page 2 | https://rdr.kuleuven.be/api/access/datafile/27326#page=3 — Description of Comms Data.pdf, PDF page 3",
-    "responses": "https://rdr.kuleuven.be/api/access/datafile/27326#page=2 — Description of Comms Data.pdf, PDF page 2",
-    "index_map": "https://rdr.kuleuven.be/api/access/datafile/27326#page=1 — Description of Comms Data.pdf, PDF page 1",
-    "units_reference": "https://rdr.kuleuven.be/api/access/datafile/27326#page=1 — Description of Comms Data.pdf, PDF page 1",
-    "probe_set_order_timing": "https://rdr.kuleuven.be/api/access/datafile/27326#page=1 — Description of Comms Data.pdf, PDF page 1"
+    "report_format": "https://rdr.kuleuven.be/api/access/datafile/27546 — lines 211–219",
+    "scene_unit_map": "https://rdr.kuleuven.be/api/access/datafile/27326 — pp. 2–8 | https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf — Section III",
+    "responses": "https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf — Fig. 1(c) and Section III | https://rdr.kuleuven.be/api/access/datafile/27326 — p. 2",
+    "index_map": "https://rdr.kuleuven.be/api/access/datafile/27326 — pp. 1–2 | https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf — Section III",
+    "units_reference": "https://rdr.kuleuven.be/api/access/datafile/27326 — p. 1, Data structure | https://rdr.kuleuven.be/api/access/datafile/27546 — lines 213–219 | https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf — Section IV-C",
+    "probe_set_order_timing": "https://rdr.kuleuven.be/api/access/datafile/27326 — p. 1, capture timing and data structure | https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf — Section III"
   },
   "inferred": {
     "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
@@ -126,5 +127,118 @@
     "scene_unit_map": false,
     "responses": false
   },
-  "evidence_level": "public_documentation_and_release_metadata"
+  "evidence_level": "public_documentation_and_release_metadata",
+  "maintainer_review": {
+    "scope": "KU Leuven RDR V2, documentation, binary converter and linked JC&S paper. Communication data only.",
+    "grades": {
+      "responses": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The paper plots the labelled 26 GHz Butler-matrix patterns and identifies the used RX and TX ports.",
+        "open": "Confirm whether measured tables exist and which physical boards the plot represents.",
+        "evidence": [
+          {
+            "label": "Van Berlo et al. technical paper",
+            "url": "https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf",
+            "locator": "Fig. 1(c) and Section III"
+          },
+          {
+            "label": "KU Leuven Description of Comms Data",
+            "url": "https://rdr.kuleuven.be/api/access/datafile/27326",
+            "locator": "p. 2"
+          }
+        ]
+      },
+      "index_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The release gives zero-based RX and TX fields. The paper names physical RX ports 1-8 and TX ports 4-5.",
+        "open": "Confirm logical-index to physical-port order, including any relabelling before export.",
+        "evidence": [
+          {
+            "label": "KU Leuven Description of Comms Data",
+            "url": "https://rdr.kuleuven.be/api/access/datafile/27326",
+            "locator": "pp. 1–2"
+          },
+          {
+            "label": "Van Berlo et al. technical paper",
+            "url": "https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf",
+            "locator": "Section III"
+          }
+        ]
+      },
+      "units_reference": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The converter gives linear normalized complex estimates, with magnitude and phase in radians.",
+        "open": "Confirm the electrical or calibration reference implied by the normalization.",
+        "evidence": [
+          {
+            "label": "KU Leuven Description of Comms Data",
+            "url": "https://rdr.kuleuven.be/api/access/datafile/27326",
+            "locator": "p. 1, Data structure"
+          },
+          {
+            "label": "KU Leuven binary2npy.c",
+            "url": "https://rdr.kuleuven.be/api/access/datafile/27546",
+            "locator": "lines 213–219"
+          },
+          {
+            "label": "Van Berlo et al. technical paper",
+            "url": "https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf",
+            "locator": "Section IV-C"
+          }
+        ]
+      },
+      "probe_set_order_timing": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "Each captured symbol has two TX layers and eight RX channels. The export captures every tenth 0.5 ms interval.",
+        "open": "Clarify whether these 16 combinations share a timing reference or are acquired in a sequence.",
+        "evidence": [
+          {
+            "label": "KU Leuven Description of Comms Data",
+            "url": "https://rdr.kuleuven.be/api/access/datafile/27326",
+            "locator": "p. 1, capture timing and data structure"
+          },
+          {
+            "label": "Van Berlo et al. technical paper",
+            "url": "https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf",
+            "locator": "Section III"
+          }
+        ]
+      },
+      "report_format": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The binary parser reads signed 16-bit I/Q and scales each component by 1/16384.",
+        "open": "Clipping and validity conventions before conversion remain open.",
+        "evidence": [
+          {
+            "label": "KU Leuven binary2npy.c",
+            "url": "https://rdr.kuleuven.be/api/access/datafile/27546",
+            "locator": "lines 211–219"
+          }
+        ]
+      },
+      "scene_unit_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The release describes the two Butler units, 15-degree tilts, USRPs and scenario repetitions.",
+        "open": "Confirm the unit assignment and RF calibration or gain state across sessions.",
+        "evidence": [
+          {
+            "label": "KU Leuven Description of Comms Data",
+            "url": "https://rdr.kuleuven.be/api/access/datafile/27326",
+            "locator": "pp. 2–8"
+          },
+          {
+            "label": "Van Berlo et al. technical paper",
+            "url": "https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf",
+            "locator": "Section III"
+          }
+        ]
+      }
+    }
+  }
 }

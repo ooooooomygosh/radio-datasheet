@@ -1,9 +1,9 @@
 {
   "datasheet_version": "1.1",
   "release": {
-    "name": "DeepSense Scenario 41 (three-panel V2I, Testbed #6 label)",
-    "version_or_date": "portal read 2026-12-01",
-    "url_or_doi": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41",
+    "name": "DeepSense 6G Scenario 41",
+    "version_or_date": "Scenario 41 portal, three released receive power vectors",
+    "url_or_doi": "https://www.deepsense6g.net/api/scenarios/all",
     "contact": ""
   },
   "radio_units": [
@@ -60,37 +60,41 @@
   "units_reference": {
     "_what": "What the stored numbers are and what they are relative to.",
     "quantity": "beam power",
-    "scale": "dB (stated for max-pwr/min-pwr summary fields)",
+    "scale": null,
     "reference": "",
     "invalid_value_codes": "",
-    "applies_to_response_file": ""
+    "applies_to_response_file": "",
+    "summary_field_scale": "dB for max-pwr and min-pwr only"
   },
   "probe_set_order_timing": {
     "_what": "Which beams are measured in one sample, in what order, and when.",
     "beams_per_sample": 192,
     "beam_order": "",
     "dwell_per_beam_s": null,
-    "sweep_duration_s": "per-sample field unit1_pwrN_sweep-duration",
-    "timestamp_field": "timestamp (hr-mins-secs-ms)"
+    "sweep_duration_s": null,
+    "timestamp_field": "timestamp (hr-mins-secs-ms)",
+    "sweep_duration_field": "unit1_pwr{1,2,3}_sweep-duration in seconds, per panel"
   },
   "report_format": {
     "_what": "How readings were quantized or encoded before storage, if at all.",
     "quantization_step_db": null,
     "range_or_clipping": "",
     "encoding": "",
-    "strongest_beam_identity_kept": "yes: per-panel best-beam label (0 to 63)",
+    "strongest_beam_identity_kept": null,
     "applicability": "applicable",
     "na_reason": "",
-    "strongest_beam_identity_basis": "maximum_of_reported_vector"
+    "strongest_beam_identity_basis": "maximum_of_reported_vector",
+    "reported_vector_label": "per-panel stored-vector best-beam (0-63)"
   },
   "scene_unit_map": {
     "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
     "scenes": [
       {
         "scene_id": "S41",
-        "unit_id": "unit 1 arrays pwr1 front, pwr2 right, pwr3 left (Testbed #6 label)",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "unit_id": "Stationary Unit 1, three released pwr channels",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null,
+        "notes": "Portal uses Testbed 6 label; generic setup text mentions four arrays, scenario data describes three"
       }
     ],
     "applicability": "applicable",
@@ -98,9 +102,9 @@
   },
   "responses": {
     "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
-    "form": "full",
-    "file": "DeepSense_beam_codebook.zip (via testbed 6 card)",
-    "measured_on_unit_id": "",
+    "form": null,
+    "file": null,
+    "measured_on_unit_id": null,
     "covers_all_swept_beams": "",
     "angular_cut": "",
     "angular_grid_deg": "",
@@ -110,15 +114,16 @@
       "half_power_widths_deg": "",
       "peak_gain_db": "",
       "lobe_shape": ""
-    }
+    },
+    "related_unmatched_file": "DeepSense_beam_codebook.zip; script identifies Testbed 1"
   },
   "sources": {
-    "report_format": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=Beam%20index%20%28from%200%20to%2063%29%20with%20the%20maximum%20power%20in%20the%20power%20sweep — scenario-41.data.resources.additionalInfo.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=ground%2Dtruth%20beam%20indices%20computed%20from%20the%20mmWave%20received%20power%20vectors — scenario-41.data.resources.content (scenario API field; rendered page linked)",
-    "scene_unit_map": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=positioned%20perpendicular%20with%20respect%20to%20each%20other.%20Together%2C%20they%20provide%20a%20full%20coverage%20around%20the%20base%20station. — scenario-41.data.resources.dataLabels.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=DeepSense%20Testbed%20%236 — scenario-41.data.collectedData.content (scenario API field; rendered page linked)",
-    "responses": "https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip — DeepSense_beam_codebook/plot_codebook_beams.m, line 1; ZIP local header byte 2077, compressed length 422 | https://www.deepsense6g.net/assets/index-D9i131kE.js#:~:text=%2Fassets%2Fdata%2Dcollection%2FDeepSense_beam_codebook.zip — Testbed 6 object, downloadButton.link; UTF-8 byte 329235 (zero-based) | https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=DeepSense%20Testbed%20%236 — scenario-41.data.collectedData.content (scenario API field; rendered page linked)",
-    "index_map": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=Left%20%28unit1_pwr3.txt%29%20%28beams%200%20%E2%80%93%2063%29%2C%20Front%20%28unit1_pwr1.txt%29%20%28beams%2064%20%E2%80%93%20127%29%20and%20Right%20%28unit1_pwr2.txt%29%20%28beams%20128%20%E2%80%93%20191%29. — scenario-41.data.resources.dataLabels.content (scenario API field; rendered page linked)",
-    "units_reference": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=Best%20beam%20power%20%28in%20dB%29 — scenario-41.data.resources.additionalInfo.content (scenario API field; rendered page linked)",
-    "probe_set_order_timing": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=Time%20duration%20%28in%20seconds%29%20for%20complete%20power%20sweep%20of%2064%20beams — scenario-41.data.resources.additionalInfo.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=This%20represents%20the%20time%20of%20data%20capture%20in — scenario-41.data.resources.additionalInfo.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=positioned%20perpendicular%20with%20respect%20to%20each%20other.%20Together%2C%20they%20provide%20a%20full%20coverage%20around%20the%20base%20station. — scenario-41.data.resources.dataLabels.content (scenario API field; rendered page linked)"
+    "report_format": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41 — Resources > Data Labels and Additional Information, best-beam",
+    "scene_unit_map": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41 — Resources > Data Labels vs. Collected Data > Unit 1",
+    "responses": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41 — Resources > Data Labels and link to beam illustration | https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip — plot_codebook_beams.m line 1",
+    "index_map": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41 — Resources > Data Labels, three-panel table",
+    "units_reference": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41 — Resources > Additional Information, max-pwr/min-pwr",
+    "probe_set_order_timing": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41 — Overview; Additional Information, timestamp and sweep-duration"
   },
   "inferred": {
     "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
@@ -129,5 +134,93 @@
     "scene_unit_map": false,
     "responses": false
   },
-  "evidence_level": "public_documentation_and_release_metadata"
+  "evidence_level": "public_documentation_and_release_metadata",
+  "maintainer_review": {
+    "scope": "Scenario 41 portal and the codebook linked under Testbed 6. The audited product is the three released power vectors.",
+    "grades": {
+      "responses": {
+        "rating": "Not found",
+        "grade": 0,
+        "observed": "The linked ZIP labels its measured curves Testbed 1. Scenario 41 identifies its receive-array setup and links a beam illustration.",
+        "open": "Which measured pattern files, if any, are associated with the three recorded panels?",
+        "evidence": [
+          {
+            "label": "DeepSense Scenario 41",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41",
+            "locator": "Resources > Data Labels and link to beam illustration"
+          },
+          {
+            "label": "DeepSense codebook ZIP",
+            "url": "https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip",
+            "locator": "plot_codebook_beams.m line 1"
+          }
+        ]
+      },
+      "index_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "Local IDs 0-63 and global blocks are documented: pwr3 left, pwr1 front, pwr2 right.",
+        "open": "An exact per-panel beam-ID-to-pointing table would complete the map.",
+        "evidence": [
+          {
+            "label": "DeepSense Scenario 41",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41",
+            "locator": "Resources > Data Labels, three-panel table"
+          }
+        ]
+      },
+      "units_reference": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The power-summary fields list max-pwr and min-pwr in dB.",
+        "open": "Confirm the scale and reference of the 64-element vector files.",
+        "evidence": [
+          {
+            "label": "DeepSense Scenario 41",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41",
+            "locator": "Resources > Additional Information, max-pwr/min-pwr"
+          }
+        ]
+      },
+      "probe_set_order_timing": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "Each record has 3 x 64 values, a sample timestamp and per-panel sweep-duration fields, in seconds.",
+        "open": "Within-panel beam order and the relative timing of the three panel sweeps remain open.",
+        "evidence": [
+          {
+            "label": "DeepSense Scenario 41",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41",
+            "locator": "Overview; Additional Information, timestamp and sweep-duration"
+          }
+        ]
+      },
+      "report_format": {
+        "rating": "Not found",
+        "grade": 0,
+        "observed": "The portal defines the stored-vector maximum and its beam label.",
+        "open": "Quantization, clipping and pre-encoding winner retention are open.",
+        "evidence": [
+          {
+            "label": "DeepSense Scenario 41",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41",
+            "locator": "Resources > Data Labels and Additional Information, best-beam"
+          }
+        ]
+      },
+      "scene_unit_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The release defines three stored panel channels at stationary Unit 1. The generic hardware text lists four arrays.",
+        "open": "Confirm the physical panel configuration for this scenario and its calibration state.",
+        "evidence": [
+          {
+            "label": "DeepSense Scenario 41",
+            "url": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41",
+            "locator": "Resources > Data Labels vs. Collected Data > Unit 1"
+          }
+        ]
+      }
+    }
+  }
 }

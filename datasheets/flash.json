@@ -1,8 +1,8 @@
 {
   "datasheet_version": "1.1",
   "release": {
-    "name": "FLASH multimodal V2X dataset (Northeastern Genesys Lab)",
-    "version_or_date": "INFOCOM 2022 release",
+    "name": "FLASH multimodal V2X dataset",
+    "version_or_date": "INFOCOM 2022 release, documentation and public code",
     "url_or_doi": "https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications",
     "contact": ""
   },
@@ -39,9 +39,10 @@
   "index_map": {
     "_what": "Which file column or array index holds which beam, for every swept beam.",
     "column_to_beam": "each RSSI line carries its sector ID (sec:)",
-    "index_base": "native sector IDs 1-31, 61-63",
+    "index_base": "native sector IDs 1-31 and 61-63 in project and paper section V-A",
     "beam_to_pointing": "",
-    "panel_offsets": "single array"
+    "panel_offsets": "single array",
+    "scope_note": "Paper section VI-E also mentions 0-31; any archived use of sector 0 remains to verify"
   },
   "units_reference": {
     "_what": "What the stored numbers are and what they are relative to.",
@@ -53,20 +54,25 @@
   },
   "probe_set_order_timing": {
     "_what": "Which beams are measured in one sample, in what order, and when.",
-    "beams_per_sample": 34,
+    "beams_per_sample": null,
     "beam_order": "",
     "dwell_per_beam_s": null,
     "sweep_duration_s": null,
-    "timestamp_field": "'Time:' line per sweep (raw Sweep*.txt)"
+    "timestamp_field": "Time: log clock time used for sweep_time_stamp; the date is inserted by the parser",
+    "nominal_beam_set_size": 34,
+    "frame_rate_hz": "1-1.5 RF samples per second per paper section V-A",
+    "storage_order": "sector and RSSI lists in input log order"
   },
   "report_format": {
     "_what": "How readings were quantized or encoded before storage, if at all.",
     "quantization_step_db": null,
     "range_or_clipping": "",
-    "encoding": "integer RSSI (parser), inferred",
+    "encoding": "Public parser reads RSSI integers; native resolution unknown",
     "strongest_beam_identity_kept": "",
     "applicability": "applicable",
-    "na_reason": ""
+    "na_reason": "",
+    "export_filter": "Public preprocessing drops empty RSSI sweeps; intended released files inaccessible",
+    "reported_vector_label": "selected_sector computed by argmax after log parsing"
   },
   "scene_unit_map": {
     "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
@@ -113,15 +119,16 @@
       "half_power_widths_deg": "",
       "peak_gain_db": "",
       "lobe_shape": ""
-    }
+    },
+    "related_unmatched_file": "External Talon Tools sector-patterns; application to FLASH units unverified"
   },
   "sources": {
-    "report_format": "https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 42",
-    "scene_unit_map": "https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash:~:text=We%20use%20TP%2DLink%20Talon%20AD7200%20tri%2Dband%20routers%20with%20Qualcomm%20QCA9500%20IEEE%20802.11ad%20Wi%2DFi%20chips%20as%20both%20the%20BS%20and%20Rx%20at%20the%2060%20GHz%20frequency. — flash",
-    "responses": "https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash:~:text=The%20default%20codebook%20includes%20sector%20IDs%20from%201%20to%2031%20and%2061%2D63%20for%20a%20total%20of%2034%20sectors%3B%20the%20sectors%20with%20IDs%20of%2032%20to%2060%20are%20undefined. — flash",
-    "index_map": "https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 41 | https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 40 | https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 42 | https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash:~:text=sector%20IDs%20from%201%20to%2031%20and%2061%2D63 — flash",
-    "units_reference": "https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash:~:text=received%20signal%20strength%20indication%20%28RSSI%29%20at%20each%20sector. — flash",
-    "probe_set_order_timing": "https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 25 | https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 44 | https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 45 | https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 46 | https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash:~:text=for%20a%20total%20of%2034%20sectors — flash"
+    "report_format": "https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py — lines 39–42, 69–84, 102–113",
+    "scene_unit_map": "https://genesys-lab.org/papers/Infocom_FLASH.pdf — Sections V-A and V-B | https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py — lines 44–60",
+    "responses": "https://genesys-lab.org/papers/Infocom_FLASH.pdf — Section V-A | https://github.com/seemoo-lab/talon-tools — sector-patterns project",
+    "index_map": "https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py — lines 39–42, 122–136 | https://genesys-lab.org/papers/Infocom_FLASH.pdf — Sections V-A and VI-E",
+    "units_reference": "https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash — FLASH > mmWave radio | https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py — lines 39–42",
+    "probe_set_order_timing": "https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py — lines 22–84, 102–113, 129–136 | https://genesys-lab.org/papers/Infocom_FLASH.pdf — Sections III-A and V-A"
   },
   "inferred": {
     "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
@@ -132,5 +139,113 @@
     "scene_unit_map": false,
     "responses": false
   },
-  "evidence_level": "documentation_only"
+  "evidence_level": "documentation_only",
+  "maintainer_review": {
+    "scope": "Project page, INFOCOM paper and public preprocessing. The Northeastern raw and processed archive endpoints returned HTTP 403 on recheck.",
+    "grades": {
+      "responses": {
+        "rating": "Not found",
+        "grade": 0,
+        "observed": "The release identifies the Talon AD7200 codebook and cites Talon Tools. Third-party patterns exist for that model.",
+        "open": "Confirm the applicability of those patterns to the released setup and any matched public files.",
+        "evidence": [
+          {
+            "label": "FLASH INFOCOM paper",
+            "url": "https://genesys-lab.org/papers/Infocom_FLASH.pdf",
+            "locator": "Section V-A"
+          },
+          {
+            "label": "Talon Tools measured patterns",
+            "url": "https://github.com/seemoo-lab/talon-tools",
+            "locator": "sector-patterns project"
+          }
+        ]
+      },
+      "index_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The public parser keeps the recorded sector ID alongside each RSSI. The project specifies IDs 1-31 and 61-63.",
+        "open": "Confirm the sector-to-direction map and whether any IDs outside the 34 listed occur in the files.",
+        "evidence": [
+          {
+            "label": "FLASH RF preprocessing",
+            "url": "https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py",
+            "locator": "lines 39–42, 122–136"
+          },
+          {
+            "label": "FLASH INFOCOM paper",
+            "url": "https://genesys-lab.org/papers/Infocom_FLASH.pdf",
+            "locator": "Sections V-A and VI-E"
+          }
+        ]
+      },
+      "units_reference": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The measured quantity is per-sector RSSI. The public parser converts its field to integer.",
+        "open": "Confirm the scale and reference of those RSSI integers.",
+        "evidence": [
+          {
+            "label": "GENESYS FLASH release",
+            "url": "https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash",
+            "locator": "FLASH > mmWave radio"
+          },
+          {
+            "label": "FLASH RF preprocessing",
+            "url": "https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py",
+            "locator": "lines 39–42"
+          }
+        ]
+      },
+      "probe_set_order_timing": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The nominal set has 34 sectors and RF sampling is 1-1.5 Hz. The parser preserves log order and time of day.",
+        "open": "Confirm how log order and timestamp relate to individual beam acquisition.",
+        "evidence": [
+          {
+            "label": "FLASH RF preprocessing",
+            "url": "https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py",
+            "locator": "lines 22–84, 102–113, 129–136"
+          },
+          {
+            "label": "FLASH INFOCOM paper",
+            "url": "https://genesys-lab.org/papers/Infocom_FLASH.pdf",
+            "locator": "Sections III-A and V-A"
+          }
+        ]
+      },
+      "report_format": {
+        "rating": "Inferred",
+        "grade": 1,
+        "observed": "Public code parses integer RSSI, filters empty sweep records and computes stored-vector maximum labels.",
+        "open": "Confirm native reporting resolution, invalid values and clipping.",
+        "evidence": [
+          {
+            "label": "FLASH RF preprocessing",
+            "url": "https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py",
+            "locator": "lines 39–42, 69–84, 102–113"
+          }
+        ]
+      },
+      "scene_unit_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The project describes the experimental categories, two Talon roles and patched LEDE/Nexmon.",
+        "open": "Physical device/configuration and calibration by episode remain open.",
+        "evidence": [
+          {
+            "label": "FLASH INFOCOM paper",
+            "url": "https://genesys-lab.org/papers/Infocom_FLASH.pdf",
+            "locator": "Sections V-A and V-B"
+          },
+          {
+            "label": "FLASH RF preprocessing",
+            "url": "https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py",
+            "locator": "lines 44–60"
+          }
+        ]
+      }
+    }
+  }
 }

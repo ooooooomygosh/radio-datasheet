@@ -1,8 +1,8 @@
 {
   "datasheet_version": "1.1",
   "release": {
-    "name": "WiCON 28 GHz indoor/outdoor channel traces (Univ. Arizona)",
-    "version_or_date": "Google Drive files dated 2019-12; free with acknowledgement",
+    "name": "WiCON 28 GHz channel traces",
+    "version_or_date": "Published 28 GHz Drive ZIP, four channel matrices",
     "url_or_doi": "https://wicon.arizona.edu/software",
     "contact": ""
   },
@@ -58,28 +58,31 @@
     "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
     "scenes": [
       {
-        "scene_id": "indoor office",
-        "unit_id": "4x8 Tx array + Keysight E8267D PSG / horn + 9038A MXE receiver",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "Indoor office",
+        "unit_id": "Tx E8267D PSG and Rx 9038A MXE, named for this setting",
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null
       },
       {
-        "scene_id": "outdoor",
-        "unit_id": "4x8 Tx array + Keysight E8267D PSG / horn + 9038A MXE receiver",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "Outdoor",
+        "unit_id": null,
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null,
+        "notes": "Release gives 4 x 8 TX and horn setup; unit assignment to setting open"
       },
       {
-        "scene_id": "conference room",
-        "unit_id": "4x8 Tx array + Keysight E8267D PSG / horn + 9038A MXE receiver",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "Conference room",
+        "unit_id": null,
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null,
+        "notes": "Release gives global test setup; unit assignment to setting open"
       },
       {
-        "scene_id": "indoor with blockage",
-        "unit_id": "4x8 Tx array + Keysight E8267D PSG / horn + 9038A MXE receiver",
-        "calibration_id_or_date": "",
-        "firmware_or_configuration": ""
+        "scene_id": "Indoor with blockage",
+        "unit_id": null,
+        "calibration_id_or_date": null,
+        "firmware_or_configuration": null,
+        "notes": "Release gives global test setup; unit assignment to setting open"
       }
     ],
     "applicability": "applicable",
@@ -102,12 +105,12 @@
     }
   },
   "sources": {
-    "report_format": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view — Instructions.pdf, PDF page 1; ZIP local header byte 27556, compressed length 1215071 | https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view — Channel MAT files/Conference Room.mat; ZIP local header byte 48, compressed length 10173; MAT directory: channel (81, 19) double",
-    "scene_unit_map": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view — Instructions.pdf, PDF page 2; ZIP local header byte 27556, compressed length 1215071",
-    "responses": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view — Instructions.pdf, PDF page 1; ZIP local header byte 27556, compressed length 1215071",
-    "index_map": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view — Instructions.pdf, PDF page 1; ZIP local header byte 27556, compressed length 1215071",
-    "units_reference": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view — Instructions.pdf, PDF page 1; ZIP local header byte 27556, compressed length 1215071",
-    "probe_set_order_timing": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view — Instructions.pdf, PDF page 1; ZIP local header byte 27556, compressed length 1215071"
+    "report_format": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view — four Channel MAT files and Instructions.pdf p. 1",
+    "scene_unit_map": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view — Instructions.pdf pp. 1–3",
+    "responses": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view — Instructions.pdf p. 1 and archive member list | https://wicon.arizona.edu/sites/default/files/2023-02/main_mamba.pdf — Experimental measurements",
+    "index_map": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view — Instructions.pdf pp. 1, 4; channel matrices",
+    "units_reference": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view — Instructions.pdf p. 1",
+    "probe_set_order_timing": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view — Instructions.pdf p. 1"
   },
   "inferred": {
     "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
@@ -118,5 +121,93 @@
     "scene_unit_map": false,
     "responses": false
   },
-  "evidence_level": "public_documentation_and_release_metadata"
+  "evidence_level": "public_documentation_and_release_metadata",
+  "maintainer_review": {
+    "scope": "WiCON 28 GHz archive, all four channel matrices, Instructions.pdf and accompanying publications.",
+    "grades": {
+      "responses": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "Instructions give 4 x 8 TX geometry and 15 dBi boresight gain, with a 20 dBi RX horn.",
+        "open": "Confirm availability of measured per-beam TX cuts from the released setup.",
+        "evidence": [
+          {
+            "label": "WiCON 28 GHz ZIP",
+            "url": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view",
+            "locator": "Instructions.pdf p. 1 and archive member list"
+          },
+          {
+            "label": "WiCON MAMBA paper",
+            "url": "https://wicon.arizona.edu/sites/default/files/2023-02/main_mamba.pdf",
+            "locator": "Experimental measurements"
+          }
+        ]
+      },
+      "index_map": {
+        "rating": "Full",
+        "grade": 3,
+        "observed": "The 19 MATLAB columns represent TX azimuth -45 to +45 degrees in 5-degree steps. Rows are RX locations.",
+        "open": "The header illustration and MAT shape resolve the index map.",
+        "evidence": [
+          {
+            "label": "WiCON 28 GHz ZIP",
+            "url": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view",
+            "locator": "Instructions.pdf pp. 1, 4; channel matrices"
+          }
+        ]
+      },
+      "units_reference": {
+        "rating": "Full",
+        "grade": 3,
+        "observed": "The channel matrices contain RX power in dBm (1 mW reference). TX power is 0 dBm.",
+        "open": "The measurement units are documented.",
+        "evidence": [
+          {
+            "label": "WiCON 28 GHz ZIP",
+            "url": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view",
+            "locator": "Instructions.pdf p. 1"
+          }
+        ]
+      },
+      "probe_set_order_timing": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The archive identifies the 19 TX directions per location and holds the RX horn pointed at TX.",
+        "open": "Confirm actual TX acquisition order and dwell.",
+        "evidence": [
+          {
+            "label": "WiCON 28 GHz ZIP",
+            "url": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view",
+            "locator": "Instructions.pdf p. 1"
+          }
+        ]
+      },
+      "report_format": {
+        "rating": "Inferred",
+        "grade": 1,
+        "observed": "The four inspected channel matrices are MATLAB doubles.",
+        "open": "Confirm acquisition or export quantization, clipping and invalid-value rules.",
+        "evidence": [
+          {
+            "label": "WiCON 28 GHz ZIP",
+            "url": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view",
+            "locator": "four Channel MAT files and Instructions.pdf p. 1"
+          }
+        ]
+      },
+      "scene_unit_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "Instructions name the four configurations and the instruments for indoor office.",
+        "open": "Confirm physical unit reuse and gain/calibration state across the other configurations.",
+        "evidence": [
+          {
+            "label": "WiCON 28 GHz ZIP",
+            "url": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view",
+            "locator": "Instructions.pdf pp. 1–3"
+          }
+        ]
+      }
+    }
+  }
 }

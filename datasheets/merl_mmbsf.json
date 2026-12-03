@@ -2,7 +2,7 @@
   "datasheet_version": "1.1",
   "release": {
     "name": "MERL mmWave Beam-SNR Fingerprinting (mmBSF)",
-    "version_or_date": "mmBSF.zip, files dated 2020-04/05; no license stated",
+    "version_or_date": "Public mmBSF.zip, 2020 IEEE Access documentation",
     "url_or_doi": "https://www.merl.com/demos/mmBSF",
     "contact": ""
   },
@@ -53,9 +53,10 @@
   "index_map": {
     "_what": "Which file column or array index holds which beam, for every swept beam.",
     "column_to_beam": "column 'BeamIndex_k (APj)' = beam k of AP j",
-    "index_base": "1 (column names)",
-    "beam_to_pointing": "",
-    "panel_offsets": "36 columns per AP, AP1-AP3"
+    "index_base": "1 for exported BeamIndex labels",
+    "beam_to_pointing": null,
+    "panel_offsets": "36 columns per AP, AP1-AP3",
+    "native_sector_ids": null
   },
   "units_reference": {
     "_what": "What the stored numbers are and what they are relative to.",
@@ -67,20 +68,24 @@
   },
   "probe_set_order_timing": {
     "_what": "Which beams are measured in one sample, in what order, and when.",
-    "beams_per_sample": 108,
+    "beams_per_sample": 36,
     "beam_order": "",
     "dwell_per_beam_s": null,
     "sweep_duration_s": null,
-    "timestamp_field": ""
+    "timestamp_field": "",
+    "merged_row_values": 108,
+    "access_points": "AP1-AP3, sequential client beam training across APs; within-AP order open"
   },
   "report_format": {
     "_what": "How readings were quantized or encoded before storage, if at all.",
-    "quantization_step_db": 0.25,
+    "quantization_step_db": null,
     "range_or_clipping": "",
-    "encoding": "quantized, 0.25 dB step (paper)",
+    "encoding": "0.25 dB router-output step in paper; delivered CSV processing unresolved",
     "strongest_beam_identity_kept": "",
     "applicability": "applicable",
-    "na_reason": ""
+    "na_reason": "",
+    "device_quantization_step_db": 0.25,
+    "observed_day1_csv": "Day 1 training values fit nearest 1/16 dB rounded at two decimal places. No averaging rule was inferred."
   },
   "scene_unit_map": {
     "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
@@ -109,13 +114,13 @@
   },
   "responses": {
     "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
-    "form": "figure (third-party chamber patterns, 3 beams)",
-    "file": "",
-    "measured_on_unit_id": "",
-    "covers_all_swept_beams": "",
+    "form": "third-party measured examples",
+    "file": "TR2020-054 Figure 1(b): two TX plots, one quasi-omni RX plot",
+    "measured_on_unit_id": null,
+    "covers_all_swept_beams": "no",
     "angular_cut": "",
     "angular_grid_deg": "",
-    "measurement_method": "chamber (TU Darmstadt)",
+    "measurement_method": "chamber on external Talon hardware",
     "parametric": {
       "peak_angle_deg": "",
       "half_power_widths_deg": "",
@@ -124,12 +129,12 @@
     }
   },
   "sources": {
-    "report_format": "https://www.merl.com/publications/docs/TR2020-054.pdf#page=6 — TR2020-054.pdf, PDF page 6",
-    "scene_unit_map": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Configuration, HTML line 13292; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Configuration, HTML line 13294; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Configuration, HTML line 13296; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Configuration, HTML line 13298; ZIP local header byte 4232556, compressed length 217302",
-    "responses": "https://www.merl.com/publications/docs/TR2020-054.pdf#page=5 — TR2020-054.pdf, PDF page 5, Figure 1(b) caption | https://www.merl.com/publications/docs/TR2020-054.pdf#page=6 — TR2020-054.pdf, PDF page 6",
-    "index_map": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Data Format / column header, HTML line 13468; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Data Format / column header, HTML line 13469; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Data Format / column header, HTML line 13474; ZIP local header byte 4232556, compressed length 217302",
-    "units_reference": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > mmWave Beam SNR, HTML line 13271; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > mmWave Beam SNR, HTML line 13269; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/publications/docs/TR2020-054.pdf#page=6 — TR2020-054.pdf, PDF page 6",
-    "probe_set_order_timing": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Data Format / beam SNR fields, HTML line 13317; ZIP local header byte 4232556, compressed length 217302"
+    "report_format": "https://www.merl.com/publications/docs/TR2020-054.pdf — Section III-B, after Equation (1) | https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF_trainData.csv only",
+    "scene_unit_map": "https://www.merl.com/research/highlights/mmBSF — In-house Measurement | https://www.merl.com/publications/docs/TR2020-054.pdf — Section III-C and Figure 3",
+    "responses": "https://www.merl.com/publications/docs/TR2020-054.pdf — Figure 1(b), Sections III-A to III-C | https://github.com/seemoo-lab/talon-tools — sector-patterns project",
+    "index_map": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF_trainData.csv header | https://www.merl.com/publications/docs/TR2020-054.pdf — Section III, sector-index description",
+    "units_reference": "https://www.merl.com/publications/docs/TR2020-054.pdf — Section III-B, Equation (1), and Figure 4",
+    "probe_set_order_timing": "https://www.merl.com/publications/docs/TR2020-054.pdf — Sections III-A to III-C"
   },
   "inferred": {
     "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
@@ -140,5 +145,108 @@
     "scene_unit_map": false,
     "responses": false
   },
-  "evidence_level": "public_documentation_and_release_metadata"
+  "evidence_level": "public_documentation_and_release_metadata",
+  "maintainer_review": {
+    "scope": "MERL release, three papers and the Day 1 training CSV for the numerical-format check.",
+    "grades": {
+      "responses": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The paper shows two transmit patterns and one quasi-omni receive example, measured on external Talon hardware.",
+        "open": "Confirm which sector IDs and hardware revisions match the three APs, and whether matching patterns are available.",
+        "evidence": [
+          {
+            "label": "MERL IEEE Access paper",
+            "url": "https://www.merl.com/publications/docs/TR2020-054.pdf",
+            "locator": "Figure 1(b), Sections III-A to III-C"
+          },
+          {
+            "label": "Talon Tools measured patterns",
+            "url": "https://github.com/seemoo-lab/talon-tools",
+            "locator": "sector-patterns project"
+          }
+        ]
+      },
+      "index_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The public CSV headers identify AP1-AP3 and BeamIndex_1 through BeamIndex_36.",
+        "open": "A per-AP export-column-to-transmitted-sector ID map and orientation are open.",
+        "evidence": [
+          {
+            "label": "MERL mmBSF ZIP",
+            "url": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip",
+            "locator": "mmBSF_trainData.csv header"
+          },
+          {
+            "label": "MERL IEEE Access paper",
+            "url": "https://www.merl.com/publications/docs/TR2020-054.pdf",
+            "locator": "Section III, sector-index description"
+          }
+        ]
+      },
+      "units_reference": {
+        "rating": "Full",
+        "grade": 3,
+        "observed": "Each column is beam SNR in dB, referenced to the noise variance in the paper’s definition.",
+        "open": "The documented beam-SNR convention is sufficient for this item.",
+        "evidence": [
+          {
+            "label": "MERL IEEE Access paper",
+            "url": "https://www.merl.com/publications/docs/TR2020-054.pdf",
+            "locator": "Section III-B, Equation (1), and Figure 4"
+          }
+        ]
+      },
+      "probe_set_order_timing": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The AP transmits directional sectors and the client listens quasi-omnidirectionally. The client trains across APs sequentially.",
+        "open": "Within-AP acquisition order and dwell remain open.",
+        "evidence": [
+          {
+            "label": "MERL IEEE Access paper",
+            "url": "https://www.merl.com/publications/docs/TR2020-054.pdf",
+            "locator": "Sections III-A to III-C"
+          }
+        ]
+      },
+      "report_format": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "MERL reports a 0.25 dB device step. Day 1 CSV values fit a 1/16 dB grid rounded to two decimals.",
+        "open": "Confirm how the device readings were combined or transformed before export, and any range/validity rule.",
+        "evidence": [
+          {
+            "label": "MERL IEEE Access paper",
+            "url": "https://www.merl.com/publications/docs/TR2020-054.pdf",
+            "locator": "Section III-B, after Equation (1)"
+          },
+          {
+            "label": "MERL mmBSF ZIP",
+            "url": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip",
+            "locator": "mmBSF_trainData.csv only"
+          }
+        ]
+      },
+      "scene_unit_map": {
+        "rating": "Partial",
+        "grade": 2,
+        "observed": "The release identifies three APs, a client, and training/test placements over three measurement days.",
+        "open": "Device and firmware continuity and gain/calibration history across APs and days remain open.",
+        "evidence": [
+          {
+            "label": "MERL mmBSF release",
+            "url": "https://www.merl.com/research/highlights/mmBSF",
+            "locator": "In-house Measurement"
+          },
+          {
+            "label": "MERL IEEE Access paper",
+            "url": "https://www.merl.com/publications/docs/TR2020-054.pdf",
+            "locator": "Section III-C and Figure 3"
+          }
+        ]
+      }
+    }
+  }
 }

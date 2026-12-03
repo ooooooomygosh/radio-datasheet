@@ -1,0 +1,161 @@
+release,item,n,label,url,locator
+deep_sense_tb1,index_map,1,DeepSense Scenario 1,https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1,Resources > Data Labels
+deep_sense_tb1,index_map,2,DeepSense codebook ZIP,https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip,plot_codebook_beams.m lines 5–16
+deep_sense_tb1,index_map,3,Dataset-author digital-twin plotting script,https://github.com/acyiobs/digital_twin/blob/3a6c77f2200fe036d9ed26875f65cbb0855a21fe/maltab/plot_beam_codebooks.m,lines 39–56; matched digital-twin codebook comparison
+deep_sense_tb1,units_reference,1,DeepSense Scenario 1,https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1,Collected Data and Resources
+deep_sense_tb1,units_reference,2,DeepSense Scenario 35,https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-35,Additional Information > Warning on NaN values
+deep_sense_tb1,probe_set_order_timing,1,DeepSense scenario API,https://www.deepsense6g.net/api/scenarios/all,"scenario-1 through scenario-9; scenarios-10-12 and scenarios-13-15, resources and collectedData"
+deep_sense_tb1,report_format,1,DeepSense Scenario 35,https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-35,Additional Information > Warning on NaN values
+deep_sense_tb1,report_format,2,DeepSense Scenario 1,https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1,Resources > Data Labels
+deep_sense_tb1,scene_unit_map,1,DeepSense Scenarios 10–12,https://www.deepsense6g.net/scenarios/Scenarios%2010-19/scenarios-10-12,Overview and Collected Data
+deep_sense_tb1,scene_unit_map,2,DeepSense Scenarios 13–15,https://www.deepsense6g.net/scenarios/Scenarios%2010-19/scenarios-13-15,Overview and Collected Data
+deep_sense_tb1,scene_unit_map,3,DeepSense dataset paper,https://arxiv.org/pdf/2211.09769,Table I
+deep_sense_tb1,scene_unit_map,4,DeepSense Scenario 35,https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-35,Collected Data
+deep_sense_tb1,responses,1,DeepSense codebook ZIP,https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip,"readme.txt; plot_codebook_beams.m lines 1–14, 20–28; codebook_beams/*.mat"
+deep_sense_s41,index_map,1,DeepSense Scenario 41,https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41,"Resources > Data Labels, three-panel table"
+deep_sense_s41,units_reference,1,DeepSense Scenario 41,https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41,"Resources > Additional Information, max-pwr/min-pwr"
+deep_sense_s41,probe_set_order_timing,1,DeepSense Scenario 41,https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41,"Overview; Additional Information, timestamp and sweep-duration"
+deep_sense_s41,report_format,1,DeepSense Scenario 41,https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41,"Resources > Data Labels and Additional Information, best-beam"
+deep_sense_s41,scene_unit_map,1,DeepSense Scenario 41,https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41,Resources > Data Labels vs. Collected Data > Unit 1
+deep_sense_s41,responses,1,DeepSense Scenario 41,https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41,Resources > Data Labels and link to beam illustration
+deep_sense_s41,responses,2,DeepSense codebook ZIP,https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip,plot_codebook_beams.m line 1
+deep_sense_v2v,index_map,1,DeepSense Scenarios 36–39,https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39,"Additional Information, pwr1–pwr4 and unit1_overall-beam"
+deep_sense_v2v,units_reference,1,DeepSense-V2V paper,https://arxiv.org/pdf/2406.17908,"Section IV-B, power-distance discussion"
+deep_sense_v2v,units_reference,2,DeepSense Scenarios 36–39,https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39,"Additional Information, max-pwr/min-pwr"
+deep_sense_v2v,probe_set_order_timing,1,DeepSense-V2V paper,https://arxiv.org/pdf/2406.17908,Section II and sensor specification table
+deep_sense_v2v,probe_set_order_timing,2,DeepSense Scenarios 36–39,https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39,"Additional Information, Timestamp and seq_index"
+deep_sense_v2v,report_format,1,DeepSense Scenarios 36–39,https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39,"Additional Information, pwr1_best-beam and unit1_overall-beam"
+deep_sense_v2v,scene_unit_map,1,DeepSense Scenarios 36–39,https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39,Overview and Additional Information
+deep_sense_v2v,scene_unit_map,2,DeepSense-V2V paper,https://arxiv.org/pdf/2406.17908,Testbed and measurement sections
+deep_sense_v2v,responses,1,DeepSense Scenarios 36–39,https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39,Overview and Collected Data
+deep_sense_v2v,responses,2,DeepSense-V2V paper,https://arxiv.org/pdf/2406.17908,Table of sensor specifications
+deep_sense_v2v,responses,3,DeepSense codebook ZIP,https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip,plot_codebook_beams.m line 1
+flash,index_map,1,FLASH RF preprocessing,https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py,"lines 39–42, 122–136"
+flash,index_map,2,FLASH INFOCOM paper,https://genesys-lab.org/papers/Infocom_FLASH.pdf,Sections V-A and VI-E
+flash,units_reference,1,GENESYS FLASH release,https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash,FLASH > mmWave radio
+flash,units_reference,2,FLASH RF preprocessing,https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py,lines 39–42
+flash,probe_set_order_timing,1,FLASH RF preprocessing,https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py,"lines 22–84, 102–113, 129–136"
+flash,probe_set_order_timing,2,FLASH INFOCOM paper,https://genesys-lab.org/papers/Infocom_FLASH.pdf,Sections III-A and V-A
+flash,report_format,1,FLASH RF preprocessing,https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py,"lines 39–42, 69–84, 102–113"
+flash,scene_unit_map,1,FLASH INFOCOM paper,https://genesys-lab.org/papers/Infocom_FLASH.pdf,Sections V-A and V-B
+flash,scene_unit_map,2,FLASH RF preprocessing,https://github.com/batoolsalehi/FL-based-Sector-Selection/blob/94cd337d0b6c122d081767ae60e19641c0971a97/preprocessing/csv_RF.py,lines 44–60
+flash,responses,1,FLASH INFOCOM paper,https://genesys-lab.org/papers/Infocom_FLASH.pdf,Section V-A
+flash,responses,2,Talon Tools measured patterns,https://github.com/seemoo-lab/talon-tools,sector-patterns project
+yokohama_60,index_map,1,Yokohama release ZIP,https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1,"configure_60GHz.m lines 29–45; plot_spectra_yokohama.m lines 95, 162, 201"
+yokohama_60,units_reference,1,Yokohama release ZIP,https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1,README.pdf p. 5; ADPS_fixed/NTTCom_E/NTTCom_001_60GHz.mat; plot_spectra_yokohama.m
+yokohama_60,units_reference,2,Niigata lab release notes,https://radio.eng.niigata-u.ac.jp/datasets/mm-wave/,Measurement Method
+yokohama_60,units_reference,3,Dual-band sounder paper,https://doi.org/10.1109/ICCWorkshops53468.2022.9814563,Section II
+yokohama_60,probe_set_order_timing,1,Yokohama release ZIP,https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1,configure_60GHz.m lines 29–45
+yokohama_60,probe_set_order_timing,2,Niigata lab release notes,https://radio.eng.niigata-u.ac.jp/datasets/mm-wave/,Measurement Method
+yokohama_60,probe_set_order_timing,3,Dual-band sounder paper,https://doi.org/10.1109/ICCWorkshops53468.2022.9814563,Measurement sequence
+yokohama_60,report_format,1,Yokohama release ZIP,https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1,main_clustering.m lines 299–329; NTTCom_001_60GHz.mat
+yokohama_60,scene_unit_map,1,Niigata lab release notes,https://radio.eng.niigata-u.ac.jp/datasets/mm-wave/,Measurement Method and routes
+yokohama_60,scene_unit_map,2,Yokohama release ZIP,https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1,README.pdf pp. 2–4 and Gen_AntPat.m
+yokohama_60,responses,1,Yokohama release ZIP,https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1,"clustering/antenna/AntPat/AntPat_Tx{1..4}_Avg.mat; Gen_AntPat.m lines 19–28, 43–49"
+yokohama_60,responses,2,Dual-band sounder paper,https://doi.org/10.1109/ICCWorkshops53468.2022.9814563,Sounder and measured pattern description
+yokohama_24,index_map,1,Yokohama release ZIP,https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1,"configure_24GHz.m lines 34–51; plot_spectra_yokohama.m lines 97, 164, 203"
+yokohama_24,units_reference,1,Yokohama release ZIP,https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1,README.pdf p. 5; ADPS_fixed/NTTCom_E/NTTCom_001_24GHz.mat; plot_spectra_yokohama.m
+yokohama_24,units_reference,2,Niigata lab release notes,https://radio.eng.niigata-u.ac.jp/datasets/mm-wave/,Measurement Method
+yokohama_24,units_reference,3,Dual-band sounder paper,https://doi.org/10.1109/ICCWorkshops53468.2022.9814563,Section II
+yokohama_24,probe_set_order_timing,1,Yokohama release ZIP,https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1,configure_24GHz.m lines 37–51
+yokohama_24,probe_set_order_timing,2,Niigata lab release notes,https://radio.eng.niigata-u.ac.jp/datasets/mm-wave/,Measurement Method
+yokohama_24,probe_set_order_timing,3,Dual-band sounder paper,https://doi.org/10.1109/ICCWorkshops53468.2022.9814563,Measurement sequence
+yokohama_24,report_format,1,Yokohama release ZIP,https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1,main_clustering.m lines 299–329; NTTCom_001_24GHz.mat
+yokohama_24,scene_unit_map,1,Niigata lab release notes,https://radio.eng.niigata-u.ac.jp/datasets/mm-wave/,Measurement Method and routes
+yokohama_24,scene_unit_map,2,Yokohama release ZIP,https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1,README.pdf pp. 2–4 and Gen_AntPat_24GHz.m
+yokohama_24,responses,1,Yokohama release ZIP,https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1,"clustering/antenna/AntPat/*_24GHz.mat; Gen_AntPat_24GHz.m lines 9–81, 90–105"
+yokohama_24,responses,2,Dual-band sounder paper,https://doi.org/10.1109/ICCWorkshops53468.2022.9814563,Sounder and measured pattern description
+merl_mmbsf,index_map,1,MERL mmBSF ZIP,https://www.merl.com/research/highlights/mmBSF/mmBSF.zip,mmBSF_trainData.csv header
+merl_mmbsf,index_map,2,MERL IEEE Access paper,https://www.merl.com/publications/docs/TR2020-054.pdf,"Section III, sector-index description"
+merl_mmbsf,units_reference,1,MERL IEEE Access paper,https://www.merl.com/publications/docs/TR2020-054.pdf,"Section III-B, Equation (1), and Figure 4"
+merl_mmbsf,probe_set_order_timing,1,MERL IEEE Access paper,https://www.merl.com/publications/docs/TR2020-054.pdf,Sections III-A to III-C
+merl_mmbsf,report_format,1,MERL IEEE Access paper,https://www.merl.com/publications/docs/TR2020-054.pdf,"Section III-B, after Equation (1)"
+merl_mmbsf,report_format,2,MERL mmBSF ZIP,https://www.merl.com/research/highlights/mmBSF/mmBSF.zip,mmBSF_trainData.csv only
+merl_mmbsf,scene_unit_map,1,MERL mmBSF release,https://www.merl.com/research/highlights/mmBSF,In-house Measurement
+merl_mmbsf,scene_unit_map,2,MERL IEEE Access paper,https://www.merl.com/publications/docs/TR2020-054.pdf,Section III-C and Figure 3
+merl_mmbsf,responses,1,MERL IEEE Access paper,https://www.merl.com/publications/docs/TR2020-054.pdf,"Figure 1(b), Sections III-A to III-C"
+merl_mmbsf,responses,2,Talon Tools measured patterns,https://github.com/seemoo-lab/talon-tools,sector-patterns project
+indoor_60ghz_beam_map,index_map,1,Politecnico di Milano DataPort record,https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements,Scripts > data_visualizer.m lines 7–16
+indoor_60ghz_beam_map,units_reference,1,Politecnico di Milano DataPort record,https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements,"Abstract and Scripts > data_visualizer.m, lines 24–33 and 80–92"
+indoor_60ghz_beam_map,units_reference,2,Politecnico di Milano DataPort record,https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements,"Preprocessing_example.m lines 40–47, 155–166"
+indoor_60ghz_beam_map,probe_set_order_timing,1,Politecnico di Milano DataPort record,https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements,"Abstract and Instructions, raw filenames"
+indoor_60ghz_beam_map,probe_set_order_timing,2,Scazzoli et al. acquisition paper,https://arxiv.org/pdf/2605.05824,"Sections 2.1, 2.2 and 3"
+indoor_60ghz_beam_map,probe_set_order_timing,3,Politecnico di Milano DataPort record,https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements,"Preprocessing_example.m lines 20–47, 135–166"
+indoor_60ghz_beam_map,report_format,1,Politecnico di Milano DataPort record,https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements,Abstract and Scripts > data_visualizer.m lines 7–10
+indoor_60ghz_beam_map,report_format,2,Politecnico di Milano DataPort record,https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements,"Preprocessing_example.m lines 40–47, 155–166"
+indoor_60ghz_beam_map,scene_unit_map,1,Politecnico di Milano DataPort record,https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements,Abstract
+indoor_60ghz_beam_map,scene_unit_map,2,Scazzoli et al. acquisition paper,https://arxiv.org/pdf/2605.05824,Section 3
+indoor_60ghz_beam_map,responses,1,Politecnico di Milano DataPort record,https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements,Abstract and Instructions
+indoor_60ghz_beam_map,responses,2,Scazzoli et al. acquisition paper,https://arxiv.org/pdf/2605.05824,Section 3 and Figures 4–5
+mmwave_radio_slam,index_map,1,Tampere DataPort record and supporting files,https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset,"Instructions Fig. 2; TAU_sensing_scripts.zip > Auxiliary_functions/load_IQ_data.m lines 19, 34–41"
+mmwave_radio_slam,units_reference,1,Tampere DataPort record and supporting files,https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset,Instructions pp. 5–6; load_IQ_data.m lines 25–41; load_measurements_IQ_example.m lines 59–63
+mmwave_radio_slam,probe_set_order_timing,1,Tampere DataPort record and supporting files,https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset,Instructions Fig. 2 and naming convention
+mmwave_radio_slam,probe_set_order_timing,2,Tampere JSAC paper,https://arxiv.org/pdf/2312.13741,Section V-B
+mmwave_radio_slam,report_format,1,Tampere DataPort record and supporting files,https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset,TAU_sensing_scripts.zip > load_IQ_data.m lines 21–31
+mmwave_radio_slam,scene_unit_map,1,Tampere DataPort record and supporting files,https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset,"Dataset_Description_and_Instructions.pdf pp. 1, 4–5"
+mmwave_radio_slam,scene_unit_map,2,Tampere JSAC paper,https://arxiv.org/pdf/2312.13741,Section V-B
+mmwave_radio_slam,responses,1,Tampere DataPort record and supporting files,https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset,Dataset_Description_and_Instructions.pdf Table I
+mmwave_radio_slam,responses,2,Tampere JSAC paper,https://arxiv.org/pdf/2312.13741,Section V-B
+usc_beam_pair_iq_60,index_map,1,USC TX sweep example,https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainTX.py#L26-L33,lines 26–33
+usc_beam_pair_iq_60,index_map,2,USC RX sweep example,https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainRX.py#L45-L79,lines 45–79
+usc_beam_pair_iq_60,index_map,3,USC DataPort release,https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band,data.beamIndexRX / data.beamIndexTXdetect
+usc_beam_pair_iq_60,index_map,4,USC DataPort release,https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band,scripts.zip > mainAnalysis.m lines 18–44; mainPostProcess.py lines 45–55
+usc_beam_pair_iq_60,units_reference,1,USC SNR decoder,https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/libraryCommunications.py,lines 207–218 and 420–425
+usc_beam_pair_iq_60,units_reference,2,USC I/Q reader,https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/librarySDR.py#L228-L240,lines 228–240
+usc_beam_pair_iq_60,probe_set_order_timing,1,USC DataPort release,https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band,"Description, acquisition procedure"
+usc_beam_pair_iq_60,probe_set_order_timing,2,USC TX sweep example,https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainTX.py#L26-L33,lines 26–33
+usc_beam_pair_iq_60,probe_set_order_timing,3,USC RX sweep example,https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainRX.py#L45-L79,lines 45–58
+usc_beam_pair_iq_60,report_format,1,USC I/Q reader,https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/librarySDR.py#L228-L240,lines 228–240
+usc_beam_pair_iq_60,report_format,2,USC RX sweep example,https://github.com/alphansahin/mmWaveSDR/blob/main/example_beamSweepingExperiment/mainRX.py#L45-L79,lines 76–79
+usc_beam_pair_iq_60,report_format,3,USC platform and experiment paper,https://arxiv.org/pdf/2302.08444,Sections II and IV
+usc_beam_pair_iq_60,report_format,4,USC DataPort release,https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band,scripts.zip > mainPostProcess.py lines 45–55 and libraryCommunications.py lines 207–236
+usc_beam_pair_iq_60,scene_unit_map,1,USC DataPort release,https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band,Description
+usc_beam_pair_iq_60,scene_unit_map,2,USC platform and experiment paper,https://arxiv.org/pdf/2302.08444,Section IV and Fig. 6
+usc_beam_pair_iq_60,responses,1,USC DataPort release,https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band,Description and data fields
+usc_beam_pair_iq_60,responses,2,USC platform and experiment paper,https://arxiv.org/pdf/2302.08444,Section IV and Fig. 6
+radio_vision_slam_isac,index_map,1,Radio-Vision SLAM Zenodo v1,https://zenodo.org/records/22896456,data/calibration/beam2.xlsx; traceS/rsrp/pss 1.txt; heapmap2angle.m lines 8–24; run_beam_management_bright.m lines 292–306
+radio_vision_slam_isac,units_reference,1,Radio-Vision SLAM Zenodo v1,https://zenodo.org/records/22896456,README.md lines 68–75; pss 1.txt; code/data_example/read_dataset.py lines 88–90
+radio_vision_slam_isac,probe_set_order_timing,1,Radio-Vision SLAM Zenodo v1,https://zenodo.org/records/22896456,README.md lines 62–75 and included experiments
+radio_vision_slam_isac,report_format,1,Radio-Vision SLAM Zenodo v1,https://zenodo.org/records/22896456,README.md lines 72 and 150–158; BMRead.m lines 6–10; data/beam_management/bright/los/noblock/trace1-0-1/rsrp/pss 1.txt
+radio_vision_slam_isac,scene_unit_map,1,Radio-Vision SLAM Zenodo v1,https://zenodo.org/records/22896456,"Included experiments; README.md lines 34–59, 77–84"
+radio_vision_slam_isac,responses,1,Radio-Vision SLAM Zenodo v1,https://zenodo.org/records/22896456,README.md lines 70–75; data.zip > data/calibration/beam2.xlsx
+ku_leuven_26,index_map,1,KU Leuven Description of Comms Data,https://rdr.kuleuven.be/api/access/datafile/27326,pp. 1–2
+ku_leuven_26,index_map,2,Van Berlo et al. technical paper,https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf,Section III
+ku_leuven_26,units_reference,1,KU Leuven Description of Comms Data,https://rdr.kuleuven.be/api/access/datafile/27326,"p. 1, Data structure"
+ku_leuven_26,units_reference,2,KU Leuven binary2npy.c,https://rdr.kuleuven.be/api/access/datafile/27546,lines 213–219
+ku_leuven_26,units_reference,3,Van Berlo et al. technical paper,https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf,Section IV-C
+ku_leuven_26,probe_set_order_timing,1,KU Leuven Description of Comms Data,https://rdr.kuleuven.be/api/access/datafile/27326,"p. 1, capture timing and data structure"
+ku_leuven_26,probe_set_order_timing,2,Van Berlo et al. technical paper,https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf,Section III
+ku_leuven_26,report_format,1,KU Leuven binary2npy.c,https://rdr.kuleuven.be/api/access/datafile/27546,lines 211–219
+ku_leuven_26,scene_unit_map,1,KU Leuven Description of Comms Data,https://rdr.kuleuven.be/api/access/datafile/27326,pp. 2–8
+ku_leuven_26,scene_unit_map,2,Van Berlo et al. technical paper,https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf,Section III
+ku_leuven_26,responses,1,Van Berlo et al. technical paper,https://pure.tue.nl/ws/files/352899924/26_GHz_OFDM_and_77_GHz_FMCW_Radar_Dataset_for_Domain_Shift_Invariant_Blockage_Prediction.pdf,Fig. 1(c) and Section III
+ku_leuven_26,responses,2,KU Leuven Description of Comms Data,https://rdr.kuleuven.be/api/access/datafile/27326,p. 2
+wicon_28ghz,index_map,1,WiCON 28 GHz ZIP,https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view,"Instructions.pdf pp. 1, 4; channel matrices"
+wicon_28ghz,units_reference,1,WiCON 28 GHz ZIP,https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view,Instructions.pdf p. 1
+wicon_28ghz,probe_set_order_timing,1,WiCON 28 GHz ZIP,https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view,Instructions.pdf p. 1
+wicon_28ghz,report_format,1,WiCON 28 GHz ZIP,https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view,four Channel MAT files and Instructions.pdf p. 1
+wicon_28ghz,scene_unit_map,1,WiCON 28 GHz ZIP,https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view,Instructions.pdf pp. 1–3
+wicon_28ghz,responses,1,WiCON 28 GHz ZIP,https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view,Instructions.pdf p. 1 and archive member list
+wicon_28ghz,responses,2,WiCON MAMBA paper,https://wicon.arizona.edu/sites/default/files/2023-02/main_mamba.pdf,Experimental measurements
+wicon_29ghz,index_map,1,WiCON 29 GHz ZIP,https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view,Instructions.pdf pp. 1–3 and all five scenario MAT headers
+wicon_29ghz,units_reference,1,WiCON 29 GHz ZIP,https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view,Instructions.pdf p. 3
+wicon_29ghz,units_reference,2,WiCON TWC paper,https://wicon.arizona.edu/sites/default/files/2023-02/twc_final_compressed.pdf,Fig. 7 and discussion
+wicon_29ghz,probe_set_order_timing,1,WiCON 29 GHz ZIP,https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view,"Instructions.pdf pp. 1, 3"
+wicon_29ghz,report_format,1,WiCON 29 GHz ZIP,https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view,"scenario1.mat through scenario5.mat, results"
+wicon_29ghz,scene_unit_map,1,WiCON 29 GHz ZIP,https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view,Instructions.pdf pp. 1–2
+wicon_29ghz,scene_unit_map,2,WiCON TWC paper,https://wicon.arizona.edu/sites/default/files/2023-02/twc_final_compressed.pdf,Section VIII-A
+wicon_29ghz,responses,1,WiCON 29 GHz ZIP,https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view,Instructions.pdf p. 1
+wicon_29ghz,responses,2,WiCON TWC paper,https://wicon.arizona.edu/sites/default/files/2023-02/twc_final_compressed.pdf,Section VIII-A
+mmobile_28,index_map,1,mMobile analysis script,https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m,lines 31–35 and 50–55
+mmobile_28,index_map,2,mMobile public repository,https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c,dataset/indoor_2_5m_data.mat and outdoor_30m_data.mat variable directories
+mmobile_28,units_reference,1,mMobile analysis script,https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m,lines 19 and 34–55
+mmobile_28,units_reference,2,mMobile public repository,https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c,README and sample MAT headers
+mmobile_28,probe_set_order_timing,1,mMobile public repository,https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c,README > Overview
+mmobile_28,probe_set_order_timing,2,mMobile mmNets paper,https://wcsng.ucsd.edu/files/mmobile.pdf,Mobility Dataset and Table 2
+mmobile_28,probe_set_order_timing,3,mMobile analysis script,https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m,lines 38–46
+mmobile_28,report_format,1,mMobile public repository,https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c,dataset/indoor_2_5m_data.mat and outdoor_30m_data.mat
+mmobile_28,scene_unit_map,1,mMobile mmNets paper,https://wcsng.ucsd.edu/files/mmobile.pdf,"Phased array and Calibration, Table 2"
+mmobile_28,scene_unit_map,2,mMobile analysis script,https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m,lines 6–12
+mmobile_28,responses,1,mMobile mmNets paper,https://wcsng.ucsd.edu/files/mmobile.pdf,Phased array and Calibration; Fig. 3(d); Mobility Dataset
+mmobile_28,responses,2,mMobile public repository,https://github.com/ucsdwcsng/mMobile/tree/d8192cccd0252249e3f9137dd5059b7e7df0ed9c,repository file inventory
