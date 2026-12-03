@@ -128,12 +128,12 @@ Arms of the checks and of the remaining files:
 | `A2.csv` | Accuracy metrics; extra measurements after the first decision; 5, 6, 8 probes | Testbed 1 | Four probes with the record against six with the probe rule |
 | `A3.csv` | Gain by tercile of sweep dynamic range; loss against a smoothed reference | Testbed 1 | Not used in the article |
 | `B1.csv` | Record selector with 0 to 800 local sweeps per scene against learners trained on local sweeps only | Testbed 1 | Local-sweeps paragraph; Fig. 4; lesson 4; abstract |
-| `B2.csv` | Learners trained on measured sweeps of other scenes of the same unit | Testbed 1 | Fig. 4(b), dotted line |
+| `B2.csv` | Learners trained on measured sweeps of other scenes of the same unit | Testbed 1 | Loss of the lookup trained on other scenes; Fig. 4(b), dotted line; lesson 4 |
 | `B3.csv` | Interpolation selectors that use no record | Testbed 1 | Not used in the article |
 | `COMMON.csv` | `STRONG`, `PUB`, `NOM45` at four probes, five metrics | Testbed 1 | Same values as the headline rows of `A1.csv` |
 | `D1.csv` | Detection of index and unit errors with the transmitter's bearing known, by number of sweeps | Testbed 1; V2V front panel; Scenario 41 panels | Sweeps that reveal errors; Fig. 2 |
 | `D2.csv` | Detection without positions: candidate tables against measured sweeps; 2 dB grid check | Testbed 1 | Sweeps that reveal errors; Fig. 2 |
-| `D3.csv` | Verdicts of the record check in `checkers/verify_record` by true state and number of sweeps | Testbed 1; V2V front panel; Scenario 41 panels | Twenty-sweep results; abstract |
+| `D3.csv` | Verdicts of the record check in `checkers/verify_record` by true state and number of sweeps | Testbed 1; V2V front panel; Scenario 41 panels | Twenty-sweep results; one-sided check; abstract |
 | `G1.csv` | Ten injected errors at 2, 4, 8 probes; per-receiver losses and costs; summaries across receivers | 12 receivers of five collections, plus Testbed 1 on all eleven scenes | Table 1 cost column; Fig. 5(b); 12-receiver section; lesson 1; abstract |
 | `G1_per_receiver_wide.csv` | One row per receiver with the four-probe points and intervals of `G1.csv` (own header) | Same | Fig. 5(b) |
 | `G1x.csv` | Further rows of the same experiment: table sizes, shifted probes, differences to `STRONG`, counts by collection, choice among five candidate conventions | Same 12 receivers | Counts by collection; receivers where an error puts the lookup behind the probe rule; open challenges |
@@ -145,7 +145,7 @@ Arms of the checks and of the remaining files:
 | `T1.csv` | Response descriptions from the idealized array up to the full published responses | Testbed 1 | Beam-shape paragraph |
 | `T2.csv` | Coarser forms of the responses: angular step, clipping, rounding, rank, lobes (five table seeds) | Testbed 1 | 1 dB steps and record size |
 | `T2_absolute_db.csv`, `T2_three_seed.csv` | Mean loss of the `T2.csv` arms; the same analysis with three table seeds | Testbed 1 | Not used in the article |
-| `T3.csv` | Errors in the responses: pointing shift, pointing and gain error per beam, lobe width, floor, index shift | Testbed 1 | Pointing error; Fig. 3(b) |
+| `T3.csv` | Errors in the responses: pointing shift, pointing and gain error per beam, lobe width, floor, index shift | Testbed 1 | Pointing error; gain error of 1 dB; Fig. 3(b) |
 | `T4.csv` | Errors in the street model: prior rotation, blocked share, clutter, path count, narrowed prior | Testbed 1 | Street-model costs; Fig. 3 |
 | `V42.csv` | Independent recomputation of `T1.csv`, `T2.csv`, `T3.csv`, with a finer grid of gain errors | Testbed 1 | Gain error of 0.15 dB; Fig. 3(b) |
 | `V45.csv` | Independent recomputation of values from `A1.csv`, `S4.csv`, `D2.csv`, `S2.csv`, `X09.csv`, `X01.csv`; `note.delivered` holds the original value | Testbed 1; MERL | Not used in the article |
@@ -174,7 +174,7 @@ The folder `earlier/` holds two tables of an earlier run under their original na
 
 | File | What was measured | Receivers | Use in the article |
 |---|---|---|---|
-| `earlier/E3.csv` | Loss of the probe rule, gain of a lookup trained on local sweeps, and probe spacing in beamwidths, at 1 to 16 probes | 26 receivers at 24 to 63 GHz | Probe spacing; Fig. 5(a) top axis; carrier frequencies of the 13 receivers; lesson 2 |
+| `earlier/E3.csv` | Loss of the probe rule, gain of a lookup trained on local sweeps, and probe spacing in beamwidths, at 1 to 16 probes | 26 receivers at 24 to 63 GHz | Probe spacing; Fig. 5(a) top axis; lesson 2 |
 | `earlier/E9.csv` | Five paired differences on passes over the seven main scenes that were held out and scored once | Testbed 1 | Held-out gain and costs; Fig. 3(a), circles |
 
 The six files in [`../bench/results/`](../bench/results/) are older aggregate tables with a shorter header of 14 columns. They have no `dataset`, band, support, `note`, or digest columns, and `endpoint` and `energy_distance` are columns of their own.
@@ -183,11 +183,11 @@ The six files in [`../bench/results/`](../bench/results/) are older aggregate ta
 |---|---|---|---|
 | `A1.csv` | Subset of the four-probe rows of `A1.csv` above | Testbed 1 | Same values |
 | `B3.csv` | Guarded interpolation, mean and 95th-percentile loss | Testbed 1 | Not used in the article |
-| `E3.csv` | Loss of the probe rule at four probes | 13 receivers | Headroom range; lesson 2 |
+| `E3.csv` | Loss of the probe rule at four probes | 13 receivers | Lesson 2 headroom (the same row is in `earlier/E3.csv`) |
 | `E6.csv` | Mean loss against local sweeps per scene, learners and record selectors; every row is also in `B1.csv` above | Testbed 1 | Same values |
 | `X4.csv` | Record errors and street-model changes against the default table (`ref_arm` = `PUB_UNIFORM`; `point` is the difference in mean loss), with energy distance | Testbed 1 | Not used in the article |
 | `X6.csv` | `STRONG` and `PUB` from 2 to 16 probes | Testbed 1 | Fig. 5(a) |
 
 ## DERIVED.json
 
-`DERIVED.json` holds six named values that combine rows and are cited by key in `NUMBERS.md`: the peak levels of the two edge beams in the published response file, the smallest and largest gain when one generator or lookup setting is changed at a time, and the per-beam gain errors at which nine tenths and half of the gain remain. Each entry has `value`, `lo`, `hi`, and pointers to its source rows.
+`DERIVED.json` holds six named values that the article reports and that are not read from one row by its key alone: two thresholds interpolated between rows of `V42.csv`, the smallest and the largest gain among the 19 one-at-a-time runs of `X02.csv`, and the peak levels of the two edge beams in the published response file. Each entry has `value`, `lo`, `hi`, and pointers to its source in `rows` and `csv_lines` (file and line, with the header as line 1). A pointer written `results_extra/NAME.csv` refers to `NAME.csv` in this folder. The two `p0_` entries point to files that are not in this repository; their value is in the entry itself.
