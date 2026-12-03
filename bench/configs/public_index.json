@@ -1,0 +1,37 @@
+{
+  "S01": {
+    "csv_crc32": 1614905111,
+    "csv_bytes": 654149,
+    "split_sha256": "babd15fc484dacd8ee33229e2fcf91643e4892efd3310d8140160d6ee02fefcc"
+  },
+  "S02": {
+    "csv_crc32": 1074704636,
+    "csv_bytes": 803445,
+    "split_sha256": "33c8903414ab082740e9c1085aa744fbbfe646381c558eddef277604fee7aa00"
+  },
+  "S03": {
+    "csv_crc32": 3392811619,
+    "csv_bytes": 414511,
+    "split_sha256": "b693de0085a3e54ec00d9895d3954062d3eab62669f2110dd9e07e020201f118"
+  },
+  "S04": {
+    "csv_crc32": 2953430395,
+    "csv_bytes": 523335,
+    "split_sha256": "8e566a5ef03bcaa7388bc6d5458c7b301e1f862f614b10f1ee8bcd9e0142c7b0"
+  },
+  "S05": {
+    "csv_crc32": 756079363,
+    "csv_bytes": 647083,
+    "split_sha256": "982e2113beae42c0e99b29a8da80e9a516926814a2dd3c84b3089a163489fac4"
+  },
+  "S08": {
+    "csv_crc32": 3377342044,
+    "csv_bytes": 1324067,
+    "split_sha256": "9c90700f36bd1fa7fb35777b59daca5fe0e2daf20c3f9fee39ff5d7ea116fe44"
+  },
+  "S09": {
+    "csv_crc32": 3078912148,
+    "csv_bytes": 2681105,
+    "split_sha256": "c75858d4963148fcc02cfe94ff0c0432ebc0e58992c45418be41b0a68a68f454"
+  }
+}

@@ -1,0 +1,30 @@
+name: Submit a datasheet
+description: Add a radio datasheet for a release that is not listed yet.
+title: "[datasheet] <release>"
+labels: ["new datasheet"]
+body:
+  - type: input
+    id: release
+    attributes:
+      label: Release name and URL or DOI
+    validations:
+      required: true
+  - type: textarea
+    id: sheet
+    attributes:
+      label: Datasheet
+      description: Attach the filled JSON (rename to .json.txt if needed) or paste it here.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of check_datasheet.py
+      render: text
+  - type: checkboxes
+    id: role
+    attributes:
+      label: Your role
+      options:
+        - label: I maintain or co-authored this release.

@@ -1,0 +1,25 @@
+{
+  "release": "deep_sense_s41",
+  "item": "scene_unit_map",
+  "required_entries": [
+    "scene_id",
+    "unit_id",
+    "calibration_id_or_date"
+  ],
+  "entries_stated": [
+    "scene_id",
+    "unit_id"
+  ],
+  "excerpts": [
+    {
+      "quotation": "positioned perpendicular with respect to each other. Together, they provide a full coverage around the base station.",
+      "source_public_url": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=positioned%20perpendicular%20with%20respect%20to%20each%20other.%20Together%2C%20they%20provide%20a%20full%20coverage%20around%20the%20base%20station.",
+      "locator": "scenario-41.data.resources.dataLabels.content (scenario API field; rendered page linked)"
+    },
+    {
+      "quotation": "DeepSense Testbed #6",
+      "source_public_url": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=DeepSense%20Testbed%20%236",
+      "locator": "scenario-41.data.collectedData.content (scenario API field; rendered page linked)"
+    }
+  ]
+}

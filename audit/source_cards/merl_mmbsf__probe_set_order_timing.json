@@ -1,0 +1,19 @@
+{
+  "release": "merl_mmbsf",
+  "item": "probe_set_order_timing",
+  "required_entries": [
+    "beams_per_sample",
+    "beam_order",
+    "timestamp_field"
+  ],
+  "entries_stated": [
+    "beams_per_sample"
+  ],
+  "excerpts": [
+    {
+      "quotation": "108 beam SNR values (36 beam SNR values for one AP)",
+      "source_public_url": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip",
+      "locator": "mmBSF/readme.html > Data Format / beam SNR fields, HTML line 13317; ZIP local header byte 4232556, compressed length 217302"
+    }
+  ]
+}

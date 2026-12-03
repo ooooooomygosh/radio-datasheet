@@ -1,0 +1,25 @@
+{
+  "release": "deep_sense_tb1",
+  "item": "probe_set_order_timing",
+  "required_entries": [
+    "beams_per_sample",
+    "beam_order",
+    "timestamp_field"
+  ],
+  "entries_stated": [
+    "beams_per_sample",
+    "timestamp_field"
+  ],
+  "excerpts": [
+    {
+      "quotation": "This represents the time of data capture in",
+      "source_public_url": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=This%20represents%20the%20time%20of%20data%20capture%20in",
+      "locator": "scenario-1.data.resources.additionalInfo.content (scenario API field; rendered page linked)"
+    },
+    {
+      "quotation": "A 16-element antenna array operating in the 60 GHz frequency band and receives the transmitted signal using an over-sampled codebook of 64 pre-defined beams",
+      "source_public_url": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=A%2016%2Delement%20antenna%20array%20operating%20in%20the%2060%20GHz%20frequency%20band%20and%20receives%20the%20transmitted%20signal%20using%20an%20over%2Dsampled%20codebook%20of%2064%20pre%2Ddefined%20beams",
+      "locator": "scenario-1.data.collectedData.content (scenario API field; rendered page linked)"
+    }
+  ]
+}

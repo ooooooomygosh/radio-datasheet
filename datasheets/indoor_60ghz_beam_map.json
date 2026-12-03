@@ -1,0 +1,118 @@
+{
+  "datasheet_version": "1.1",
+  "release": {
+    "name": "Indoor 60 GHz Radio Channel Map for Digital Twin Construction with Directional Beam Measurements (PoliMi)",
+    "version_or_date": "DataPort, created 2026-02-05, CC BY 4.0",
+    "url_or_doi": "https://doi.org/10.21227/bv69-n602",
+    "contact": ""
+  },
+  "radio_units": [
+    {
+      "unit_id": "Tx EVK06003/BFM06009",
+      "role": "transmitter",
+      "carrier_ghz": 60.48,
+      "array": {
+        "elements": 16,
+        "geometry": "planar",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 64,
+        "kind": "vendor"
+      }
+    },
+    {
+      "unit_id": "Rx EVK06003/BFM06009",
+      "role": "receiver",
+      "carrier_ghz": 60.48,
+      "array": {
+        "elements": 16,
+        "geometry": "planar",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 63,
+        "kind": "vendor"
+      }
+    }
+  ],
+  "index_map": {
+    "_what": "Which file column or array index holds which beam, for every swept beam.",
+    "column_to_beam": "preproc_mat(:, rx, tx, pos)",
+    "index_base": "1",
+    "beam_to_pointing": "Rx/Tx 1-21 el +18, 22-42 el 0, 43-63 el -18, az -54:5.4:54; Tx 64 = omni",
+    "panel_offsets": "single array per end"
+  },
+  "units_reference": {
+    "_what": "What the stored numbers are and what they are relative to.",
+    "quantity": "complex CIR from I/Q samples",
+    "scale": "",
+    "reference": "",
+    "invalid_value_codes": "",
+    "applies_to_response_file": ""
+  },
+  "probe_set_order_timing": {
+    "_what": "Which beams are measured in one sample, in what order, and when.",
+    "beams_per_sample": 4032,
+    "beam_order": "Rx beams captured one by one, order by file-name timestamp; Tx beams simultaneous",
+    "dwell_per_beam_s": null,
+    "sweep_duration_s": null,
+    "timestamp_field": "timestamp in raw file name"
+  },
+  "report_format": {
+    "_what": "How readings were quantized or encoded before storage, if at all.",
+    "quantization_step_db": null,
+    "range_or_clipping": "",
+    "encoding": "preprocessed: 101-sample CIR window around the peak",
+    "strongest_beam_identity_kept": "",
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "scene_unit_map": {
+    "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
+    "scenes": [
+      {
+        "scene_id": "room, 350 positions",
+        "unit_id": "Tx/Rx EVK06003 + BFM06009 on RFSoC ZCU111",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      }
+    ],
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "responses": {
+    "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
+    "form": "none",
+    "file": "",
+    "measured_on_unit_id": "",
+    "covers_all_swept_beams": "",
+    "angular_cut": "",
+    "angular_grid_deg": "",
+    "measurement_method": "",
+    "parametric": {
+      "peak_angle_deg": "",
+      "half_power_widths_deg": "",
+      "peak_gain_db": "",
+      "lobe_shape": ""
+    }
+  },
+  "sources": {
+    "report_format": "https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Uses%20the%20preprocessed%20data%20to%20visualize%20CIR%2C%20Beam%20power%20map%20and%20position%20power%20map. — data_visualizer.m, line 10 | https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Uses%20the%20preprocessed%20data%20to%20visualize%20CIR%2C%20Beam%20power%20map%20and%20position%20power%20map. — data_visualizer.m, line 8 | https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Uses%20the%20preprocessed%20data%20to%20visualize%20CIR%2C%20Beam%20power%20map%20and%20position%20power%20map. — data_visualizer.m, line 9",
+    "scene_unit_map": "https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#abstract-tab-pane:~:text=using%20two%20RFSoC%20ZCU111%20platforms%20and%20two%20Sivers%20EVK06003%20transceivers%20equipped%20with%20BFM06009%20beamforming%20modules. — abstract-tab-pane | https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#abstract-tab-pane:~:text=over%20350%20spatial%20positions — abstract-tab-pane",
+    "responses": "https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#abstract-tab-pane:~:text=The%20system%20supports%20azimuth%20beam%20steering%20from%20%E2%88%9254%C2%B0%20to%20%2B54%C2%B0%20in%205.4%C2%B0%20steps%20and%20elevation%20angles%20of%20%E2%88%9218%C2%B0%2C%200%C2%B0%2C%20and%20%2B18%C2%B0. — abstract-tab-pane",
+    "index_map": "https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Uses%20the%20preprocessed%20data%20to%20visualize%20CIR%2C%20Beam%20power%20map%20and%20position%20power%20map. — data_visualizer.m, line 12 | https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Uses%20the%20preprocessed%20data%20to%20visualize%20CIR%2C%20Beam%20power%20map%20and%20position%20power%20map. — data_visualizer.m, line 11 | https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Uses%20the%20preprocessed%20data%20to%20visualize%20CIR%2C%20Beam%20power%20map%20and%20position%20power%20map. — data_visualizer.m, line 13 | https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Uses%20the%20preprocessed%20data%20to%20visualize%20CIR%2C%20Beam%20power%20map%20and%20position%20power%20map. — data_visualizer.m, line 14 | https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Uses%20the%20preprocessed%20data%20to%20visualize%20CIR%2C%20Beam%20power%20map%20and%20position%20power%20map. — data_visualizer.m, line 15 | https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Uses%20the%20preprocessed%20data%20to%20visualize%20CIR%2C%20Beam%20power%20map%20and%20position%20power%20map. — data_visualizer.m, line 16 | https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Uses%20the%20preprocessed%20data%20to%20visualize%20CIR%2C%20Beam%20power%20map%20and%20position%20power%20map. — data_visualizer.m, line 8",
+    "units_reference": "https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Readme%20file%20containing%20instructions%20to%20get%20started — README.txt, line 1 | https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Uses%20the%20preprocessed%20data%20to%20visualize%20CIR%2C%20Beam%20power%20map%20and%20position%20power%20map. — data_visualizer.m, line 9",
+    "probe_set_order_timing": "https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Readme%20file%20containing%20instructions%20to%20get%20started — README.txt, line 1 | https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#abstract-tab-pane:~:text=the%20transmitter%20simultaneously%20radiates%20semi%2Dorthogonal%20colored%20chirp%20waveforms — abstract-tab-pane | https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#abstract-tab-pane:~:text=CIRs%20are%20captured%20independently%20for%20each%20receive%20beam — abstract-tab-pane"
+  },
+  "inferred": {
+    "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
+    "index_map": false,
+    "units_reference": false,
+    "probe_set_order_timing": false,
+    "report_format": false,
+    "scene_unit_map": false,
+    "responses": false
+  },
+  "evidence_level": "documentation_only"
+}

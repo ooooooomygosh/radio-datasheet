@@ -1,0 +1,42 @@
+name: Correct a datasheet
+description: An entry is documented where the audit did not look, or a passage was misread.
+title: "[correction] <release>: <item>"
+labels: ["correction"]
+body:
+  - type: input
+    id: release
+    attributes:
+      label: Release
+      description: Name of the release, or the file name under datasheets/.
+    validations:
+      required: true
+  - type: dropdown
+    id: item
+    attributes:
+      label: Item
+      options:
+        - Beam index map
+        - Value units and reference
+        - Probe set, order, and timing
+        - Report format
+        - Scene-to-unit map
+        - Measured per-beam responses
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where it is documented
+      description: URL and the place inside it (page, section, line, or file field). A quotation helps.
+    validations:
+      required: true
+  - type: textarea
+    id: reading
+    attributes:
+      label: What the entry should say
+  - type: checkboxes
+    id: role
+    attributes:
+      label: Your role
+      options:
+        - label: I maintain or co-authored this release.

@@ -1,0 +1,25 @@
+{
+  "release": "usc_beam_pair_iq_60",
+  "item": "probe_set_order_timing",
+  "required_entries": [
+    "beams_per_sample",
+    "beam_order",
+    "timestamp_field"
+  ],
+  "entries_stated": [
+    "beams_per_sample",
+    "timestamp_field"
+  ],
+  "excerpts": [
+    {
+      "quotation": "the CC completes the announcements of 64 TX AWV indices in less than 2 sec.",
+      "source_public_url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=the%20CC%20completes%20the%20announcements%20of%2064%20TX%20AWV%20indices%20in%20less%20than%202%20sec.",
+      "locator": "abstract-tab-pane"
+    },
+    {
+      "quotation": "It waits for 2 sec.",
+      "source_public_url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=It%20waits%20for%202%20sec.",
+      "locator": "abstract-tab-pane"
+    }
+  ]
+}

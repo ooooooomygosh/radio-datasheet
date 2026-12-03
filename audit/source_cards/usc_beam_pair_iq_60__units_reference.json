@@ -1,0 +1,31 @@
+{
+  "release": "usc_beam_pair_iq_60",
+  "item": "units_reference",
+  "required_entries": [
+    "quantity",
+    "scale",
+    "reference"
+  ],
+  "entries_stated": [
+    "quantity",
+    "scale",
+    "reference"
+  ],
+  "excerpts": [
+    {
+      "quotation": "'SNRdBEst': 10*np.log10(SNR),",
+      "source_public_url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#:~:text=Includes%20mainPostProcess.py",
+      "locator": "libraryCommunications.py, line 425; ZIP local header byte 0, compressed length 6370"
+    },
+    {
+      "quotation": "SNR = signalVarEst/noiseVarEst",
+      "source_public_url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#:~:text=Includes%20mainPostProcess.py",
+      "locator": "libraryCommunications.py, line 218; ZIP local header byte 0, compressed length 6370"
+    },
+    {
+      "quotation": "noiseVarEst = np.mean(np.abs(noiseSubcarriers[0])**2)",
+      "source_public_url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#:~:text=Includes%20mainPostProcess.py",
+      "locator": "libraryCommunications.py, line 213; ZIP local header byte 0, compressed length 6370"
+    }
+  ]
+}

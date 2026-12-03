@@ -1,0 +1,25 @@
+{
+  "release": "deep_sense_v2v",
+  "item": "probe_set_order_timing",
+  "required_entries": [
+    "beams_per_sample",
+    "beam_order",
+    "timestamp_field"
+  ],
+  "entries_stated": [
+    "beams_per_sample",
+    "timestamp_field"
+  ],
+  "excerpts": [
+    {
+      "quotation": "the phased arrays sweep 64 beams in azimuth",
+      "source_public_url": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=the%20phased%20arrays%20sweep%2064%20beams%20in%20azimuth",
+      "locator": "scenarios-36-39.data.resources.additionalInfo.content (scenario API field; rendered page linked)"
+    },
+    {
+      "quotation": "format with respect to the current timezone. It not only tells the time of the data collection but also tells the time difference between sample captures.",
+      "source_public_url": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=format%20with%20respect%20to%20the%20current%20timezone.%20It%20not%20only%20tells%20the%20time%20of%20the%20data%20collection%20but%20also%20tells%20the%20time%20difference%20between%20sample%20captures.",
+      "locator": "scenarios-36-39.data.resources.additionalInfo.content (scenario API field; rendered page linked)"
+    }
+  ]
+}

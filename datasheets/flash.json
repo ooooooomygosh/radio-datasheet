@@ -1,0 +1,136 @@
+{
+  "datasheet_version": "1.1",
+  "release": {
+    "name": "FLASH multimodal V2X dataset (Northeastern Genesys Lab)",
+    "version_or_date": "INFOCOM 2022 release",
+    "url_or_doi": "https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications",
+    "contact": ""
+  },
+  "radio_units": [
+    {
+      "unit_id": "BS Talon AD7200",
+      "role": "transmitter",
+      "carrier_ghz": 60,
+      "array": {
+        "elements": 32,
+        "geometry": "planar",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 34,
+        "kind": "vendor"
+      }
+    },
+    {
+      "unit_id": "vehicle Talon AD7200",
+      "role": "receiver",
+      "carrier_ghz": 60,
+      "array": {
+        "elements": 32,
+        "geometry": "planar",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 34,
+        "kind": "vendor"
+      }
+    }
+  ],
+  "index_map": {
+    "_what": "Which file column or array index holds which beam, for every swept beam.",
+    "column_to_beam": "each RSSI line carries its sector ID (sec:)",
+    "index_base": "native sector IDs 1-31, 61-63",
+    "beam_to_pointing": "",
+    "panel_offsets": "single array"
+  },
+  "units_reference": {
+    "_what": "What the stored numbers are and what they are relative to.",
+    "quantity": "RSSI",
+    "scale": "",
+    "reference": "",
+    "invalid_value_codes": "",
+    "applies_to_response_file": ""
+  },
+  "probe_set_order_timing": {
+    "_what": "Which beams are measured in one sample, in what order, and when.",
+    "beams_per_sample": 34,
+    "beam_order": "",
+    "dwell_per_beam_s": null,
+    "sweep_duration_s": null,
+    "timestamp_field": "'Time:' line per sweep (raw Sweep*.txt)"
+  },
+  "report_format": {
+    "_what": "How readings were quantized or encoded before storage, if at all.",
+    "quantization_step_db": null,
+    "range_or_clipping": "",
+    "encoding": "integer RSSI (parser), inferred",
+    "strongest_beam_identity_kept": "",
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "scene_unit_map": {
+    "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
+    "scenes": [
+      {
+        "scene_id": "category 1",
+        "unit_id": "BS Talon AD7200 / vehicle Talon AD7200",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": "patched LEDE firmware"
+      },
+      {
+        "scene_id": "category 2",
+        "unit_id": "BS Talon AD7200 / vehicle Talon AD7200",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": "patched LEDE firmware"
+      },
+      {
+        "scene_id": "category 3",
+        "unit_id": "BS Talon AD7200 / vehicle Talon AD7200",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": "patched LEDE firmware"
+      },
+      {
+        "scene_id": "category 4",
+        "unit_id": "BS Talon AD7200 / vehicle Talon AD7200",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": "patched LEDE firmware"
+      }
+    ],
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "responses": {
+    "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
+    "form": "none",
+    "file": "",
+    "measured_on_unit_id": "",
+    "covers_all_swept_beams": "",
+    "angular_cut": "",
+    "angular_grid_deg": "",
+    "measurement_method": "",
+    "parametric": {
+      "peak_angle_deg": "",
+      "half_power_widths_deg": "",
+      "peak_gain_db": "",
+      "lobe_shape": ""
+    }
+  },
+  "sources": {
+    "report_format": "https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 42",
+    "scene_unit_map": "https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash:~:text=We%20use%20TP%2DLink%20Talon%20AD7200%20tri%2Dband%20routers%20with%20Qualcomm%20QCA9500%20IEEE%20802.11ad%20Wi%2DFi%20chips%20as%20both%20the%20BS%20and%20Rx%20at%20the%2060%20GHz%20frequency. — flash",
+    "responses": "https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash:~:text=The%20default%20codebook%20includes%20sector%20IDs%20from%201%20to%2031%20and%2061%2D63%20for%20a%20total%20of%2034%20sectors%3B%20the%20sectors%20with%20IDs%20of%2032%20to%2060%20are%20undefined. — flash",
+    "index_map": "https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 41 | https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 40 | https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 42 | https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash:~:text=sector%20IDs%20from%201%20to%2031%20and%2061%2D63 — flash",
+    "units_reference": "https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash:~:text=received%20signal%20strength%20indication%20%28RSSI%29%20at%20each%20sector. — flash",
+    "probe_set_order_timing": "https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 25 | https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 44 | https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 45 | https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97 — preprocessing/csv_RF.py, line 46 | https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash:~:text=for%20a%20total%20of%2034%20sectors — flash"
+  },
+  "inferred": {
+    "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
+    "index_map": false,
+    "units_reference": false,
+    "probe_set_order_timing": false,
+    "report_format": true,
+    "scene_unit_map": false,
+    "responses": false
+  },
+  "evidence_level": "documentation_only"
+}

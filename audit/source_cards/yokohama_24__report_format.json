@@ -1,0 +1,26 @@
+{
+  "release": "yokohama_24",
+  "item": "report_format",
+  "required_entries": [
+    "encoding",
+    "strongest_beam_identity_kept"
+  ],
+  "entries_stated": [],
+  "excerpts": [
+    {
+      "quotation": "Angular delay power spectrum (ADPS)",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/README.pdf, PDF page 5; ZIP local header byte 8625304385, compressed length 1864974"
+    },
+    {
+      "quotation": "ADPS",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/clustering/ADPS_fixed/NTTCom_E/NTTCom_001_24GHz.mat; ZIP local header byte 471849, compressed length 4705251; MAT directory: ADPS (20, 20, 512) double"
+    },
+    {
+      "quotation": "DDIR",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/clustering/ADPS_fixed/NTTCom_E/NTTCom_001_24GHz.mat; ZIP local header byte 471849, compressed length 4705251; MAT directory: DDIR (20, 20, 512) double"
+    }
+  ]
+}

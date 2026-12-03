@@ -1,0 +1,21 @@
+{
+  "release": "mmobile_28",
+  "item": "responses",
+  "required_entries": [
+    "form",
+    "file",
+    "measured_on_unit_id",
+    "covers_all_swept_beams",
+    "angular_cut"
+  ],
+  "entries_stated": [
+    "form"
+  ],
+  "excerpts": [
+    {
+      "quotation": "our phased array module can produce the desired beam patterns when measured in an anechoic chamber.",
+      "source_public_url": "https://wcsng.ucsd.edu/mmobile/#:~:text=our%20phased%20array%20module%20can%20produce%20the%20desired%20beam%20patterns%20when%20measured%20in%20an%20anechoic%20chamber.",
+      "locator": "System validation"
+    }
+  ]
+}

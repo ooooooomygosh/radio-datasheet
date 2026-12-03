@@ -1,0 +1,23 @@
+{
+  "release": "mmwave_radio_slam",
+  "item": "report_format",
+  "required_entries": [
+    "encoding",
+    "strongest_beam_identity_kept"
+  ],
+  "entries_stated": [
+    "encoding"
+  ],
+  "excerpts": [
+    {
+      "quotation": "[I, N] = fread(fid, Inf, 'double');",
+      "source_public_url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=This%20archive%20provides%20supportive%20scripts%20how%20to%20take%20the%20data%20into%20use%20in%20Matlab%20and%20how%20to%20illustrate%20the%20data",
+      "locator": "TAU_sensing_scripts/Auxiliary_functions/load_IQ_data.m, line 26; ZIP local header byte 3909498, compressed length 750"
+    },
+    {
+      "quotation": "[Q, N] = fread(fid, Inf, 'double');",
+      "source_public_url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=This%20archive%20provides%20supportive%20scripts%20how%20to%20take%20the%20data%20into%20use%20in%20Matlab%20and%20how%20to%20illustrate%20the%20data",
+      "locator": "TAU_sensing_scripts/Auxiliary_functions/load_IQ_data.m, line 30; ZIP local header byte 3909498, compressed length 750"
+    }
+  ]
+}

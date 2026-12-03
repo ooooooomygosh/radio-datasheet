@@ -1,0 +1,35 @@
+{
+  "release": "flash",
+  "item": "index_map",
+  "required_entries": [
+    "column_to_beam",
+    "index_base",
+    "beam_to_pointing"
+  ],
+  "entries_stated": [
+    "column_to_beam",
+    "index_base"
+  ],
+  "excerpts": [
+    {
+      "quotation": "sector_list.append(int(line[7:10].strip()))",
+      "source_public_url": "https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97",
+      "locator": "preprocessing/csv_RF.py, line 41"
+    },
+    {
+      "quotation": "if 'sec:' in line:",
+      "source_public_url": "https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97",
+      "locator": "preprocessing/csv_RF.py, line 40"
+    },
+    {
+      "quotation": "rssi_list.append(int(line[16:25].strip()))",
+      "source_public_url": "https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97",
+      "locator": "preprocessing/csv_RF.py, line 42"
+    },
+    {
+      "quotation": "sector IDs from 1 to 31 and 61-63",
+      "source_public_url": "https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash:~:text=sector%20IDs%20from%201%20to%2031%20and%2061%2D63",
+      "locator": "flash"
+    }
+  ]
+}

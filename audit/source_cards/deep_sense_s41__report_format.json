@@ -1,0 +1,21 @@
+{
+  "release": "deep_sense_s41",
+  "item": "report_format",
+  "required_entries": [
+    "encoding",
+    "strongest_beam_identity_kept"
+  ],
+  "entries_stated": [],
+  "excerpts": [
+    {
+      "quotation": "Beam index (from 0 to 63) with the maximum power in the power sweep",
+      "source_public_url": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=Beam%20index%20%28from%200%20to%2063%29%20with%20the%20maximum%20power%20in%20the%20power%20sweep",
+      "locator": "scenario-41.data.resources.additionalInfo.content (scenario API field; rendered page linked)"
+    },
+    {
+      "quotation": "ground-truth beam indices computed from the mmWave received power vectors",
+      "source_public_url": "https://www.deepsense6g.net/scenarios/Scenarios%2040-49/scenario-41#:~:text=ground%2Dtruth%20beam%20indices%20computed%20from%20the%20mmWave%20received%20power%20vectors",
+      "locator": "scenario-41.data.resources.content (scenario API field; rendered page linked)"
+    }
+  ]
+}

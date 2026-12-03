@@ -1,0 +1,122 @@
+{
+  "datasheet_version": "1.1",
+  "release": {
+    "name": "mMobile mobility dataset (UCSD)",
+    "version_or_date": "GitHub ucsdwcsng/mMobile @ d8192cc (2022-05-24); no license file",
+    "url_or_doi": "https://github.com/ucsdwcsng/mMobile",
+    "contact": ""
+  },
+  "radio_units": [
+    {
+      "unit_id": "mMobile gNB phased array",
+      "role": "transmitter",
+      "carrier_ghz": 28,
+      "array": {
+        "elements": 64,
+        "geometry": "other",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 31,
+        "kind": "other"
+      }
+    }
+  ],
+  "index_map": {
+    "_what": "Which file column or array index holds which beam, for every swept beam.",
+    "column_to_beam": "rssi(:,k) = beam k (analysis script)",
+    "index_base": "",
+    "beam_to_pointing": "0-30 deg axis label in analyse_mmobile_data.m",
+    "panel_offsets": "single array"
+  },
+  "units_reference": {
+    "_what": "What the stored numbers are and what they are relative to.",
+    "quantity": "RSS power; CSI per beam",
+    "scale": "dB (plot labels)",
+    "reference": "",
+    "invalid_value_codes": "",
+    "applies_to_response_file": ""
+  },
+  "probe_set_order_timing": {
+    "_what": "Which beams are measured in one sample, in what order, and when.",
+    "beams_per_sample": 31,
+    "beam_order": "",
+    "dwell_per_beam_s": null,
+    "sweep_duration_s": null,
+    "timestamp_field": ""
+  },
+  "report_format": {
+    "_what": "How readings were quantized or encoded before storage, if at all.",
+    "quantization_step_db": null,
+    "range_or_clipping": "",
+    "encoding": "floating point (MAT double), inferred",
+    "strongest_beam_identity_kept": "",
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "scene_unit_map": {
+    "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
+    "scenes": [
+      {
+        "scene_id": "indoor 2.5 m",
+        "unit_id": "mMobile gNB and UE",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      },
+      {
+        "scene_id": "indoor 4.2 m",
+        "unit_id": "mMobile gNB and UE",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      },
+      {
+        "scene_id": "outdoor 10 m",
+        "unit_id": "mMobile gNB and UE",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      },
+      {
+        "scene_id": "outdoor 30 m",
+        "unit_id": "mMobile gNB and UE",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      }
+    ],
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "responses": {
+    "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
+    "form": "figure in paper (chamber)",
+    "file": "",
+    "measured_on_unit_id": "",
+    "covers_all_swept_beams": "",
+    "angular_cut": "",
+    "angular_grid_deg": "",
+    "measurement_method": "chamber",
+    "parametric": {
+      "peak_angle_deg": "",
+      "half_power_widths_deg": "",
+      "peak_gain_db": "",
+      "lobe_shape": ""
+    }
+  },
+  "sources": {
+    "report_format": "https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m#:~:text=load%28filename%29%3B%20%25loads%20%27rssi%27%2C%20%27rx_h_est_vec%27 — analyse_mmobile_data.m, line 19 | https://github.com/ucsdwcsng/mMobile/blob/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/dataset/indoor_2_5m_data.mat — dataset/indoor_2_5m_data.mat; MAT directory: rssi (21, 31) double",
+    "scene_unit_map": "https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/README.md#:~:text=In%20each%20experiment%2C%20we%20fixed%20the%20location%20of%20the%20gNB%20and%20move%20the%20UE%20with%20an%20increment%20of%20roughly%20one%20degrees. — README.md, line 15",
+    "responses": "https://wcsng.ucsd.edu/mmobile/#:~:text=our%20phased%20array%20module%20can%20produce%20the%20desired%20beam%20patterns%20when%20measured%20in%20an%20anechoic%20chamber. — System validation",
+    "index_map": "https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m#:~:text=imagesc%280%3A30%2Ctrxangle%2Crssi%29%3B%20axis%20xy — analyse_mmobile_data.m, line 51 | https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m#:~:text=xlabel%28%27Beam%20angle%20%28degree%29%27%29 — analyse_mmobile_data.m, line 53",
+    "units_reference": "https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m#:~:text=title%28%5B%27RSS%20power%20%28dB%29%7C%20%27%2C%20titlename%5D%29 — analyse_mmobile_data.m, line 55",
+    "probe_set_order_timing": "https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/README.md#:~:text=At%20each%20location%2C%20we%20scan%20the%20transmission%20beam%20and%20collect%20data%20for%20each%20beam. — README.md, line 15 | https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m#:~:text=imagesc%280%3A30%2Ctrxangle%2Crssi%29%3B%20axis%20xy — analyse_mmobile_data.m, line 51"
+  },
+  "inferred": {
+    "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
+    "index_map": false,
+    "units_reference": false,
+    "probe_set_order_timing": false,
+    "report_format": true,
+    "scene_unit_map": false,
+    "responses": false
+  },
+  "evidence_level": "public_documentation_and_release_metadata"
+}

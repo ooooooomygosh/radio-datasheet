@@ -1,0 +1,18 @@
+{
+  "release": "merl_mmbsf",
+  "item": "report_format",
+  "required_entries": [
+    "encoding",
+    "strongest_beam_identity_kept"
+  ],
+  "entries_stated": [
+    "encoding"
+  ],
+  "excerpts": [
+    {
+      "quotation": "measurements are further quantized in a stepsize of 0.25 dB.",
+      "source_public_url": "https://www.merl.com/publications/docs/TR2020-054.pdf#page=6",
+      "locator": "TR2020-054.pdf, PDF page 6"
+    }
+  ]
+}

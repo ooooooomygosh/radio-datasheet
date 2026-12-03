@@ -1,0 +1,16 @@
+release,short_name,group,name,graded_from,index_map,units_reference,probe_set_order_timing,report_format,scene_unit_map,responses
+deep_sense_tb1,TB1,V2X,"DeepSense 6G, Testbed 1 scenarios",documentation and release files,2,2,2,2,2,3
+deep_sense_s41,3-panel,V2X,"DeepSense 6G, Scenario 41 (three-panel V2I)",documentation and release files,2,2,2,0,2,2
+deep_sense_v2v,V2V,V2X,DeepSense-V2V (Scenarios 36-39),documentation and release files,3,2,2,0,2,2
+flash,FLASH,V2X,FLASH multimodal V2X dataset,public documentation,2,2,2,1,2,0
+yokohama_60,Yokohama 60,Urban,"mm-Wave Dual-Band Channel Sounding Dataset, 60 GHz band",documentation and release files,3,2,2,1,2,3
+yokohama_24,Yokohama 24,Urban,"mm-Wave Dual-Band Channel Sounding Dataset, 24 GHz band",documentation and release files,3,2,2,1,2,3
+merl_mmbsf,MERL,Indoor,MERL mmWave Beam-SNR Fingerprinting (mmBSF),documentation and release files,2,3,2,2,2,2
+indoor_60ghz_beam_map,Beam map,Indoor,Indoor 60 GHz Radio Channel Map for Digital Twin Construction with Directional Beam Measurements,public documentation,3,2,3,2,2,0
+mmwave_radio_slam,Radio SLAM,Indoor,Millimeter-Wave Radio SLAM: 60 GHz Indoor Sensing Dataset,public documentation,3,3,3,2,2,2
+usc_beam_pair_iq_60,USC IQ,Indoor,IQ data for a given TX-RX beam index pair for link-level analysis in the 60 GHz band,public documentation,2,3,2,2,2,0
+radio_vision_slam_isac,Radio-vision,Indoor,Multi-Modal Radio-Vision SLAM for ISAC: Public Dataset,documentation and release files,2,2,2,2,2,0
+ku_leuven_26,KU Leuven,26-29 GHz,26 GHz Communication Channel Dataset for Domain Shift Invariant Blockage Prediction,documentation and release files,2,2,2,2,2,2
+wicon_28ghz,WiCON 28,26-29 GHz,WiCON 28 GHz indoor/outdoor channel traces,documentation and release files,3,3,2,1,2,2
+wicon_29ghz,WiCON 29,26-29 GHz,WiCON 29 GHz indoor/outdoor channel traces,documentation and release files,3,3,2,1,2,2
+mmobile_28,mMobile,26-29 GHz,mMobile mobility dataset,documentation and release files,2,2,2,1,2,2

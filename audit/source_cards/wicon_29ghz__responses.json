@@ -1,0 +1,19 @@
+{
+  "release": "wicon_29ghz",
+  "item": "responses",
+  "required_entries": [
+    "form",
+    "file",
+    "measured_on_unit_id",
+    "covers_all_swept_beams",
+    "angular_cut"
+  ],
+  "entries_stated": [],
+  "excerpts": [
+    {
+      "quotation": "The antenna gain at the boresight of the array is 12 dB.",
+      "source_public_url": "https://drive.google.com/file/d/1960pRxxMId4R1rjrIr4H5wqahVp3tJjp/view",
+      "locator": "Instructions.pdf, PDF page 1; ZIP local header byte 67541, compressed length 449076"
+    }
+  ]
+}

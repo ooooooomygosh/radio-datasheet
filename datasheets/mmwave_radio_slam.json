@@ -1,0 +1,118 @@
+{
+  "datasheet_version": "1.1",
+  "release": {
+    "name": "Millimeter-Wave Radio SLAM: 60 GHz Indoor Sensing Dataset (Tampere Univ.)",
+    "version_or_date": "DataPort Open Access (login for data), CC BY 4.0",
+    "url_or_doi": "https://doi.org/10.21227/xskh-dk87",
+    "contact": ""
+  },
+  "radio_units": [
+    {
+      "unit_id": "TX EVK06002",
+      "role": "transmitter",
+      "carrier_ghz": 60,
+      "array": {
+        "elements": null,
+        "geometry": "other",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 126,
+        "kind": "vendor"
+      }
+    },
+    {
+      "unit_id": "RX EVK06002",
+      "role": "receiver",
+      "carrier_ghz": 60,
+      "array": {
+        "elements": null,
+        "geometry": "other",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 252,
+        "kind": "vendor"
+      }
+    }
+  ],
+  "index_map": {
+    "_what": "Which file column or array index holds which beam, for every swept beam.",
+    "column_to_beam": "data_sorted(:, tx, rx) with TX_angles/RX_angles outputs (load_IQ_data.m)",
+    "index_base": "PRS ID 0-62 per rotation",
+    "beam_to_pointing": "1.5 deg step within +/-45 deg per rotation; TX rotations -45/+45, RX 90/0/-90/-180",
+    "panel_offsets": "mechanical rotations"
+  },
+  "units_reference": {
+    "_what": "What the stored numbers are and what they are relative to.",
+    "quantity": "beam-pair received power from raw I/Q",
+    "scale": "linear (mW) and dBm",
+    "reference": "1 mW (dBm)",
+    "invalid_value_codes": "",
+    "applies_to_response_file": ""
+  },
+  "probe_set_order_timing": {
+    "_what": "Which beams are measured in one sample, in what order, and when.",
+    "beams_per_sample": 31752,
+    "beam_order": "PRS IDs 0-62 per rotation, then reset and rotate (Fig. 2)",
+    "dwell_per_beam_s": null,
+    "sweep_duration_s": null,
+    "timestamp_field": "time stamp in file name per position"
+  },
+  "report_format": {
+    "_what": "How readings were quantized or encoded before storage, if at all.",
+    "quantization_step_db": null,
+    "range_or_clipping": "",
+    "encoding": "raw I and Q as float64 binary (load_IQ_data.m)",
+    "strongest_beam_identity_kept": "",
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "scene_unit_map": {
+    "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
+    "scenes": [
+      {
+        "scene_id": "45 UE positions, 2 days",
+        "unit_id": "TX EVK06002 / RX EVK06002",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      }
+    ],
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "responses": {
+    "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
+    "form": "parametric",
+    "file": "",
+    "measured_on_unit_id": "",
+    "covers_all_swept_beams": "",
+    "angular_cut": "",
+    "angular_grid_deg": "1.5 deg step",
+    "measurement_method": "",
+    "parametric": {
+      "peak_angle_deg": "1.5 deg grid",
+      "half_power_widths_deg": "TX 8.6, RX 12.8",
+      "peak_gain_db": "",
+      "lobe_shape": ""
+    }
+  },
+  "sources": {
+    "report_format": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=This%20archive%20provides%20supportive%20scripts%20how%20to%20take%20the%20data%20into%20use%20in%20Matlab%20and%20how%20to%20illustrate%20the%20data — TAU_sensing_scripts/Auxiliary_functions/load_IQ_data.m, line 26; ZIP local header byte 3909498, compressed length 750 | https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=This%20archive%20provides%20supportive%20scripts%20how%20to%20take%20the%20data%20into%20use%20in%20Matlab%20and%20how%20to%20illustrate%20the%20data — TAU_sensing_scripts/Auxiliary_functions/load_IQ_data.m, line 30; ZIP local header byte 3909498, compressed length 750",
+    "scene_unit_map": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 1 | https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 6",
+    "responses": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 1",
+    "index_map": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 2 | https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=This%20archive%20provides%20supportive%20scripts%20how%20to%20take%20the%20data%20into%20use%20in%20Matlab%20and%20how%20to%20illustrate%20the%20data — TAU_sensing_scripts/Auxiliary_functions/load_IQ_data.m, line 19; ZIP local header byte 3909498, compressed length 750",
+    "units_reference": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 6",
+    "probe_set_order_timing": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 2 | https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 1 | https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements — Dataset_Description_and_Instructions.pdf, PDF page 4"
+  },
+  "inferred": {
+    "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
+    "index_map": false,
+    "units_reference": false,
+    "probe_set_order_timing": false,
+    "report_format": false,
+    "scene_unit_map": false,
+    "responses": false
+  },
+  "evidence_level": "documentation_only"
+}

@@ -1,0 +1,32 @@
+{
+  "release": "deep_sense_v2v",
+  "item": "responses",
+  "required_entries": [
+    "form",
+    "file",
+    "measured_on_unit_id",
+    "covers_all_swept_beams",
+    "angular_cut"
+  ],
+  "entries_stated": [
+    "form",
+    "file"
+  ],
+  "excerpts": [
+    {
+      "quotation": "% DeepSense 6G - Testbed 1 Beam Patterns",
+      "source_public_url": "https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip",
+      "locator": "DeepSense_beam_codebook/plot_codebook_beams.m, line 1; ZIP local header byte 2077, compressed length 422"
+    },
+    {
+      "quotation": "/assets/data-collection/DeepSense_beam_codebook.zip",
+      "source_public_url": "https://www.deepsense6g.net/assets/index-D9i131kE.js#:~:text=%2Fassets%2Fdata%2Dcollection%2FDeepSense_beam_codebook.zip",
+      "locator": "Testbed 6 object, downloadButton.link; UTF-8 byte 329235 (zero-based)"
+    },
+    {
+      "quotation": "2 (using DeepSense Testbed #6)",
+      "source_public_url": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=2%20%28using%20DeepSense%20Testbed%20%236%29",
+      "locator": "scenarios-36-39.data.collectedData.content (scenario API field; rendered page linked)"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use the radio datasheet, the checkers, or the audit, please cite this repository.
+title: "Radio datasheets for public beam-sweep releases: Template, checkers, test vectors, and 15 filled datasheets"
+type: dataset
+authors:
+  - family-names: Yang
+    given-names: Hongming
+repository-code: https://github.com/ooooooomygosh/radio-datasheet
+url: https://wireless-dataset-atlas.vercel.app/en/radio/
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2026-12-03

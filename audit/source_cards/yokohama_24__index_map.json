@@ -1,0 +1,46 @@
+{
+  "release": "yokohama_24",
+  "item": "index_map",
+  "required_entries": [
+    "column_to_beam",
+    "index_base",
+    "beam_to_pointing"
+  ],
+  "entries_stated": [
+    "column_to_beam",
+    "index_base",
+    "beam_to_pointing"
+  ],
+  "excerpts": [
+    {
+      "quotation": "TxBeamsAng = BeamPointingAng_Tx(TxBeamInd);",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 39; ZIP local header byte 8551569979, compressed length 1103"
+    },
+    {
+      "quotation": "BeamsMeaT  = [TxBeamsAng-135 TxBeamsAng-45 TxBeamsAng+45 TxBeamsAng+135];",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 40; ZIP local header byte 8551569979, compressed length 1103"
+    },
+    {
+      "quotation": "RxBeamsAng = BeamPointingAng_Rx(RxBeamInd);",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 41; ZIP local header byte 8551569979, compressed length 1103"
+    },
+    {
+      "quotation": "BeamsMeaR  = [RxBeamsAng-135 RxBeamsAng-45 RxBeamsAng+45 RxBeamsAng+135];",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 42; ZIP local header byte 8551569979, compressed length 1103"
+    },
+    {
+      "quotation": "Conf.Grid.phi_T_grid  = BeamsMeaT;",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 44; ZIP local header byte 8551569979, compressed length 1103"
+    },
+    {
+      "quotation": "Conf.Grid.phi_R_grid  = BeamsMeaR;",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/clustering/funcs_24GHz/configure_24GHz.m, line 45; ZIP local header byte 8551569979, compressed length 1103"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "release": "deep_sense_v2v",
+  "item": "scene_unit_map",
+  "required_entries": [
+    "scene_id",
+    "unit_id",
+    "calibration_id_or_date"
+  ],
+  "entries_stated": [
+    "scene_id",
+    "unit_id"
+  ],
+  "excerpts": [
+    {
+      "quotation": "2 (using DeepSense Testbed #6)",
+      "source_public_url": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=2%20%28using%20DeepSense%20Testbed%20%236%29",
+      "locator": "scenarios-36-39.data.collectedData.content (scenario API field; rendered page linked)"
+    },
+    {
+      "quotation": "unit1 refers to the receiver, unit2 to the transmitter.",
+      "source_public_url": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=unit1%20refers%20to%20the%20receiver%2C%20unit2%20to%20the%20transmitter.",
+      "locator": "scenarios-36-39.data.resources.additionalInfo.content (scenario API field; rendered page linked)"
+    }
+  ]
+}

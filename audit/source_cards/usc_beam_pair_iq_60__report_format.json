@@ -1,0 +1,21 @@
+{
+  "release": "usc_beam_pair_iq_60",
+  "item": "report_format",
+  "required_entries": [
+    "encoding",
+    "strongest_beam_identity_kept"
+  ],
+  "entries_stated": [],
+  "excerpts": [
+    {
+      "quotation": "data.PPDUinfo.isValid",
+      "source_public_url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=data.PPDUinfo.isValid",
+      "locator": "abstract-tab-pane"
+    },
+    {
+      "quotation": "data.PPDUinfo.reason",
+      "source_public_url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=data.PPDUinfo.reason",
+      "locator": "abstract-tab-pane"
+    }
+  ]
+}

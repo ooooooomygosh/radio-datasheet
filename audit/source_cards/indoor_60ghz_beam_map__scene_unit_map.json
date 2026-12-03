@@ -1,0 +1,25 @@
+{
+  "release": "indoor_60ghz_beam_map",
+  "item": "scene_unit_map",
+  "required_entries": [
+    "scene_id",
+    "unit_id",
+    "calibration_id_or_date"
+  ],
+  "entries_stated": [
+    "scene_id",
+    "unit_id"
+  ],
+  "excerpts": [
+    {
+      "quotation": "using two RFSoC ZCU111 platforms and two Sivers EVK06003 transceivers equipped with BFM06009 beamforming modules.",
+      "source_public_url": "https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#abstract-tab-pane:~:text=using%20two%20RFSoC%20ZCU111%20platforms%20and%20two%20Sivers%20EVK06003%20transceivers%20equipped%20with%20BFM06009%20beamforming%20modules.",
+      "locator": "abstract-tab-pane"
+    },
+    {
+      "quotation": "over 350 spatial positions",
+      "source_public_url": "https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#abstract-tab-pane:~:text=over%20350%20spatial%20positions",
+      "locator": "abstract-tab-pane"
+    }
+  ]
+}

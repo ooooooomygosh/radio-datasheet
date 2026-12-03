@@ -1,0 +1,24 @@
+{
+  "release": "indoor_60ghz_beam_map",
+  "item": "units_reference",
+  "required_entries": [
+    "quantity",
+    "scale",
+    "reference"
+  ],
+  "entries_stated": [
+    "quantity"
+  ],
+  "excerpts": [
+    {
+      "quotation": "all the collected I/Q samples for different beams of the receiver.",
+      "source_public_url": "https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Readme%20file%20containing%20instructions%20to%20get%20started",
+      "locator": "README.txt, line 1"
+    },
+    {
+      "quotation": "% CIR samples: Channel Impulse Response",
+      "source_public_url": "https://ieee-dataport.org/documents/indoor-60-ghz-radio-channel-map-digital-twin-construction-directional-beam-measurements#:~:text=Uses%20the%20preprocessed%20data%20to%20visualize%20CIR%2C%20Beam%20power%20map%20and%20position%20power%20map.",
+      "locator": "data_visualizer.m, line 9"
+    }
+  ]
+}

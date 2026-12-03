@@ -1,0 +1,19 @@
+{
+  "release": "wicon_28ghz",
+  "item": "responses",
+  "required_entries": [
+    "form",
+    "file",
+    "measured_on_unit_id",
+    "covers_all_swept_beams",
+    "angular_cut"
+  ],
+  "entries_stated": [],
+  "excerpts": [
+    {
+      "quotation": "antenna gain at the boresight of the array is 15 dBi.",
+      "source_public_url": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view",
+      "locator": "Instructions.pdf, PDF page 1; ZIP local header byte 27556, compressed length 1215071"
+    }
+  ]
+}

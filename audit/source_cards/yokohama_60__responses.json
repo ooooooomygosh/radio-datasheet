@@ -1,0 +1,45 @@
+{
+  "release": "yokohama_60",
+  "item": "responses",
+  "required_entries": [
+    "form",
+    "file",
+    "measured_on_unit_id",
+    "covers_all_swept_beams",
+    "angular_cut"
+  ],
+  "entries_stated": [
+    "form",
+    "file",
+    "measured_on_unit_id",
+    "covers_all_swept_beams",
+    "angular_cut"
+  ],
+  "excerpts": [
+    {
+      "quotation": "BeamNo_Tx  = [06 11 16 20 26 31 36 40 46 51 55];",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/clustering/antenna/Gen_AntPat.m, line 13; ZIP local header byte 5025965585, compressed length 983"
+    },
+    {
+      "quotation": "AntPat_phi    = -180:179;",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/clustering/antenna/Gen_AntPat.m, line 11; ZIP local header byte 5025965585, compressed length 983"
+    },
+    {
+      "quotation": "BeamNo_Rx  = [06 11 16 20 26 31 36 40 46 51 55 60];",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/clustering/antenna/Gen_AntPat.m, line 14; ZIP local header byte 5025965585, compressed length 983"
+    },
+    {
+      "quotation": "temp=load(strcat('AntPat\\AntPat_Tx',num2str(ii),'_Avg'));",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/clustering/antenna/Gen_AntPat.m, line 22; ZIP local header byte 5025965585, compressed length 983"
+    },
+    {
+      "quotation": "temp=load(strcat('AntPat\\AntPat_Rx',num2str(ii),'_Avg'));",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/clustering/antenna/Gen_AntPat.m, line 55; ZIP local header byte 5025965585, compressed length 983"
+    }
+  ]
+}

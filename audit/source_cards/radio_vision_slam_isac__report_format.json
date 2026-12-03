@@ -1,0 +1,28 @@
+{
+  "release": "radio_vision_slam_isac",
+  "item": "report_format",
+  "required_entries": [
+    "encoding",
+    "strongest_beam_identity_kept"
+  ],
+  "entries_stated": [
+    "encoding"
+  ],
+  "excerpts": [
+    {
+      "quotation": "- `rsrp/pss N.txt` — tab-separated 64×64 RSRP heatmap read by `BMRead.m`.",
+      "source_public_url": "https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%2D%20%60rsrp%2Fpss%20N.txt%60%20%E2%80%94%20tab%2Dseparated%2064%C3%9764%20RSRP%20heatmap%20read%20by%20%60BMRead.m%60.",
+      "locator": "README.md, line 72"
+    },
+    {
+      "quotation": "- A few files in the released subset are zero-byte placeholders; the reference",
+      "source_public_url": "https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%2D%20A%20few%20files%20in%20the%20released%20subset%20are%20zero%2Dbyte%20placeholders%3B%20the%20reference",
+      "locator": "README.md, line 158"
+    },
+    {
+      "quotation": "scripts and the Python reader skip or tolerate them where possible.",
+      "source_public_url": "https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=scripts%20and%20the%20Python%20reader%20skip%20or%20tolerate%20them%20where%20possible.",
+      "locator": "README.md, line 159"
+    }
+  ]
+}

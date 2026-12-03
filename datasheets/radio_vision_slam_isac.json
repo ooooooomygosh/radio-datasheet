@@ -1,0 +1,128 @@
+{
+  "datasheet_version": "1.1",
+  "release": {
+    "name": "Multi-Modal Radio-Vision SLAM for ISAC: Public Dataset",
+    "version_or_date": "Zenodo 22896456, 2026-09-22, CC BY 4.0",
+    "url_or_doi": "https://doi.org/10.5281/zenodo.22896456",
+    "contact": ""
+  },
+  "radio_units": [
+    {
+      "unit_id": "PA (gNB) and UE",
+      "role": "both",
+      "carrier_ghz": null,
+      "array": {
+        "elements": null,
+        "geometry": "other",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 64,
+        "kind": "other"
+      }
+    }
+  ],
+  "index_map": {
+    "_what": "Which file column or array index holds which beam, for every swept beam.",
+    "column_to_beam": "",
+    "index_base": "1 (beam2.xlsx)",
+    "beam_to_pointing": "beam2.xlsx column 2",
+    "panel_offsets": "single array"
+  },
+  "units_reference": {
+    "_what": "What the stored numbers are and what they are relative to.",
+    "quantity": "RSRP",
+    "scale": "",
+    "reference": "",
+    "invalid_value_codes": "zero-byte placeholder files",
+    "applies_to_response_file": ""
+  },
+  "probe_set_order_timing": {
+    "_what": "Which beams are measured in one sample, in what order, and when.",
+    "beams_per_sample": 4096,
+    "beam_order": "",
+    "dwell_per_beam_s": null,
+    "sweep_duration_s": null,
+    "timestamp_field": "pose/json N.txt timestamp"
+  },
+  "report_format": {
+    "_what": "How readings were quantized or encoded before storage, if at all.",
+    "quantization_step_db": null,
+    "range_or_clipping": "",
+    "encoding": "tab-separated text matrix",
+    "strongest_beam_identity_kept": "",
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "scene_unit_map": {
+    "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
+    "scenes": [
+      {
+        "scene_id": "bright LoS noblock",
+        "unit_id": "PA (gNB) and robot UE",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      },
+      {
+        "scene_id": "bright LoS block",
+        "unit_id": "PA (gNB) and robot UE",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      },
+      {
+        "scene_id": "dark LoS noblock",
+        "unit_id": "PA (gNB) and robot UE",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      },
+      {
+        "scene_id": "dark LoS block",
+        "unit_id": "PA (gNB) and robot UE",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      },
+      {
+        "scene_id": "SLAM trace S",
+        "unit_id": "PA (gNB) and robot UE",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      }
+    ],
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "responses": {
+    "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
+    "form": "none",
+    "file": "",
+    "measured_on_unit_id": "",
+    "covers_all_swept_beams": "",
+    "angular_cut": "",
+    "angular_grid_deg": "",
+    "measurement_method": "",
+    "parametric": {
+      "peak_angle_deg": "",
+      "half_power_widths_deg": "",
+      "peak_gain_db": "",
+      "lobe_shape": ""
+    }
+  },
+  "sources": {
+    "report_format": "https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%2D%20%60rsrp%2Fpss%20N.txt%60%20%E2%80%94%20tab%2Dseparated%2064%C3%9764%20RSRP%20heatmap%20read%20by%20%60BMRead.m%60. — README.md, line 72 | https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%2D%20A%20few%20files%20in%20the%20released%20subset%20are%20zero%2Dbyte%20placeholders%3B%20the%20reference — README.md, line 158 | https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=scripts%20and%20the%20Python%20reader%20skip%20or%20tolerate%20them%20where%20possible. — README.md, line 159",
+    "scene_unit_map": "https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%60los%60%20means%20the%20UE%20faces%20the%20PA.%20The%20paper%E2%80%99s%20%60nlos1%60%20%28door%2Dwall%20reflection%29%20and — README.md, line 79 | https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=Beam%2Dmanagement%20trace%20names%20follow%20%60trace%7Btrace%7D%2D%7Brotation%7D%2D%7Bindex%7D%60%3B%20for%20the — README.md, line 81 | https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=released%20LoS%20trajectory%2C%20%60trace%3D1%60%2C%20%60rotation%3D0%60%2C%20and%20%60index%3D1%E2%80%A610%60. — README.md, line 82 | https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%7C%20Multi%2Dmodal%20SLAM%2C%20bright%20%7C%20trajectory%20%60S%60%2C%20full%20frame%20sequence%20%7C%20%60SLAM%2FSLAM_data%2FtraceS%2D0%2D20240704%60%20%7C — README.md, line 32 | https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%7C%20SLAM%2Daided%20beam%20management%2C%20bright%20LoS%2C%20no%20blockage%20%7C%20trajectory%201%2C%20trials%201%E2%80%935%20%7C%20%60BeamManagement%2FBeamManagement_data%2Ftrace1%2D0%2D1%60%20%E2%80%A6%20%60trace1%2D0%2D5%60%20%7C — README.md, line 34 | https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%7C%20SLAM%2Daided%20beam%20management%2C%20dark%20LoS%2C%20no%20blockage%20%7C%20trajectory%201%2C%20trials%201%E2%80%935%20%7C%20%60dark_BeamManagement%2FdarkBeamManagement_data%2Ftrace1%2D0%2D1%60%20%E2%80%A6%20%60trace1%2D0%2D5%60%20%7C — README.md, line 36",
+    "responses": "https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%60beam2.xlsx%60%20is%20the%20beam%20codebook%3A%20column%201%20is%20the%20beam%20index%20and%20column%202%20is%20the — README.md, line 74 | https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=beam%20angle.%20%60IMU_S_trace.mat%60%20is%20the%20IMU%20trace%20used%20by%20the%20trajectory%2D%60S%60%20SLAM — README.md, line 75",
+    "index_map": "https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%60beam2.xlsx%60%20is%20the%20beam%20codebook%3A%20column%201%20is%20the%20beam%20index%20and%20column%202%20is%20the — README.md, line 74 | https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=beam%20angle.%20%60IMU_S_trace.mat%60%20is%20the%20IMU%20trace%20used%20by%20the%20trajectory%2D%60S%60%20SLAM — README.md, line 75",
+    "units_reference": "https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%2D%20%60rsrp%2Fpss%20N.txt%60%20%E2%80%94%20tab%2Dseparated%2064%C3%9764%20RSRP%20heatmap%20read%20by%20%60BMRead.m%60. — README.md, line 72",
+    "probe_set_order_timing": "https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%2D%20%60rsrp%2Fpss%20N.txt%60%20%E2%80%94%20tab%2Dseparated%2064%C3%9764%20RSRP%20heatmap%20read%20by%20%60BMRead.m%60. — README.md, line 72 | https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%2D%20%60pose%2Fjson%20N.txt%60%20%E2%80%94%20robot%2Dchassis%20ground%2Dtruth%20pose%3A%20index%2C%20timestamp%2C%20velocity%2C — README.md, line 70 | https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=position%2C%20and%20heading%20theta. — README.md, line 71"
+  },
+  "inferred": {
+    "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
+    "index_map": false,
+    "units_reference": false,
+    "probe_set_order_timing": false,
+    "report_format": false,
+    "scene_unit_map": false,
+    "responses": false
+  },
+  "evidence_level": "public_documentation_and_release_metadata"
+}

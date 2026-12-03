@@ -1,0 +1,31 @@
+{
+  "release": "merl_mmbsf",
+  "item": "units_reference",
+  "required_entries": [
+    "quantity",
+    "scale",
+    "reference"
+  ],
+  "entries_stated": [
+    "quantity",
+    "scale",
+    "reference"
+  ],
+  "excerpts": [
+    {
+      "quotation": "is the noise variance.",
+      "source_public_url": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip",
+      "locator": "mmBSF/readme.html > mmWave Beam SNR, HTML line 13271; ZIP local header byte 4232556, compressed length 217302"
+    },
+    {
+      "quotation": "h_m = \\mathsf{BeamSNR}_m = \\frac{1}{\\sigma^2} \\sum\\limits_{i=1}^I \\gamma_m(\\theta_i) \\zeta_m(\\psi_i) P_i,",
+      "source_public_url": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip",
+      "locator": "mmBSF/readme.html > mmWave Beam SNR, HTML line 13269; ZIP local header byte 4232556, compressed length 217302"
+    },
+    {
+      "quotation": "in a stepsize of 0.25 dB.",
+      "source_public_url": "https://www.merl.com/publications/docs/TR2020-054.pdf#page=6",
+      "locator": "TR2020-054.pdf, PDF page 6"
+    }
+  ]
+}

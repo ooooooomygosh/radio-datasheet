@@ -1,0 +1,125 @@
+{
+  "datasheet_version": "1.1",
+  "release": {
+    "name": "IQ data for a given TX-RX beam index pair for link-level analysis in the 60 GHz band (Univ. South Carolina)",
+    "version_or_date": "DataPort, 2023-01-02 (updated 2023-02-17), CC BY 4.0",
+    "url_or_doi": "https://doi.org/10.21227/cm3m-2f84",
+    "contact": ""
+  },
+  "radio_units": [
+    {
+      "unit_id": "mobile SDR EVK06002",
+      "role": "transmitter",
+      "carrier_ghz": 60.48,
+      "array": {
+        "elements": null,
+        "geometry": "other",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 64,
+        "kind": "vendor"
+      }
+    },
+    {
+      "unit_id": "fixed SDR EVK06002",
+      "role": "receiver",
+      "carrier_ghz": 60.48,
+      "array": {
+        "elements": null,
+        "geometry": "other",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 64,
+        "kind": "vendor"
+      }
+    }
+  ],
+  "index_map": {
+    "_what": "Which file column or array index holds which beam, for every swept beam.",
+    "column_to_beam": "location{l}.rxBeam{b}.transfer{t} with beamIndexRX, beamIndexTXdetect",
+    "index_base": "RX 1-64",
+    "beam_to_pointing": "",
+    "panel_offsets": "single array per end"
+  },
+  "units_reference": {
+    "_what": "What the stored numbers are and what they are relative to.",
+    "quantity": "SNR estimate per decoded PPDU (plus raw IQ)",
+    "scale": "dB (SNRdBEst)",
+    "reference": "estimated noise variance on noise subcarriers",
+    "invalid_value_codes": "PPDUinfo.isValid/reason",
+    "applies_to_response_file": ""
+  },
+  "probe_set_order_timing": {
+    "_what": "Which beams are measured in one sample, in what order, and when.",
+    "beams_per_sample": 4096,
+    "beam_order": "",
+    "dwell_per_beam_s": 2.0,
+    "sweep_duration_s": null,
+    "timestamp_field": ""
+  },
+  "report_format": {
+    "_what": "How readings were quantized or encoded before storage, if at all.",
+    "quantization_step_db": null,
+    "range_or_clipping": "",
+    "encoding": "",
+    "strongest_beam_identity_kept": "",
+    "_release_statement": "PPDUinfo.isValid and reason",
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "scene_unit_map": {
+    "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
+    "scenes": [
+      {
+        "scene_id": "60.48 GHz, 25 locations",
+        "unit_id": "fixed SDR / mobile SDR (EVK06002 + RFSoC2x2)",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      },
+      {
+        "scene_id": "65.34 GHz, 25 locations",
+        "unit_id": "fixed SDR / mobile SDR (EVK06002 + RFSoC2x2)",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      }
+    ],
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "responses": {
+    "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
+    "form": "none",
+    "file": "",
+    "measured_on_unit_id": "",
+    "covers_all_swept_beams": "",
+    "angular_cut": "",
+    "angular_grid_deg": "",
+    "measurement_method": "",
+    "parametric": {
+      "peak_angle_deg": "",
+      "half_power_widths_deg": "",
+      "peak_gain_db": "",
+      "lobe_shape": ""
+    }
+  },
+  "sources": {
+    "report_format": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=data.PPDUinfo.isValid — abstract-tab-pane | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=data.PPDUinfo.reason — abstract-tab-pane",
+    "scene_unit_map": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=we%20use%20one%20fixed%20SDR%20and%20a%20mobile%20SDR — abstract-tab-pane | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=by%20using%20Sivers%20EVK06002%20and%20RFSoC2x2. — abstract-tab-pane | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=25%20locations — abstract-tab-pane",
+    "responses": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=We%20use%20the%20default%20set%20of%2064%20AWV%20for%2060.48%20GHz%2C%20provided%20by%20Sivers%2C%20sweeping%20the%20azimuth%20between%20%2D45%20and%2045%20degrees%2C%20uniformly. — abstract-tab-pane",
+    "index_map": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=data.beamIndexRX — abstract-tab-pane | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=data.beamIndexTXdetect — abstract-tab-pane | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=We%20use%20the%20default%20set%20of%2064%20AWV%20for%2060.48%20GHz — abstract-tab-pane",
+    "units_reference": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#:~:text=Includes%20mainPostProcess.py — libraryCommunications.py, line 425; ZIP local header byte 0, compressed length 6370 | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#:~:text=Includes%20mainPostProcess.py — libraryCommunications.py, line 218; ZIP local header byte 0, compressed length 6370 | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#:~:text=Includes%20mainPostProcess.py — libraryCommunications.py, line 213; ZIP local header byte 0, compressed length 6370",
+    "probe_set_order_timing": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=the%20CC%20completes%20the%20announcements%20of%2064%20TX%20AWV%20indices%20in%20less%20than%202%20sec. — abstract-tab-pane | https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=It%20waits%20for%202%20sec. — abstract-tab-pane"
+  },
+  "inferred": {
+    "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
+    "index_map": false,
+    "units_reference": false,
+    "probe_set_order_timing": false,
+    "report_format": false,
+    "scene_unit_map": false,
+    "responses": false
+  },
+  "evidence_level": "documentation_only"
+}

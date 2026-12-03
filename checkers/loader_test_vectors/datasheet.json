@@ -1,0 +1,213 @@
+{
+  "datasheet_version": "1.0",
+  "release": {
+    "name": "Synthetic two-panel receiver",
+    "version_or_date": "1"
+  },
+  "radio_units": [
+    {
+      "unit_id": "fixture-rx",
+      "role": "receiver",
+      "codebook": {
+        "n_beams": 8,
+        "kind": "invented"
+      }
+    }
+  ],
+  "scene_unit_map": {
+    "scenes": [
+      {
+        "scene_id": "fixture",
+        "unit_id": "fixture-rx",
+        "calibration_id_or_date": "synthetic-v1"
+      }
+    ]
+  },
+  "index_map": {
+    "panel_offsets": {
+      "0": 0,
+      "1": 4
+    },
+    "beam_to_pointing": "Angle of maximum response in responses.csv",
+    "column_to_beam": "encodings.<name>.column_to_beam[panel]",
+    "index_base": "encodings.<name>.index_base"
+  },
+  "units_reference": {
+    "reference": "one common arbitrary linear power unit; amplitude is its square root; dB is relative to unit power",
+    "invalid_value_codes": [
+      null,
+      999
+    ],
+    "applies_to_response_file": "responses.csv uses linear relative power, peak normalized to one",
+    "quantity": "encodings.<name>.quantity",
+    "scale": "encodings.<name>.scale"
+  },
+  "probe_set_order_timing": {
+    "beams_per_sample": 4,
+    "beam_order": "storage column order for each panel; probe IDs are listed in consumption order",
+    "dwell_per_beam_s": null,
+    "timestamp_field": null
+  },
+  "report_format": {
+    "encoding": "unquantized",
+    "range_or_clipping": "positive linear power or amplitude; dB may be signed",
+    "strongest_beam_identity_kept": "recoverable from full absolute values"
+  },
+  "responses": {
+    "file": "responses.csv",
+    "form": "full",
+    "angular_cut": "azimuth",
+    "angular_grid_deg": [
+      -70,
+      -50,
+      -30,
+      -10,
+      10,
+      30,
+      50,
+      70
+    ],
+    "measurement_method": "synthetic",
+    "covers_all_swept_beams": "yes",
+    "measured_on_unit_id": "fixture-rx"
+  },
+  "decision": {
+    "tie_break": "minimum physical ID",
+    "actions": "valid probes of current panel",
+    "oracle": "all valid beams of current panel"
+  },
+  "encodings": {
+    "global_power": {
+      "file": "global_power.json",
+      "index_base": 0,
+      "id_scope": "global",
+      "quantity": "received power",
+      "scale": "linear",
+      "column_to_beam": {
+        "0": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "1": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "probe_ids": {
+        "0": [
+          2,
+          0
+        ],
+        "1": [
+          6,
+          4
+        ]
+      }
+    },
+    "permuted_global_power": {
+      "file": "permuted_global_power.json",
+      "index_base": 0,
+      "id_scope": "global",
+      "quantity": "received power",
+      "scale": "linear",
+      "column_to_beam": {
+        "0": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "1": [
+          6,
+          4,
+          7,
+          5
+        ]
+      },
+      "probe_ids": {
+        "0": [
+          2,
+          0
+        ],
+        "1": [
+          6,
+          4
+        ]
+      }
+    },
+    "permuted_local_amplitude_one_based": {
+      "file": "permuted_local_amplitude_one_based.json",
+      "index_base": 1,
+      "id_scope": "panel-local",
+      "quantity": "amplitude",
+      "scale": "linear",
+      "column_to_beam": {
+        "0": [
+          3,
+          1,
+          4,
+          2
+        ],
+        "1": [
+          3,
+          1,
+          4,
+          2
+        ]
+      },
+      "probe_ids": {
+        "0": [
+          3,
+          1
+        ],
+        "1": [
+          3,
+          1
+        ]
+      }
+    },
+    "permuted_global_power_db_one_based": {
+      "file": "permuted_global_power_db_one_based.json",
+      "index_base": 1,
+      "id_scope": "global",
+      "quantity": "received power",
+      "scale": "dB",
+      "column_to_beam": {
+        "0": [
+          3,
+          1,
+          4,
+          2
+        ],
+        "1": [
+          7,
+          5,
+          8,
+          6
+        ]
+      },
+      "probe_ids": {
+        "0": [
+          3,
+          1
+        ],
+        "1": [
+          7,
+          5
+        ]
+      }
+    }
+  },
+  "sources": {
+    "responses": "responses.csv angle headings and physical_id",
+    "index_map": "datasheet.json encodings and panel_offsets",
+    "units_reference": "README.md, Reading the fixture",
+    "report_format": "Four sweep JSON files, samples arrays",
+    "scene_unit_map": "Synthetic fixture definition in this file",
+    "probe_set_order_timing": "datasheet.json encodings.<name>.probe_ids; fixture has no clock"
+  }
+}

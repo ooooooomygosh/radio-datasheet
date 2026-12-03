@@ -1,0 +1,31 @@
+{
+  "release": "wicon_28ghz",
+  "item": "index_map",
+  "required_entries": [
+    "column_to_beam",
+    "index_base",
+    "beam_to_pointing"
+  ],
+  "entries_stated": [
+    "column_to_beam",
+    "index_base",
+    "beam_to_pointing"
+  ],
+  "excerpts": [
+    {
+      "quotation": "The columns of the variable “channel” correspond to different Tx beam directions from -45 to +45",
+      "source_public_url": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view",
+      "locator": "Instructions.pdf, PDF page 1; ZIP local header byte 27556, compressed length 1215071"
+    },
+    {
+      "quotation": "azimuthal (fixed elevation of 0 degrees) with 5 degree sweeping resolution. Rx horn antenna",
+      "source_public_url": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view",
+      "locator": "Instructions.pdf, PDF page 1; ZIP local header byte 27556, compressed length 1215071"
+    },
+    {
+      "quotation": "always points towards the Tx.",
+      "source_public_url": "https://drive.google.com/file/d/1LpzT0pvpx-RUff6dLrzZXLZPM3FX17ey/view",
+      "locator": "Instructions.pdf, PDF page 1; ZIP local header byte 27556, compressed length 1215071"
+    }
+  ]
+}

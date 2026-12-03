@@ -1,0 +1,19 @@
+{
+  "release": "radio_vision_slam_isac",
+  "item": "units_reference",
+  "required_entries": [
+    "quantity",
+    "scale",
+    "reference"
+  ],
+  "entries_stated": [
+    "quantity"
+  ],
+  "excerpts": [
+    {
+      "quotation": "- `rsrp/pss N.txt` — tab-separated 64×64 RSRP heatmap read by `BMRead.m`.",
+      "source_public_url": "https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%2D%20%60rsrp%2Fpss%20N.txt%60%20%E2%80%94%20tab%2Dseparated%2064%C3%9764%20RSRP%20heatmap%20read%20by%20%60BMRead.m%60.",
+      "locator": "README.md, line 72"
+    }
+  ]
+}

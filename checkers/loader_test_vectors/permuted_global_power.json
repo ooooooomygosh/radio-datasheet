@@ -1,0 +1,122 @@
+[
+  {
+    "frame": "p0-unique",
+    "panel": "0",
+    "samples": [
+      2,
+      1,
+      8,
+      4
+    ]
+  },
+  {
+    "frame": "p0-tie",
+    "panel": "0",
+    "samples": [
+      4,
+      4,
+      8,
+      1
+    ]
+  },
+  {
+    "frame": "p0-invalid_last",
+    "panel": "0",
+    "samples": [
+      4,
+      2,
+      999,
+      8
+    ]
+  },
+  {
+    "frame": "p0-missing_probe",
+    "panel": "0",
+    "samples": [
+      null,
+      1,
+      2,
+      4
+    ]
+  },
+  {
+    "frame": "p0-no_probes",
+    "panel": "0",
+    "samples": [
+      999,
+      null,
+      4,
+      8
+    ]
+  },
+  {
+    "frame": "p0-no_sweep",
+    "panel": "0",
+    "samples": [
+      null,
+      null,
+      999,
+      999
+    ]
+  },
+  {
+    "frame": "p1-unique",
+    "panel": "1",
+    "samples": [
+      2,
+      1,
+      8,
+      4
+    ]
+  },
+  {
+    "frame": "p1-tie",
+    "panel": "1",
+    "samples": [
+      4,
+      4,
+      8,
+      1
+    ]
+  },
+  {
+    "frame": "p1-invalid_last",
+    "panel": "1",
+    "samples": [
+      4,
+      2,
+      999,
+      8
+    ]
+  },
+  {
+    "frame": "p1-missing_probe",
+    "panel": "1",
+    "samples": [
+      null,
+      1,
+      2,
+      4
+    ]
+  },
+  {
+    "frame": "p1-no_probes",
+    "panel": "1",
+    "samples": [
+      999,
+      null,
+      4,
+      8
+    ]
+  },
+  {
+    "frame": "p1-no_sweep",
+    "panel": "1",
+    "samples": [
+      null,
+      null,
+      999,
+      999
+    ]
+  }
+]

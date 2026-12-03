@@ -1,0 +1,16 @@
+{
+  "release": "flash",
+  "item": "report_format",
+  "required_entries": [
+    "encoding",
+    "strongest_beam_identity_kept"
+  ],
+  "entries_stated": [],
+  "excerpts": [
+    {
+      "quotation": "rssi_list.append(int(line[16:25].strip()))",
+      "source_public_url": "https://api.github.com/repositories/398403169/contents/preprocessing/csv_RF.py?ref=94cd337d0b6c122d081767ae60e19641c0971a97",
+      "locator": "preprocessing/csv_RF.py, line 42"
+    }
+  ]
+}

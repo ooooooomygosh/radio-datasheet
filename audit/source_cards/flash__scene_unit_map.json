@@ -1,0 +1,20 @@
+{
+  "release": "flash",
+  "item": "scene_unit_map",
+  "required_entries": [
+    "scene_id",
+    "unit_id",
+    "calibration_id_or_date"
+  ],
+  "entries_stated": [
+    "scene_id",
+    "unit_id"
+  ],
+  "excerpts": [
+    {
+      "quotation": "We use TP-Link Talon AD7200 tri-band routers with Qualcomm QCA9500 IEEE 802.11ad Wi-Fi chips as both the BS and Rx at the 60 GHz frequency.",
+      "source_public_url": "https://genesys-lab.org/multimodal-fusion-nextg-v2x-communications#flash:~:text=We%20use%20TP%2DLink%20Talon%20AD7200%20tri%2Dband%20routers%20with%20Qualcomm%20QCA9500%20IEEE%20802.11ad%20Wi%2DFi%20chips%20as%20both%20the%20BS%20and%20Rx%20at%20the%2060%20GHz%20frequency.",
+      "locator": "flash"
+    }
+  ]
+}

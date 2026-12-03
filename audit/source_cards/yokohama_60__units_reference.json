@@ -1,0 +1,24 @@
+{
+  "release": "yokohama_60",
+  "item": "units_reference",
+  "required_entries": [
+    "quantity",
+    "scale",
+    "reference"
+  ],
+  "entries_stated": [
+    "quantity"
+  ],
+  "excerpts": [
+    {
+      "quotation": "Measurement data (3D impulse response)",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/README.pdf, PDF page 5; ZIP local header byte 8625304385, compressed length 1864974"
+    },
+    {
+      "quotation": "Double direction angular delay power spectrum (DDADPS)",
+      "source_public_url": "https://zenodo.org/records/21109349/files/MmWave_24_60GHz.zip?download=1",
+      "locator": "MmWave_24_60GHz/README.pdf, PDF page 5; ZIP local header byte 8625304385, compressed length 1864974"
+    }
+  ]
+}

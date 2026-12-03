@@ -1,0 +1,144 @@
+{
+  "datasheet_version": "1.1",
+  "release": {
+    "name": "MERL mmWave Beam-SNR Fingerprinting (mmBSF)",
+    "version_or_date": "mmBSF.zip, files dated 2020-04/05; no license stated",
+    "url_or_doi": "https://www.merl.com/demos/mmBSF",
+    "contact": ""
+  },
+  "radio_units": [
+    {
+      "unit_id": "AP1",
+      "role": "transmitter",
+      "carrier_ghz": 60,
+      "array": {
+        "elements": 32,
+        "geometry": "planar",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 36,
+        "kind": "vendor"
+      }
+    },
+    {
+      "unit_id": "AP2",
+      "role": "transmitter",
+      "carrier_ghz": 60,
+      "array": {
+        "elements": 32,
+        "geometry": "planar",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 36,
+        "kind": "vendor"
+      }
+    },
+    {
+      "unit_id": "AP3",
+      "role": "transmitter",
+      "carrier_ghz": 60,
+      "array": {
+        "elements": 32,
+        "geometry": "planar",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 36,
+        "kind": "vendor"
+      }
+    }
+  ],
+  "index_map": {
+    "_what": "Which file column or array index holds which beam, for every swept beam.",
+    "column_to_beam": "column 'BeamIndex_k (APj)' = beam k of AP j",
+    "index_base": "1 (column names)",
+    "beam_to_pointing": "",
+    "panel_offsets": "36 columns per AP, AP1-AP3"
+  },
+  "units_reference": {
+    "_what": "What the stored numbers are and what they are relative to.",
+    "quantity": "beam SNR",
+    "scale": "dB",
+    "reference": "noise variance (SNR definition)",
+    "invalid_value_codes": "",
+    "applies_to_response_file": ""
+  },
+  "probe_set_order_timing": {
+    "_what": "Which beams are measured in one sample, in what order, and when.",
+    "beams_per_sample": 108,
+    "beam_order": "",
+    "dwell_per_beam_s": null,
+    "sweep_duration_s": null,
+    "timestamp_field": ""
+  },
+  "report_format": {
+    "_what": "How readings were quantized or encoded before storage, if at all.",
+    "quantization_step_db": 0.25,
+    "range_or_clipping": "",
+    "encoding": "quantized, 0.25 dB step (paper)",
+    "strongest_beam_identity_kept": "",
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "scene_unit_map": {
+    "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
+    "scenes": [
+      {
+        "scene_id": "day 1 training",
+        "unit_id": "AP1-AP3 Talon AD7200 + client",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": "Nexmon-patched firmware"
+      },
+      {
+        "scene_id": "day 2 on-grid test",
+        "unit_id": "AP1-AP3 Talon AD7200 + client",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": "Nexmon-patched firmware"
+      },
+      {
+        "scene_id": "day 3 off-grid test",
+        "unit_id": "AP1-AP3 Talon AD7200 + client",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": "Nexmon-patched firmware"
+      }
+    ],
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "responses": {
+    "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
+    "form": "figure (third-party chamber patterns, 3 beams)",
+    "file": "",
+    "measured_on_unit_id": "",
+    "covers_all_swept_beams": "",
+    "angular_cut": "",
+    "angular_grid_deg": "",
+    "measurement_method": "chamber (TU Darmstadt)",
+    "parametric": {
+      "peak_angle_deg": "",
+      "half_power_widths_deg": "",
+      "peak_gain_db": "",
+      "lobe_shape": ""
+    }
+  },
+  "sources": {
+    "report_format": "https://www.merl.com/publications/docs/TR2020-054.pdf#page=6 — TR2020-054.pdf, PDF page 6",
+    "scene_unit_map": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Configuration, HTML line 13292; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Configuration, HTML line 13294; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Configuration, HTML line 13296; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Configuration, HTML line 13298; ZIP local header byte 4232556, compressed length 217302",
+    "responses": "https://www.merl.com/publications/docs/TR2020-054.pdf#page=5 — TR2020-054.pdf, PDF page 5, Figure 1(b) caption | https://www.merl.com/publications/docs/TR2020-054.pdf#page=6 — TR2020-054.pdf, PDF page 6",
+    "index_map": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Data Format / column header, HTML line 13468; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Data Format / column header, HTML line 13469; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Data Format / column header, HTML line 13474; ZIP local header byte 4232556, compressed length 217302",
+    "units_reference": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > mmWave Beam SNR, HTML line 13271; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > mmWave Beam SNR, HTML line 13269; ZIP local header byte 4232556, compressed length 217302 | https://www.merl.com/publications/docs/TR2020-054.pdf#page=6 — TR2020-054.pdf, PDF page 6",
+    "probe_set_order_timing": "https://www.merl.com/research/highlights/mmBSF/mmBSF.zip — mmBSF/readme.html > Data Format / beam SNR fields, HTML line 13317; ZIP local header byte 4232556, compressed length 217302"
+  },
+  "inferred": {
+    "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
+    "index_map": false,
+    "units_reference": false,
+    "probe_set_order_timing": false,
+    "report_format": false,
+    "scene_unit_map": false,
+    "responses": false
+  },
+  "evidence_level": "public_documentation_and_release_metadata"
+}

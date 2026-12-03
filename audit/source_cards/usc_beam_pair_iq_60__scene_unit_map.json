@@ -1,0 +1,30 @@
+{
+  "release": "usc_beam_pair_iq_60",
+  "item": "scene_unit_map",
+  "required_entries": [
+    "scene_id",
+    "unit_id",
+    "calibration_id_or_date"
+  ],
+  "entries_stated": [
+    "scene_id",
+    "unit_id"
+  ],
+  "excerpts": [
+    {
+      "quotation": "we use one fixed SDR and a mobile SDR",
+      "source_public_url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=we%20use%20one%20fixed%20SDR%20and%20a%20mobile%20SDR",
+      "locator": "abstract-tab-pane"
+    },
+    {
+      "quotation": "by using Sivers EVK06002 and RFSoC2x2.",
+      "source_public_url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=by%20using%20Sivers%20EVK06002%20and%20RFSoC2x2.",
+      "locator": "abstract-tab-pane"
+    },
+    {
+      "quotation": "25 locations",
+      "source_public_url": "https://ieee-dataport.org/documents/iq-data-given-tx-rx-beam-index-pair-link-level-analysis-60-ghz-band#abstract-tab-pane:~:text=25%20locations",
+      "locator": "abstract-tab-pane"
+    }
+  ]
+}

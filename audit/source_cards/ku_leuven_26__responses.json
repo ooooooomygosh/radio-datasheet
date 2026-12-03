@@ -1,0 +1,21 @@
+{
+  "release": "ku_leuven_26",
+  "item": "responses",
+  "required_entries": [
+    "form",
+    "file",
+    "measured_on_unit_id",
+    "covers_all_swept_beams",
+    "angular_cut"
+  ],
+  "entries_stated": [
+    "form"
+  ],
+  "excerpts": [
+    {
+      "quotation": "beam pattern of the mmWave Butler Matrix and other measurement parameters can be found in the paper.",
+      "source_public_url": "https://rdr.kuleuven.be/api/access/datafile/27326#page=2",
+      "locator": "Description of Comms Data.pdf, PDF page 2"
+    }
+  ]
+}

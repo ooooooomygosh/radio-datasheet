@@ -1,0 +1,20 @@
+{
+  "release": "mmobile_28",
+  "item": "units_reference",
+  "required_entries": [
+    "quantity",
+    "scale",
+    "reference"
+  ],
+  "entries_stated": [
+    "quantity",
+    "scale"
+  ],
+  "excerpts": [
+    {
+      "quotation": "title(['RSS power (dB)| ', titlename])",
+      "source_public_url": "https://raw.githubusercontent.com/ucsdwcsng/mMobile/d8192cccd0252249e3f9137dd5059b7e7df0ed9c/analyse_mmobile_data.m#:~:text=title%28%5B%27RSS%20power%20%28dB%29%7C%20%27%2C%20titlename%5D%29",
+      "locator": "analyse_mmobile_data.m, line 55"
+    }
+  ]
+}

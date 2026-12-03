@@ -1,0 +1,106 @@
+{
+  "datasheet_version": "1.1",
+  "release": {
+    "name": "DeepSense 6G, Testbed 1 scenarios (S1-S15, S35) with attached beam codebook",
+    "version_or_date": "portal read 2026-12-01; codebook ZIP files dated 2022-01",
+    "url_or_doi": "https://www.deepsense6g.net/scenarios",
+    "contact": ""
+  },
+  "radio_units": [
+    {
+      "unit_id": "testbed1_unit1",
+      "role": "receiver",
+      "carrier_ghz": 60,
+      "array": {
+        "elements": 16,
+        "geometry": "linear",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 64,
+        "kind": "other"
+      }
+    }
+  ],
+  "index_map": {
+    "_what": "Which file column or array index holds which beam, for every swept beam.",
+    "column_to_beam": "element k of the 64-element power vector is beam k; unit1_beam_index = argmax position",
+    "index_base": "",
+    "beam_to_pointing": "",
+    "panel_offsets": "single panel"
+  },
+  "units_reference": {
+    "_what": "What the stored numbers are and what they are relative to.",
+    "quantity": "received power",
+    "scale": "",
+    "reference": "",
+    "invalid_value_codes": "S35 page: NaN in unit1_pwr_60ghz may be treated as zero",
+    "applies_to_response_file": ""
+  },
+  "probe_set_order_timing": {
+    "_what": "Which beams are measured in one sample, in what order, and when.",
+    "beams_per_sample": 64,
+    "beam_order": "",
+    "dwell_per_beam_s": null,
+    "sweep_duration_s": null,
+    "timestamp_field": "time_stamp[UTC] (hr-mins-secs-ms), per sample"
+  },
+  "report_format": {
+    "_what": "How readings were quantized or encoded before storage, if at all.",
+    "quantization_step_db": null,
+    "range_or_clipping": "",
+    "encoding": "",
+    "strongest_beam_identity_kept": "yes: unit1_beam_index in the scenario CSV",
+    "_release_statement": "invalid values: NaN (S35 page only)",
+    "applicability": "applicable",
+    "na_reason": "",
+    "strongest_beam_identity_basis": "maximum_of_reported_vector"
+  },
+  "scene_unit_map": {
+    "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
+    "scenes": [
+      {
+        "scene_id": "S1-S15, S35",
+        "unit_id": "DeepSense Testbed #1 unit 1 (stationary receiver)",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      }
+    ],
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "responses": {
+    "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
+    "form": "full",
+    "file": "DeepSense_beam_codebook/codebook_beams/built_in_beam_pattern_{0..63}.mat",
+    "measured_on_unit_id": "Testbed 1 phased array (script header)",
+    "covers_all_swept_beams": "yes",
+    "angular_cut": "0-180 deg, 211 equally spaced directions (plane not named)",
+    "angular_grid_deg": "0:180/210:180",
+    "measurement_method": "measured (readme 'Each beam is measured')",
+    "parametric": {
+      "peak_angle_deg": "",
+      "half_power_widths_deg": "",
+      "peak_gain_db": "",
+      "lobe_shape": ""
+    }
+  },
+  "sources": {
+    "report_format": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenario-35#:~:text=In%20the%20context%20of%20received%20power%2C%20NaNs%20can%20be%20considered%20as%20zeros. — scenario-35.data.resources.additionalInfo.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=This%20data%20is%20provided%20in%20the%20column%207%20%20%5B%27unit1_beam_index%27%5D%20of%20the%20scenario1.csv — scenario-1.data.resources.dataLabels.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=the%20index%20with%20the%20maximum%20received%20power%20value%20is%20selected%20as%20the%20optimal%20beam%20index. — scenario-1.data.resources.dataLabels.content (scenario API field; rendered page linked)",
+    "scene_unit_map": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=2%20%28using%20DeepSense%20Testbed%20%231%29 — scenario-1.data.collectedData.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=Sensors%20at%20Unit%201%3A%20%28Stationary%20Receiver%29 — scenario-1.data.collectedData.content (scenario API field; rendered page linked)",
+    "responses": "https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip — DeepSense_beam_codebook/readme.txt, line 2; ZIP local header byte 3404, compressed length 138 | https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip — DeepSense_beam_codebook/plot_codebook_beams.m, line 1; ZIP local header byte 2077, compressed length 422 | https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip — DeepSense_beam_codebook/plot_codebook_beams.m, line 5; ZIP local header byte 2077, compressed length 422",
+    "index_map": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=For%20each%20received%20power%20vector%20of%20dimension%20%5B64%20x%201%5D%2C%20the%20index%20with%20the%20maximum%20received%20power%20value%20is%20selected%20as%20the%20optimal%20beam%20index. — scenario-1.data.resources.dataLabels.content (scenario API field; rendered page linked)",
+    "units_reference": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=RGB%20images%2C%2064%2Ddimensional%20received%20power%20vector%2C%20GPS%20locations — scenario-1.data.collectedData.content (scenario API field; rendered page linked)",
+    "probe_set_order_timing": "https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=This%20represents%20the%20time%20of%20data%20capture%20in — scenario-1.data.resources.additionalInfo.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%201-9/scenario-1#:~:text=A%2016%2Delement%20antenna%20array%20operating%20in%20the%2060%20GHz%20frequency%20band%20and%20receives%20the%20transmitted%20signal%20using%20an%20over%2Dsampled%20codebook%20of%2064%20pre%2Ddefined%20beams — scenario-1.data.collectedData.content (scenario API field; rendered page linked)"
+  },
+  "inferred": {
+    "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
+    "index_map": false,
+    "units_reference": false,
+    "probe_set_order_timing": false,
+    "report_format": false,
+    "scene_unit_map": false,
+    "responses": false
+  },
+  "evidence_level": "public_documentation_and_release_metadata"
+}

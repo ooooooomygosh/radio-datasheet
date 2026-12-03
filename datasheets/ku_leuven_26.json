@@ -1,0 +1,130 @@
+{
+  "datasheet_version": "1.1",
+  "release": {
+    "name": "26 GHz Communication Channel Dataset for Domain Shift Invariant Blockage Prediction",
+    "version_or_date": "KU Leuven RDR doi:10.48804/UBHZKF v2, released 2024-07-01, CC-BY-NC-4.0",
+    "url_or_doi": "https://doi.org/10.48804/UBHZKF",
+    "contact": ""
+  },
+  "radio_units": [
+    {
+      "unit_id": "Comms Rx Butler matrix",
+      "role": "receiver",
+      "carrier_ghz": 26,
+      "array": {
+        "elements": null,
+        "geometry": "other",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 8,
+        "kind": "other"
+      }
+    },
+    {
+      "unit_id": "Comms Tx Butler matrix",
+      "role": "transmitter",
+      "carrier_ghz": 26,
+      "array": {
+        "elements": null,
+        "geometry": "other",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 2,
+        "kind": "other"
+      }
+    }
+  ],
+  "index_map": {
+    "_what": "Which file column or array index holds which beam, for every swept beam.",
+    "column_to_beam": "rx_idx = Rx beam, tx_idx = Tx beam in each record",
+    "index_base": "0",
+    "beam_to_pointing": "",
+    "panel_offsets": "single Butler unit per end"
+  },
+  "units_reference": {
+    "_what": "What the stored numbers are and what they are relative to.",
+    "quantity": "complex channel estimate (amplitude, phase in rad)",
+    "scale": "",
+    "reference": "",
+    "invalid_value_codes": "",
+    "applies_to_response_file": ""
+  },
+  "probe_set_order_timing": {
+    "_what": "Which beams are measured in one sample, in what order, and when.",
+    "beams_per_sample": 16,
+    "beam_order": "",
+    "dwell_per_beam_s": null,
+    "sweep_duration_s": null,
+    "timestamp_field": "sym_idx with 0.5 ms x interval per capture"
+  },
+  "report_format": {
+    "_what": "How readings were quantized or encoded before storage, if at all.",
+    "quantization_step_db": null,
+    "range_or_clipping": "",
+    "encoding": "int16 big-endian I/Q scaled by 1/16384 (binary2npy.c)",
+    "strongest_beam_identity_kept": "",
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "scene_unit_map": {
+    "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
+    "scenes": [
+      {
+        "scene_id": "scenario 1",
+        "unit_id": "Comms Tx 2-beam / Comms Rx 8-beam Butler matrices",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      },
+      {
+        "scene_id": "scenario 2",
+        "unit_id": "Comms Tx 2-beam / Comms Rx 8-beam Butler matrices",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      },
+      {
+        "scene_id": "scenario 3",
+        "unit_id": "Comms Tx 2-beam / Comms Rx 8-beam Butler matrices",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      }
+    ],
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "responses": {
+    "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
+    "form": "figure in paper",
+    "file": "",
+    "measured_on_unit_id": "",
+    "covers_all_swept_beams": "",
+    "angular_cut": "",
+    "angular_grid_deg": "",
+    "measurement_method": "",
+    "parametric": {
+      "peak_angle_deg": "",
+      "half_power_widths_deg": "",
+      "peak_gain_db": "",
+      "lobe_shape": ""
+    }
+  },
+  "sources": {
+    "report_format": "https://rdr.kuleuven.be/api/access/datafile/27546#:~:text=double%20freal16%20%3D%20real16%2A%281.0%2F16384%29%3B — binary_to_csv_converter/parse_program/binary2npy.c, line 215 | https://rdr.kuleuven.be/api/access/datafile/27546#:~:text=int16_t%20im16%20%3D%20%28%28%28%28int%29%28inputdata%5Bi%2A4%5D%29%29%3C%3C8%29%7C%28inputdata%5Bi%2A4%2B1%5D%29%29%3B — binary_to_csv_converter/parse_program/binary2npy.c, line 213 | https://rdr.kuleuven.be/api/access/datafile/27546#:~:text=int16_t%20real16%20%3D%20%28%28%28%28int%29%28inputdata%5Bi%2A4%2B2%5D%29%29%3C%3C8%29%7C%28inputdata%5Bi%2A4%2B3%5D%29%29%3B — binary_to_csv_converter/parse_program/binary2npy.c, line 214 | https://rdr.kuleuven.be/api/access/datafile/27546#:~:text=double%20fim16%20%3D%20im16%2A%281.0%2F16384%29%3B — binary_to_csv_converter/parse_program/binary2npy.c, line 216",
+    "scene_unit_map": "https://rdr.kuleuven.be/api/access/datafile/27326#page=2 — Description of Comms Data.pdf, PDF page 2 | https://rdr.kuleuven.be/api/access/datafile/27326#page=3 — Description of Comms Data.pdf, PDF page 3",
+    "responses": "https://rdr.kuleuven.be/api/access/datafile/27326#page=2 — Description of Comms Data.pdf, PDF page 2",
+    "index_map": "https://rdr.kuleuven.be/api/access/datafile/27326#page=1 — Description of Comms Data.pdf, PDF page 1",
+    "units_reference": "https://rdr.kuleuven.be/api/access/datafile/27326#page=1 — Description of Comms Data.pdf, PDF page 1",
+    "probe_set_order_timing": "https://rdr.kuleuven.be/api/access/datafile/27326#page=1 — Description of Comms Data.pdf, PDF page 1"
+  },
+  "inferred": {
+    "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
+    "index_map": false,
+    "units_reference": false,
+    "probe_set_order_timing": false,
+    "report_format": false,
+    "scene_unit_map": false,
+    "responses": false
+  },
+  "evidence_level": "public_documentation_and_release_metadata"
+}

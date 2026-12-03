@@ -1,0 +1,25 @@
+{
+  "release": "ku_leuven_26",
+  "item": "probe_set_order_timing",
+  "required_entries": [
+    "beams_per_sample",
+    "beam_order",
+    "timestamp_field"
+  ],
+  "entries_stated": [
+    "beams_per_sample",
+    "timestamp_field"
+  ],
+  "excerpts": [
+    {
+      "quotation": "Number of symbols * interval between capture * fixed sampling rate (0.5 ms/capture) = duration",
+      "source_public_url": "https://rdr.kuleuven.be/api/access/datafile/27326#page=1",
+      "locator": "Description of Comms Data.pdf, PDF page 1"
+    },
+    {
+      "quotation": "rx_idx [0 7]   sc_idx [0 99]   tx_idx [0 1]   sym_idx [0 1999]     amp     phase",
+      "source_public_url": "https://rdr.kuleuven.be/api/access/datafile/27326#page=1",
+      "locator": "Description of Comms Data.pdf, PDF page 1"
+    }
+  ]
+}

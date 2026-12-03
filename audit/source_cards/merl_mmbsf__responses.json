@@ -1,0 +1,36 @@
+{
+  "release": "merl_mmbsf",
+  "item": "responses",
+  "required_entries": [
+    "form",
+    "file",
+    "measured_on_unit_id",
+    "covers_all_swept_beams",
+    "angular_cut"
+  ],
+  "entries_stated": [
+    "form"
+  ],
+  "excerpts": [
+    {
+      "quotation": "measured in a chamber at the TU Darmstadt [33].",
+      "source_public_url": "https://www.merl.com/publications/docs/TR2020-054.pdf#page=5",
+      "locator": "TR2020-054.pdf, PDF page 5, Figure 1(b) caption"
+    },
+    {
+      "quotation": "a quasi-omnidirectional receiving beampattern",
+      "source_public_url": "https://www.merl.com/publications/docs/TR2020-054.pdf#page=5",
+      "locator": "TR2020-054.pdf, PDF page 5, Figure 1(b) caption"
+    },
+    {
+      "quotation": "three selected beampatterns (two for transmitting and one",
+      "source_public_url": "https://www.merl.com/publications/docs/TR2020-054.pdf#page=6",
+      "locator": "TR2020-054.pdf, PDF page 6"
+    },
+    {
+      "quotation": "for receiving) are shown in Fig. 1(b).",
+      "source_public_url": "https://www.merl.com/publications/docs/TR2020-054.pdf#page=6",
+      "locator": "TR2020-054.pdf, PDF page 6"
+    }
+  ]
+}

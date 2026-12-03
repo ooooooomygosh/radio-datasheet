@@ -1,0 +1,115 @@
+{
+  "datasheet_version": "1.1",
+  "release": {
+    "name": "",
+    "version_or_date": "",
+    "url_or_doi": "",
+    "contact": ""
+  },
+  "radio_units": [
+    {
+      "unit_id": "",
+      "role": "TODO: receiver | transmitter | both",
+      "carrier_ghz": null,
+      "array": {
+        "elements": null,
+        "geometry": "TODO: linear | planar | other",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": null,
+        "kind": "TODO: steering | dft | vendor | other"
+      }
+    }
+  ],
+  "index_map": {
+    "_what": "Which file column or array index holds which beam, for every swept beam.",
+    "column_to_beam": "TODO: path to a table, or a rule such as 'column k holds beam 63-k'",
+    "index_base": "TODO: 0 | 1",
+    "beam_to_pointing": "TODO: path to a table of beam index against nominal pointing angle, or 'see responses'",
+    "panel_offsets": "TODO: how indices are offset between panels or bands, or 'single panel'"
+  },
+  "units_reference": {
+    "_what": "What the stored numbers are and what they are relative to.",
+    "quantity": "TODO: received power | amplitude | RSRP | SNR | other",
+    "scale": "TODO: linear | dB | dBm",
+    "reference": "TODO: for example 'relative to the strongest beam of the sweep', '1 mW', 'uncalibrated ADC units'",
+    "invalid_value_codes": "TODO: how missing, clipped or saturated readings are written",
+    "applies_to_response_file": "TODO: same convention | state the response file's own quantity, scale and reference"
+  },
+  "probe_set_order_timing": {
+    "_what": "Which beams are measured in one sample, in what order, and when.",
+    "beams_per_sample": null,
+    "beam_order": "TODO: the order in which beams are measured within a sample",
+    "dwell_per_beam_s": null,
+    "sweep_duration_s": null,
+    "timestamp_field": "TODO: name of the per-sample or per-beam time field"
+  },
+  "report_format": {
+    "_what": "How readings were quantized or encoded before storage, if at all.",
+    "quantization_step_db": null,
+    "range_or_clipping": "",
+    "encoding": "TODO: absolute | differential to strongest | unquantized",
+    "strongest_beam_identity_kept": "TODO: yes | no | not applicable",
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "scene_unit_map": {
+    "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
+    "scenes": [
+      {
+        "scene_id": "",
+        "unit_id": "",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      }
+    ],
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "responses": {
+    "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
+    "form": "TODO: full | parametric | none",
+    "file": "",
+    "measured_on_unit_id": "TODO: the unit_id the responses were measured on",
+    "covers_all_swept_beams": "TODO: yes | no",
+    "angular_cut": "TODO: azimuth | elevation | two-dimensional",
+    "angular_grid_deg": "",
+    "measurement_method": "TODO: chamber | over the air | simulated",
+    "parametric": {
+      "peak_angle_deg": "TODO: path or 'in column map'",
+      "half_power_widths_deg": "TODO: left and right",
+      "peak_gain_db": "",
+      "lobe_shape": "TODO: name of the common shape and its parameters"
+    }
+  },
+  "sources": {
+    "_what": "For every field above that is filled, where a reader can verify it: file and field, code symbol, or page.",
+    "index_map": "",
+    "units_reference": "",
+    "probe_set_order_timing": "",
+    "report_format": "",
+    "scene_unit_map": "",
+    "responses": ""
+  },
+  "inferred": {
+    "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
+    "index_map": false,
+    "units_reference": false,
+    "probe_set_order_timing": false,
+    "report_format": false,
+    "scene_unit_map": false,
+    "responses": false
+  },
+  "probe_rule_headroom": {
+    "_what": "Optional, not graded. Mean loss of keeping the strongest probe, against the best beam of the full sweep, at the probe budgets the release supports. It caps what any dataset built on the release can be worth.",
+    "budgets": [
+      {
+        "probes": null,
+        "probe_beams": "",
+        "headroom_db": null,
+        "scenes": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse the datasheets
+    url: https://wireless-dataset-atlas.vercel.app/en/radio/
+    about: The grade matrix and every datasheet, with the passage behind each entry.

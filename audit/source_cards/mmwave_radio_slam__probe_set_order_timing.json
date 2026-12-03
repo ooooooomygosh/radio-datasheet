@@ -1,0 +1,46 @@
+{
+  "release": "mmwave_radio_slam",
+  "item": "probe_set_order_timing",
+  "required_entries": [
+    "beams_per_sample",
+    "beam_order",
+    "timestamp_field"
+  ],
+  "entries_stated": [
+    "beams_per_sample",
+    "beam_order",
+    "timestamp_field"
+  ],
+  "excerpts": [
+    {
+      "quotation": "Fig. 2. PRS signal triggering scheme. Beamforming (BF) trigger switches beams within 63-beam block",
+      "source_public_url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements",
+      "locator": "Dataset_Description_and_Instructions.pdf, PDF page 2"
+    },
+    {
+      "quotation": "(PRS IDs from 0 to 62), reset trigger returns PRS ID count back to 0 while either transmitter or receiver is",
+      "source_public_url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements",
+      "locator": "Dataset_Description_and_Instructions.pdf, PDF page 2"
+    },
+    {
+      "quotation": "mechanically rotated by FLIR Pan Tilt PTU-46 unit in order to cover a wider field of view.",
+      "source_public_url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements",
+      "locator": "Dataset_Description_and_Instructions.pdf, PDF page 2"
+    },
+    {
+      "quotation": "Total number of TX beams         126",
+      "source_public_url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements",
+      "locator": "Dataset_Description_and_Instructions.pdf, PDF page 1"
+    },
+    {
+      "quotation": "Total number of RX beams         252",
+      "source_public_url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements",
+      "locator": "Dataset_Description_and_Instructions.pdf, PDF page 1"
+    },
+    {
+      "quotation": "represent the time stamp.",
+      "source_public_url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements",
+      "locator": "Dataset_Description_and_Instructions.pdf, PDF page 4"
+    }
+  ]
+}

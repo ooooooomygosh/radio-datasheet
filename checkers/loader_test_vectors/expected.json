@@ -1,0 +1,458 @@
+{
+  "p0-unique": {
+    "physical_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "valid_mask": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "power": [
+      1,
+      4,
+      2,
+      8
+    ],
+    "peak_angle_deg": [
+      -70,
+      -50,
+      -30,
+      -10
+    ],
+    "probe_ids": [
+      2,
+      0
+    ],
+    "probe_power": [
+      2,
+      1
+    ],
+    "selected_id": 2,
+    "oracle_id": 3,
+    "frame_valid": true,
+    "loss_db": 6.020599913279624
+  },
+  "p0-tie": {
+    "physical_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "valid_mask": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "power": [
+      4,
+      1,
+      4,
+      8
+    ],
+    "peak_angle_deg": [
+      -70,
+      -50,
+      -30,
+      -10
+    ],
+    "probe_ids": [
+      2,
+      0
+    ],
+    "probe_power": [
+      4,
+      4
+    ],
+    "selected_id": 0,
+    "oracle_id": 3,
+    "frame_valid": true,
+    "loss_db": 3.010299956639812
+  },
+  "p0-invalid_last": {
+    "physical_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "valid_mask": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "power": [
+      2,
+      8,
+      4,
+      null
+    ],
+    "peak_angle_deg": [
+      -70,
+      -50,
+      -30,
+      -10
+    ],
+    "probe_ids": [
+      2,
+      0
+    ],
+    "probe_power": [
+      4,
+      2
+    ],
+    "selected_id": 2,
+    "oracle_id": 1,
+    "frame_valid": true,
+    "loss_db": 3.010299956639812
+  },
+  "p0-missing_probe": {
+    "physical_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "valid_mask": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "power": [
+      1,
+      4,
+      null,
+      2
+    ],
+    "peak_angle_deg": [
+      -70,
+      -50,
+      -30,
+      -10
+    ],
+    "probe_ids": [
+      2,
+      0
+    ],
+    "probe_power": [
+      null,
+      1
+    ],
+    "selected_id": 0,
+    "oracle_id": 1,
+    "frame_valid": true,
+    "loss_db": 6.020599913279624
+  },
+  "p0-no_probes": {
+    "physical_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "valid_mask": [
+      false,
+      true,
+      false,
+      true
+    ],
+    "power": [
+      null,
+      8,
+      null,
+      4
+    ],
+    "peak_angle_deg": [
+      -70,
+      -50,
+      -30,
+      -10
+    ],
+    "probe_ids": [
+      2,
+      0
+    ],
+    "probe_power": [
+      null,
+      null
+    ],
+    "selected_id": null,
+    "oracle_id": 1,
+    "frame_valid": false,
+    "loss_db": null
+  },
+  "p0-no_sweep": {
+    "physical_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "valid_mask": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "power": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "peak_angle_deg": [
+      -70,
+      -50,
+      -30,
+      -10
+    ],
+    "probe_ids": [
+      2,
+      0
+    ],
+    "probe_power": [
+      null,
+      null
+    ],
+    "selected_id": null,
+    "oracle_id": null,
+    "frame_valid": false,
+    "loss_db": null
+  },
+  "p1-unique": {
+    "physical_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "valid_mask": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "power": [
+      1,
+      4,
+      2,
+      8
+    ],
+    "peak_angle_deg": [
+      10,
+      30,
+      50,
+      70
+    ],
+    "probe_ids": [
+      6,
+      4
+    ],
+    "probe_power": [
+      2,
+      1
+    ],
+    "selected_id": 6,
+    "oracle_id": 7,
+    "frame_valid": true,
+    "loss_db": 6.020599913279624
+  },
+  "p1-tie": {
+    "physical_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "valid_mask": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "power": [
+      4,
+      1,
+      4,
+      8
+    ],
+    "peak_angle_deg": [
+      10,
+      30,
+      50,
+      70
+    ],
+    "probe_ids": [
+      6,
+      4
+    ],
+    "probe_power": [
+      4,
+      4
+    ],
+    "selected_id": 4,
+    "oracle_id": 7,
+    "frame_valid": true,
+    "loss_db": 3.010299956639812
+  },
+  "p1-invalid_last": {
+    "physical_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "valid_mask": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "power": [
+      2,
+      8,
+      4,
+      null
+    ],
+    "peak_angle_deg": [
+      10,
+      30,
+      50,
+      70
+    ],
+    "probe_ids": [
+      6,
+      4
+    ],
+    "probe_power": [
+      4,
+      2
+    ],
+    "selected_id": 6,
+    "oracle_id": 5,
+    "frame_valid": true,
+    "loss_db": 3.010299956639812
+  },
+  "p1-missing_probe": {
+    "physical_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "valid_mask": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "power": [
+      1,
+      4,
+      null,
+      2
+    ],
+    "peak_angle_deg": [
+      10,
+      30,
+      50,
+      70
+    ],
+    "probe_ids": [
+      6,
+      4
+    ],
+    "probe_power": [
+      null,
+      1
+    ],
+    "selected_id": 4,
+    "oracle_id": 5,
+    "frame_valid": true,
+    "loss_db": 6.020599913279624
+  },
+  "p1-no_probes": {
+    "physical_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "valid_mask": [
+      false,
+      true,
+      false,
+      true
+    ],
+    "power": [
+      null,
+      8,
+      null,
+      4
+    ],
+    "peak_angle_deg": [
+      10,
+      30,
+      50,
+      70
+    ],
+    "probe_ids": [
+      6,
+      4
+    ],
+    "probe_power": [
+      null,
+      null
+    ],
+    "selected_id": null,
+    "oracle_id": 5,
+    "frame_valid": false,
+    "loss_db": null
+  },
+  "p1-no_sweep": {
+    "physical_ids": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "valid_mask": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "power": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "peak_angle_deg": [
+      10,
+      30,
+      50,
+      70
+    ],
+    "probe_ids": [
+      6,
+      4
+    ],
+    "probe_power": [
+      null,
+      null
+    ],
+    "selected_id": null,
+    "oracle_id": null,
+    "frame_valid": false,
+    "loss_db": null
+  }
+}

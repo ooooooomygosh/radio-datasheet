@@ -1,0 +1,30 @@
+{
+  "release": "radio_vision_slam_isac",
+  "item": "probe_set_order_timing",
+  "required_entries": [
+    "beams_per_sample",
+    "beam_order",
+    "timestamp_field"
+  ],
+  "entries_stated": [
+    "beams_per_sample",
+    "timestamp_field"
+  ],
+  "excerpts": [
+    {
+      "quotation": "- `rsrp/pss N.txt` — tab-separated 64×64 RSRP heatmap read by `BMRead.m`.",
+      "source_public_url": "https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%2D%20%60rsrp%2Fpss%20N.txt%60%20%E2%80%94%20tab%2Dseparated%2064%C3%9764%20RSRP%20heatmap%20read%20by%20%60BMRead.m%60.",
+      "locator": "README.md, line 72"
+    },
+    {
+      "quotation": "- `pose/json N.txt` — robot-chassis ground-truth pose: index, timestamp, velocity,",
+      "source_public_url": "https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=%2D%20%60pose%2Fjson%20N.txt%60%20%E2%80%94%20robot%2Dchassis%20ground%2Dtruth%20pose%3A%20index%2C%20timestamp%2C%20velocity%2C",
+      "locator": "README.md, line 70"
+    },
+    {
+      "quotation": "position, and heading theta.",
+      "source_public_url": "https://zenodo.org/api/records/22896456/files/README.md/content#:~:text=position%2C%20and%20heading%20theta.",
+      "locator": "README.md, line 71"
+    }
+  ]
+}

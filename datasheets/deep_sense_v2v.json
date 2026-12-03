@@ -1,0 +1,165 @@
+{
+  "datasheet_version": "1.1",
+  "release": {
+    "name": "DeepSense-V2V (Scenarios 36-39, Testbed 6)",
+    "version_or_date": "portal read 2026-12-01; files dated 2023-06",
+    "url_or_doi": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39",
+    "contact": ""
+  },
+  "radio_units": [
+    {
+      "unit_id": "unit1_pwr1",
+      "role": "receiver",
+      "carrier_ghz": 62.64,
+      "array": {
+        "elements": 16,
+        "geometry": "linear",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 64,
+        "kind": "other"
+      }
+    },
+    {
+      "unit_id": "unit1_pwr2",
+      "role": "receiver",
+      "carrier_ghz": 62.64,
+      "array": {
+        "elements": 16,
+        "geometry": "linear",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 64,
+        "kind": "other"
+      }
+    },
+    {
+      "unit_id": "unit1_pwr3",
+      "role": "receiver",
+      "carrier_ghz": 62.64,
+      "array": {
+        "elements": 16,
+        "geometry": "linear",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 64,
+        "kind": "other"
+      }
+    },
+    {
+      "unit_id": "unit1_pwr4",
+      "role": "receiver",
+      "carrier_ghz": 62.64,
+      "array": {
+        "elements": 16,
+        "geometry": "linear",
+        "element_spacing_wavelengths": null
+      },
+      "codebook": {
+        "n_beams": 64,
+        "kind": "other"
+      }
+    }
+  ],
+  "index_map": {
+    "_what": "Which file column or array index holds which beam, for every swept beam.",
+    "column_to_beam": "unit1_pwrN element k = beam k of panel N (N=1 front, 2 right, 3 back, 4 left)",
+    "index_base": "0",
+    "beam_to_pointing": "beam 0 ~ 45 deg left of travel direction, beam 63 ~ 45 deg right, pseudo-uniform clockwise (approximate)",
+    "panel_offsets": "overall-beam = 64*(N-1) + k, 0-255"
+  },
+  "units_reference": {
+    "_what": "What the stored numbers are and what they are relative to.",
+    "quantity": "baseband received power",
+    "scale": "",
+    "reference": "",
+    "invalid_value_codes": "",
+    "applies_to_response_file": ""
+  },
+  "probe_set_order_timing": {
+    "_what": "Which beams are measured in one sample, in what order, and when.",
+    "beams_per_sample": 256,
+    "beam_order": "",
+    "dwell_per_beam_s": null,
+    "sweep_duration_s": null,
+    "timestamp_field": "timestamp (hr-mins-secs.us), per sample; 10 Hz within seq_index"
+  },
+  "report_format": {
+    "_what": "How readings were quantized or encoded before storage, if at all.",
+    "quantization_step_db": null,
+    "range_or_clipping": "",
+    "encoding": "",
+    "strongest_beam_identity_kept": "yes: per-panel best-beam and overall-beam labels",
+    "applicability": "applicable",
+    "na_reason": "",
+    "strongest_beam_identity_basis": "maximum_of_reported_vector"
+  },
+  "scene_unit_map": {
+    "_what": "Which radio unit, in which calibration state, took each scene, scenario or session.",
+    "scenes": [
+      {
+        "scene_id": "S36",
+        "unit_id": "DeepSense Testbed #6 unit 1, arrays pwr1-pwr4",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      },
+      {
+        "scene_id": "S37",
+        "unit_id": "DeepSense Testbed #6 unit 1, arrays pwr1-pwr4",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      },
+      {
+        "scene_id": "S38",
+        "unit_id": "DeepSense Testbed #6 unit 1, arrays pwr1-pwr4",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      },
+      {
+        "scene_id": "S39",
+        "unit_id": "DeepSense Testbed #6 unit 1, arrays pwr1-pwr4",
+        "calibration_id_or_date": "",
+        "firmware_or_configuration": ""
+      }
+    ],
+    "applicability": "applicable",
+    "na_reason": ""
+  },
+  "responses": {
+    "_what": "Measured response of every swept beam over angle, from the unit that took the measurements. Where the full pattern is proprietary, the parametric form.",
+    "form": "full",
+    "file": "DeepSense_beam_codebook.zip (attached to testbed 6 card)",
+    "measured_on_unit_id": "",
+    "covers_all_swept_beams": "",
+    "angular_cut": "",
+    "angular_grid_deg": "",
+    "measurement_method": "",
+    "parametric": {
+      "peak_angle_deg": "",
+      "half_power_widths_deg": "",
+      "peak_gain_db": "",
+      "lobe_shape": ""
+    }
+  },
+  "sources": {
+    "report_format": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=a%20value%20between%200%20and%2063%20representing%20the%20index%20of%20the%20beam%20that%20received%20the%20maximum%20power%20in%20the%20current%20time%20instant. — scenarios-36-39.data.resources.additionalInfo.content (scenario API field; rendered page linked)",
+    "scene_unit_map": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=2%20%28using%20DeepSense%20Testbed%20%236%29 — scenarios-36-39.data.collectedData.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=unit1%20refers%20to%20the%20receiver%2C%20unit2%20to%20the%20transmitter. — scenarios-36-39.data.resources.additionalInfo.content (scenario API field; rendered page linked)",
+    "responses": "https://www.deepsense6g.net/assets/data-collection/DeepSense_beam_codebook.zip — DeepSense_beam_codebook/plot_codebook_beams.m, line 1; ZIP local header byte 2077, compressed length 422 | https://www.deepsense6g.net/assets/index-D9i131kE.js#:~:text=%2Fassets%2Fdata%2Dcollection%2FDeepSense_beam_codebook.zip — Testbed 6 object, downloadButton.link; UTF-8 byte 329235 (zero-based) | https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=2%20%28using%20DeepSense%20Testbed%20%236%29 — scenarios-36-39.data.collectedData.content (scenario API field; rendered page linked)",
+    "index_map": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=Beam%200%20corresponds%20to%20the%20first%20beam%20of%20the%20first%20array%20%28unit1_pwr1%29%20and%20beam%20255%20corresponds%20to%20the%20last%20beam%20of%20the%20last%20phased%20array%20%28unit1_pwr4%29. — scenarios-36-39.data.resources.additionalInfo.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=beam%2063%20pointing%2045%C2%BA%20to%20the%20right%20of%20this%20direction — scenarios-36-39.data.resources.additionalInfo.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=pwr2%2C%20pwr3%2C%20and%20pwr4%20are%20from%20right%2C%20back%2C%20and%20left%20%28clockwise%20direction%29%2C%20similarly%20with%20radar%201%20to%204. — scenarios-36-39.data.resources.additionalInfo.content (scenario API field; rendered page linked)",
+    "units_reference": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=values%20of%20the%20baseband%20received%20powers%20for%20a%20receive%20power%20vector%20of%20a%20certain%20array.%20These%20are%20the%20maximum%20and%20minimum%20powers%20computed%20in%20the%20baseband. — scenarios-36-39.data.resources.additionalInfo.content (scenario API field; rendered page linked)",
+    "probe_set_order_timing": "https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=the%20phased%20arrays%20sweep%2064%20beams%20in%20azimuth — scenarios-36-39.data.resources.additionalInfo.content (scenario API field; rendered page linked) | https://www.deepsense6g.net/scenarios/Scenarios%2030-39/scenarios-36-39#:~:text=format%20with%20respect%20to%20the%20current%20timezone.%20It%20not%20only%20tells%20the%20time%20of%20the%20data%20collection%20but%20also%20tells%20the%20time%20difference%20between%20sample%20captures. — scenarios-36-39.data.resources.additionalInfo.content (scenario API field; rendered page linked)"
+  },
+  "inferred": {
+    "_what": "Set a field to true if its content was inferred by the auditor and is not stated by the release itself.",
+    "index_map": false,
+    "units_reference": false,
+    "probe_set_order_timing": false,
+    "report_format": false,
+    "scene_unit_map": false,
+    "responses": false
+  },
+  "evidence_level": "public_documentation_and_release_metadata"
+}

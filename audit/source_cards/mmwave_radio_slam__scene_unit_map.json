@@ -1,0 +1,30 @@
+{
+  "release": "mmwave_radio_slam",
+  "item": "scene_unit_map",
+  "required_entries": [
+    "scene_id",
+    "unit_id",
+    "calibration_id_or_date"
+  ],
+  "entries_stated": [
+    "scene_id",
+    "unit_id"
+  ],
+  "excerpts": [
+    {
+      "quotation": "over a period of two days in spring 2023.",
+      "source_public_url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements",
+      "locator": "Dataset_Description_and_Instructions.pdf, PDF page 1"
+    },
+    {
+      "quotation": "waveform generator AWG M8195A, connected to a Sivers Semiconductors Evaluation Kit EVK06002",
+      "source_public_url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements",
+      "locator": "Dataset_Description_and_Instructions.pdf, PDF page 1"
+    },
+    {
+      "quotation": "ToA calibration 16 17 03 2023.mat contains calibration constant for the ToA/range esti-",
+      "source_public_url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements",
+      "locator": "Dataset_Description_and_Instructions.pdf, PDF page 6"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "release": "mmwave_radio_slam",
+  "item": "responses",
+  "required_entries": [
+    "form",
+    "file",
+    "measured_on_unit_id",
+    "covers_all_swept_beams",
+    "angular_cut"
+  ],
+  "entries_stated": [],
+  "excerpts": [
+    {
+      "quotation": "3 dB beamwidth, TX         8.6◦",
+      "source_public_url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements",
+      "locator": "Dataset_Description_and_Instructions.pdf, PDF page 1"
+    },
+    {
+      "quotation": "3 dB beamwidth, RX         12.8◦",
+      "source_public_url": "https://ieee-dataport.org/open-access/millimeter-wave-radio-slam-60-ghz-indoor-sensing-dataset#:~:text=Detailed%20descriptions%20of%20the%20measurement%20arrangements",
+      "locator": "Dataset_Description_and_Instructions.pdf, PDF page 1"
+    }
+  ]
+}
