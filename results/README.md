@@ -6,33 +6,33 @@ Aggregate beam-selection results on public measured beam sweeps: the rows behind
 
 | File | Rows | What it holds | Backs |
 |---|---:|---|---|
-| `A1.csv` | 59 | Testbed 1: probe rule, record selector, idealized array, and injected record errors, at 2 to 16 probes | Headline gain; cost of errors; Table 1 (responses); Figs. 3(a), 4(a), 5(a) |
+| `A1.csv` | 59 | Testbed 1: probe rule, record selector, idealized array, and injected record errors, at 2 to 16 probes | Headline gain; cost of errors; Table 1 (responses); Figs. 3(a), 4, 5 |
 | `A2.csv` | 10 | Testbed 1: one more beam measured after the first choice, with and without the record | Probe-budget paragraph |
-| `B1.csv` | 23 | Testbed 1: record selector with its noise floor fitted to local sweeps; learners trained on local sweeps only | Local-sweeps paragraph; Fig. 4; lesson 4 |
-| `B2.csv` | 2 | Testbed 1: lookups trained on the unit's measured sweeps from other scenes | Fig. 4(b), dotted line; lesson 4 |
+| `B1.csv` | 23 | Testbed 1: record selector with its noise floor fitted to local sweeps; learners trained on local sweeps only | Local-sweeps paragraph; Figs. 4(a), 5(a) |
+| `B2.csv` | 2 | Testbed 1: lookups trained on the unit's measured sweeps from other scenes | Fig. 5(a), dotted line; lesson 5 |
 | `D1.csv` | 2 | Sweeps at known positions needed to flag a reversed index and squared values | Checks paragraph; Fig. 2 |
 | `D2.csv` | 4 | Detection from 10 sweeps without positions: a 2 dB report grid; the idealized array | Checks paragraph; Fig. 2 |
 | `D3.csv` | 3 | Verdicts of the record check in `checkers/verify_record` at 20 sweeps | Checks paragraph; abstract; open challenges |
-| `G1.csv` | 120 | Six injected errors on 12 receivers at four probes: losses and costs per receiver, summaries across receivers | Table 1 cost column; Fig. 5(b); 12-receiver section; lesson 1; abstract |
-| `G1_per_receiver_wide.csv` | 13 | The four-probe points and intervals of `G1.csv`, one row per receiver (own header) | Fig. 5(b) |
-| `G1x.csv` | 41 | Same receivers: counts by collection, the lookup with an error against the probe rule, choice among five conventions from 20 sweeps | 12-receiver section; open challenges |
-| `S2.csv` | 2 | Agreement of the column-to-sector maps inferred for three access points | Lesson 3 |
-| `S4.csv` | 2 | Correlation between the sweep shape predicted from the response file and the measured shape | Lesson 4 |
+| `G1.csv` | 120 | Six injected errors on 12 receivers at four probes: losses and costs per receiver, summaries across receivers | Table 1 cost column; Fig. 3(b); 12-receiver paragraphs; lesson 1; abstract |
+| `G1_per_receiver_wide.csv` | 13 | The four-probe points and intervals of `G1.csv`, one row per receiver (own header) | Fig. 3(b) |
+| `G1x.csv` | 41 | Same receivers: counts by collection, the lookup with an error against the probe rule, choice among five conventions from 20 sweeps | 12-receiver paragraphs; open challenges |
+| `S2.csv` | 2 | Agreement of the column-to-sector maps inferred for three access points | Lesson 4 |
+| `S4.csv` | 2 | Correlation between the sweep shape predicted from the response file and the measured shape | Lesson 5 |
 | `S4_scenes.csv` | 11 | The eleven Testbed 1 scenes: group, site, frame counts (own header) | Setup |
 | `S5.csv` | 1 | Lookup trained on the pooled sweeps of eight other receivers, scored on Testbed 1 | Local-sweeps paragraph |
 | `T1.csv` | 1 | Textbook lobes with each beam's published peak angle, gain, and width | Beam-shape paragraph |
-| `T2.csv` | 1 | Responses stored in 1 dB steps: gain kept and record size | Datasheet section |
-| `T3.csv` | 10 | Random gain and pointing errors per beam in the responses | Tolerance paragraph; Fig. 3(b) |
-| `T4.csv` | 14 | Changes to the street model: arrival prior, blockage, clutter | Tolerance paragraph; Fig. 3 |
-| `V42.csv` | 8 | Gain errors of 0.05 to 1 dB per beam | Tolerance paragraph; Fig. 3(b) |
+| `T2.csv` | 1 | Responses stored in 1 dB steps: gain kept and record size | Precision paragraph; lesson 2; abstract |
+| `T3.csv` | 10 | Random gain and pointing errors per beam in the responses | Precision paragraph; Fig. 4(b) |
+| `T4.csv` | 14 | Changes to the street model: arrival prior, blockage, clutter | Cost paragraph; Figs. 3(a), 4(b) |
+| `V42.csv` | 8 | Gain errors of 0.05 to 1 dB per beam | Precision paragraph; Fig. 4(b) |
 | `V46.csv` | 1 | Mean step in pointing angle between neighboring beams | Checks paragraph |
-| `X01.csv` | 249 | Four-probe layouts: 14 evenly spaced placements, 200 random layouts, named layouts | Probe-budget paragraph; Fig. 5(a) |
-| `X02.csv` | 19 | Generator and lookup settings changed one at a time | Setup |
-| `X04.csv` | 17 | Probe record on Testbed 1: swapped or old readings, shifted probe set, scoring on the next frame | Bookkeeping paragraph; loss paragraph; Fig. 3(a) |
-| `earlier/E3.csv` | 6 | Probe spacing in beamwidths; headroom and gain of a local learner at Scenario 35 | Probe-budget paragraph; Fig. 5(a), top axis; lesson 2 |
-| `earlier/E9.csv` | 3 | Held-out passes over the main scenes: gain and two costs | Setup; loss paragraph; Fig. 3(a), circles |
-| `DERIVED.json` | 5 | Values that are not one row of a table | Setup; tolerance paragraph |
-| `../bench/results/X6.csv` | 20 | Probe rule and record selector from 2 to 16 probes | Fig. 5(a) |
+| `X01.csv` | 249 | Four-probe layouts: 14 evenly spaced placements, 200 random layouts, named layouts | Probe-budget paragraph; Fig. 5(b) |
+| `X02.csv` | 19 | Generator and lookup settings changed one at a time | Robustness paragraph |
+| `X04.csv` | 17 | Probe record on Testbed 1: swapped or old readings, shifted probe set, scoring on the next frame | Cost paragraph; robustness paragraph; Fig. 3(a) |
+| `earlier/E3.csv` | 6 | Probe spacing in beamwidths; headroom and gain of a local learner at Scenario 35 | Probe-budget paragraph; Fig. 5(b), top axis; lesson 3 |
+| `earlier/E9.csv` | 3 | Held-out passes over the main scenes: gain and two costs | Robustness paragraph; Fig. 3(a), circles |
+| `DERIVED.json` | 5 | Values that are not one row of a table | Setup; precision paragraph |
+| `../bench/results/X6.csv` | 20 | Probe rule and record selector from 2 to 16 probes | Fig. 5(b) |
 
 ## Columns
 

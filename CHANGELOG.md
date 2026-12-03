@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (2026-12-03)
+
+- Figure scripts, the numbers index, and the results index follow the article's figure numbering and section order.
+
 ## 1.2.0 (2026-12-03)
 
 - Radio datasheet template 1.1 and completeness checker.

@@ -1,35 +1,32 @@
 #!/usr/bin/env python3
-"""Fig. 5: where the record pays, and the same errors on other receivers.
+"""Fig. 5: local sweeps and probe budgets on Testbed 1 (seven main scenes unless noted).
 
-(a) Probe budget on Testbed 1 (no local sweeps): mean loss of the probe rule and of the record
-    from 2 to 16 probes on the seven main scenes (bold curves, filled markers) and on all eleven
-    scenes at 2, 4, 8 and 16 probes (thin dotted curves, hollow markers). Top axis: spacing between
-    neighbouring probes in half-power beamwidths. Small light markers at four probes: the 14 evenly
-    spaced placements of the four probes (probe rule as discs, record as squares), spread sideways
-    only as far as needed to keep them apart; beams 8, 24, 40, 56 is the placement of the curves.
-(b) Six bookkeeping errors on 12 receivers of five public collections, four probes. One row per
-    error, one marker per receiver: the mean loss the error adds, with its paired 95% interval as a
-    thin whisker. A marker is filled when the lower end of its interval is above 0.15 dB and hollow
-    otherwise; the gray band runs from the left edge to 0.15 dB, as in Fig. 3(a). Black bar: median
-    of the 12 receivers. Right edge: how many of the 12 markers are filled. Markers of one row move
-    up or down only as far as needed to stay apart. Collections differ in marker shape and hue.
+(a) Worth of the record in measured sweeps at four probes: two learners trained on local sweeps
+    only against the number of full sweeps per scene, with four levels as horizontal lines (probe
+    rule; record with no local sweeps; record with 20 local sweeps; a lookup trained on the unit's
+    six other scenes). Open circles mark where the two local-only curves reach the two record
+    levels; the sweep counts are printed on the lines.
+(b) Probe budget (no local sweeps): mean loss of the probe rule and of the record from 2 to 16
+    probes on the seven main scenes (bold curves, filled markers) and on all eleven scenes at 2, 4,
+    8 and 16 probes (thin dotted curves, hollow markers). Top axis: spacing between neighbouring
+    probes in half-power beamwidths. Small light markers at four probes: the 14 evenly spaced
+    placements of the four probes (probe rule as discs, record as squares), spread sideways only
+    as far as needed to keep them apart; beams 8, 24, 40, 56 is the placement of the curves.
 
 Tables read:
-  bench/results/X6.csv                (a) seven main scenes, 2 to 16 probes: STRONG and PUB, mean_loss_db
-  results/A1.csv                      (a) all eleven scenes at 2, 4, 8 and 16 probes
-  results/X01.csv                     (a) the 14 placements of four probes (layouts offset_01 to offset_14)
-  results/earlier/E3.csv              (a) probe spacing in beamwidths (metric spacing_beamwidths)
-  results/G1_per_receiver_wide.csv    (b) one row per receiver; the first 12 rows are drawn (the 13th,
-                                      Testbed 1 on all eleven scenes, is a comparison row)
-  results/G1.csv                      (b) long form of the same table: every drawn value, each row median,
-                                      minimum and maximum and each count is checked against it
+  results/A1.csv            (a) STRONG and PUB at four probes; (b) all eleven scenes at 2, 4, 8 and 16 probes
+  results/B1.csv            (a) PUB_FIT at 20 local sweeps; M1_KNN and LOCAL_TF at 20 to 800 local sweeps;
+                            equiv_local_sweeps of PUB_FIT against LOCAL_TF and M1_KNN
+  results/B2.csv            (a) LOSO_KNN on the seven main scenes at local_sweeps 0
+  bench/results/X6.csv      (b) seven main scenes, 2 to 16 probes: STRONG and PUB, mean_loss_db
+  results/X01.csv           (b) the 14 placements of four probes (layouts offset_01 to offset_14)
+  results/earlier/E3.csv    (b) probe spacing in beamwidths (metric spacing_beamwidths)
 
 Run from the repository root:  python3 figures/fig5.py   ->  figures/out/fig5.pdf, fig5.png
 """
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -39,16 +36,18 @@ import figstyle as S  # noqa: E402
 from figstyle import plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.legend_handler import HandlerTuple  # noqa: E402
-from matplotlib.colors import to_rgb  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
-from matplotlib.path import Path as MplPath  # noqa: E402
 from matplotlib.ticker import NullFormatter, NullLocator  # noqa: E402
-from matplotlib.transforms import blended_transform_factory, offset_copy  # noqa: E402
 
+A1 = "results/A1.csv"
+B1 = "results/B1.csv"
+B2 = "results/B2.csv"
 X6 = "bench/results/X6.csv"
 E3 = "results/earlier/E3.csv"
-A1 = "results/A1.csv"
 X01 = "results/X01.csv"
+BUDGETS = (20, 50, 100, 200, 300, 800)
+TICKS_B = (20, 50, 100, 200, 800)          # 300 is drawn but not labelled (keeps the axis clear)
+FIT_SWEEPS = 20
 KS = (2, 3, 4, 5, 6, 7, 8, 10, 12, 16)
 K11 = (2, 4, 8, 16)
 PLACEMENTS = tuple(f"offset_{i:02d}" for i in range(1, 15))
@@ -58,51 +57,76 @@ ALL11_LS = (0, (1.0, 1.3))     # all eleven scenes: thin dotted lines, hollow ma
 # light markers of the 14 placements
 LIGHT_PROBE = dict(marker="o", ms=2.3, mfc=S.REF_LL, mec=S.REF_L, mew=0.5)
 LIGHT_RECORD = dict(marker="s", ms=2.1, mfc=S.RADIO_L, mec="#EDB48C", mew=0.5)
+FIG_H = 2.60                        # figure height, inches
+A_BOX = (0.40, 0.50, 3.02, 2.05)    # axes box of (a), inches
+B_BOX = (4.03, 0.50, 3.08, 1.78)    # axes box of (b), inches (its checks need at least 3.02 in of width)
 
-# ---- (b): the same errors on 12 receivers
-G1 = "results/G1.csv"
-G1_WIDE = "results/G1_per_receiver_wide.csv"
-BAND_DB = 0.15                      # differences inside the gray band count as none (as in Fig. 3)
-# Rows of (b), top to bottom: arm, row label, receivers (of 12) whose interval lies above the band.
-ERRORS = (
-    ("REV", "Beam order reversed", 11),
-    ("SWAPQ", "Two blocks swapped", 9),
-    ("PROBE_SWAP", "Probe readings swapped", 11),
-    ("PROBE_SHIFT2", "Probe set two beams off", 8),
-    ("SQUARE", "Power read as amplitude", 7),          # the arm squares the stored values
-    ("Q2_NOID", "2 dB report\nwithout identity", 6),
-)
-REF_ARM = {"PROBE_SHIFT2": "LOCAL_SHIFT2_TRUE"}     # the correct arm; LOCAL_TRUE for every other error
-# Collections of (b): key in the result tables, legend name, marker, marker size, hue, receivers.
-# The marker shape tells the collections apart in grey-scale print; the hue is a second cue: black for
-# Testbed 1 and Paul Tol's colour-blind-safe "muted" scheme for the others (no vermilion or blue, which
-# stand for record and street).
-COLLECTIONS = (
-    ("TB1", "Roadside unit", "o", 3.9, S.BLACK, 1),
-    ("TB4", "Drone link", "^", 4.3, "#999933", 1),
-    ("S41", "Three-panel unit", "s", 3.6, "#44AA99", 3),
-    ("V2V", "Four-panel vehicle unit", "D", 3.3, "#AA4499", 4),
-    ("MERL", "Indoor access points", "v", 4.3, "#332288", 3),
-)
-MEW = 0.8                           # marker edge, filled and hollow alike (same outline size)
-HOLLOW_NOTE = "Hollow: interval reaches the gray band"
-# Axis of (b): asinh((loss - BAND_DB) / LIN_DB), widest around the band edge, where a marker turns from
-# hollow to filled, and logarithmic far from it, so the 6 dB tail and the negative interval ends still fit.
-# (To keep the markers of a row apart, a square-root axis would move them up to 8.75 pt off the centre
-# line of the row, more than the rows allow; this axis moves them 6.25 pt at most.)
-X_CENTRE, LIN_DB = BAND_DB, 0.3
-X_LO, X_HI = -0.68, 7.8             # every interval inside (lowest lower end -0.61, highest upper end 7.44)
-X_TICKS = (0, BAND_DB, 0.5, 1, 2, 4, 6)
-LANE_GAP_PT = 0.3                   # smallest gap between the outlines of two markers of one row, points
-LANE_REACH_PT = 6.5                 # largest move of a marker off the centre line of its row, points
-WHISKER_WHITE = 0.42                # whiskers: the collection hue mixed with this share of white
-MEDIAN_PT = 9.0                     # half length of the median bar, points
-FIG_H = 2.70                        # figure height, inches
-A_BOX = (0.42, 0.47, 3.08, 1.72)    # axes box of (a), inches (the checks of (a) need at least 3.02 in of width)
-B_LEFT, B_WIDTH = 4.76, 1.97        # axes box of (b), inches (bottom and height shared with (a))
-COUNT_PT = 29.5                     # right edge of the counts, points right of the frame
-B_LEGEND_X = 5.19                   # centre of the legend of (b), inches (centre of row labels and frame)
-COUNT_HEAD = "Filled"               # heading of the counts
+
+def loss(rel, arm, group, sweeps):
+    return S.val_ok(rel, K=4, layout="anchor", arm=arm, ref_arm="", scene_group=group, metric="mean_loss_db",
+                  local_sweeps=sweeps)
+
+
+def equivalent(ref, sweeps):
+    return S.val_ok(B1, K=4, layout="anchor", arm="PUB_FIT", ref_arm=ref, scene_group="DS7",
+                    metric="equiv_local_sweeps", local_sweeps=sweeps)[0]
+
+
+def draw_sweeps(ax, knn, net, probe, rec, rec_fit, loso, eq):
+    ax.set_xscale("log")
+    notes = []
+    clear = dict(facecolor="white", edgecolor="none", pad=0.6)     # keeps lines and grid out of the labels
+    x_left, x_right = 17.7, 885
+    dashed = (0, (4.0, 1.8))
+    ax.axhline(probe, color=S.REF, lw=1.0, ls=(0, (6, 2, 1.5, 2)), zorder=2)
+    ax.axhline(rec, color=S.RADIO, lw=1.3, zorder=2)
+    ax.axhline(loso, color=S.STREET, lw=1.2, ls=(0, (1.0, 1.4)), zorder=2)
+    t = dict(fontsize=S.FS, linespacing=1.0, zorder=4)
+    notes.append(ax.text(x_right, probe + 0.035, f"Probe rule, {S.num(probe)}", ha="right", va="bottom",
+                         color=S.REF_D, **t))
+    notes.append(ax.text(x_left, rec + 0.03, f"Record, no local\nsweeps, {S.num(rec)}", ha="left", va="bottom",
+                         color=S.RADIO_D, **t))
+    inline = ax.text(x_left, rec_fit, f"Record with {FIT_SWEEPS} local sweeps, {S.num(rec_fit)}", ha="left",
+                     va="center", color=S.RADIO_D, **t)
+    notes.append(inline)
+    notes.append(ax.text(x_left, loso - 0.035, f"Lookup trained on the unit’s\nsix other scenes, {S.num(loso)}",
+                         ha="left", va="top", color=S.STREET_D, **t))
+    st = dict(lw=1.1, ms=4.0, mew=0.7, capsize=1.5, elinewidth=0.6, zorder=5)
+    for vs, lab, mk, ls, mfc in ((knn, "Nearest-neighbor lookup", "o", "-", S.STREET),
+                                 (net, "Network", "s", dashed, "white")):
+        y = [v[0] for v in vs]
+        err = [[v[0] - v[1] for v in vs], [v[2] - v[0] for v in vs]]
+        ax.errorbar(BUDGETS, y, yerr=err, color=S.STREET, marker=mk, ls=ls, mfc=mfc, mec=S.STREET, label=lab, **st)
+    # where the local-only curves reach the two record levels
+    xc = 530
+    for level, sweeps in ((rec, 0), (rec_fit, FIT_SWEEPS)):
+        a, b = eq[(sweeps, "LOCAL_TF")], eq[(sweeps, "M1_KNN")]
+        for x in (a, b):
+            ax.plot(x, level, marker="o", ms=3.2, mfc="white", mec=S.BLACK, mew=0.7, zorder=7, ls="none")
+        notes.append(ax.text(xc, level, f"{a:.0f} / {b:.0f}", ha="center", va="center", fontsize=S.FS,
+                             bbox=clear, zorder=4))
+    notes.append(ax.text(xc, rec + 0.055, "(network / lookup)", ha="center", va="bottom", fontsize=S.FS_SMALL,
+                         zorder=4))
+    ax.set_xlim(17, 950)
+    ax.set_xticks(TICKS_B)
+    ax.set_xticklabels([str(b) for b in TICKS_B])
+    ax.minorticks_off()
+    ax.set_ylim(0.95, 3.05)
+    ax.set_yticks([1.0, 1.5, 2.0, 2.5, 3.0])
+    ax.set_yticklabels(S.ticklabels([1.0, 1.5, 2.0, 2.5, 3.0], nd=1))
+    ax.grid(True, zorder=0)
+    ax.set_xlabel("Local full sweeps per scene")
+    ax.set_ylabel("Mean loss (dB)")
+    ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.86), title="Trained on local sweeps only",
+              title_fontsize=S.FS, borderaxespad=0.4)
+    # the dashed level starts where its own label ends (the label sits on the line)
+    fig = ax.figure
+    fig.canvas.draw()
+    bb = inline.get_window_extent(fig.canvas.get_renderer())
+    x0 = ax.transData.inverted().transform((bb.x1 + 2.0 * fig.dpi / 72.0, bb.y0))[0]
+    ax.plot([x0, 950], [rec_fit, rec_fit], color=S.RADIO, lw=1.3, ls=dashed, zorder=2, solid_capstyle="butt",
+            dash_capstyle="butt")
+    return notes
 
 
 def lay(K: int) -> str:
@@ -241,7 +265,7 @@ def draw_budget(fig, ax, strong, pub, all11, place, spacing):
 
 
 def strip_clear_of_legend(fig, light, leg, clearance_pt=3.0):
-    """Stop when a light placement marker comes within clearance_pt of the legend of (a)."""
+    """Stop when a light placement marker comes within clearance_pt of the legend of (b)."""
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     lb = leg.get_window_extent(r)
@@ -249,226 +273,48 @@ def strip_clear_of_legend(fig, light, leg, clearance_pt=3.0):
     for m in light:
         mb = m.get_window_extent(r)
         if mb.x1 > lb.x0 - c and mb.y1 > lb.y0 - c:
-            raise AssertionError("fig5(a): a placement marker touches the legend")
-
-
-def receivers_data():
-    """Per error: (receiver, collection, point, lo, hi) for the 12 receivers, the median of the 12 points and
-    the number of receivers whose interval lies above the band. Every value is checked against G1.csv."""
-    wide = S.table(G1_WIDE)
-    assert len(wide) == 13, len(wide)
-    recs, extra = wide[:12], wide[12]
-    assert (extra["receiver"], extra["scene_group"]) == ("TB1", "ALL11")      # comparison row, never drawn
-    assert all(r["scene_group"] != "ALL11" for r in recs) and len({r["receiver"] for r in recs}) == 12
-    for key, *_, n in COLLECTIONS:
-        assert sum(r["collection"] == key for r in recs) == n, key
-    assert sum(n for *_, n in COLLECTIONS) == 12
-
-    def long_row(**keys):
-        m = S.rows(G1, K=4, **keys)
-        if len(m) != 1:
-            raise LookupError(f"{G1}: {len(m)} rows for {keys} (need exactly one)")
-        if json.loads(m[0]["note"]).get("status") != "ok":
-            raise LookupError(f"{G1}: status not ok for {keys}")
-        return m[0]
-
-    out = {}
-    for arm, _, expected in ERRORS:
-        ref = REF_ARM.get(arm, "LOCAL_TRUE")
-        vals = []
-        for r in recs:
-            v = [float(r[f"{arm}_{f}"]) for f in ("point", "lo", "hi")]
-            src = long_row(receiver=r["receiver"], scene_group=r["scene_group"], arm=arm, ref_arm=ref,
-                           metric="cost_db")
-            for f, x in zip(("point", "lo", "hi"), v):
-                assert abs(x - float(src[f])) < 1e-9, (arm, r["receiver"], f, x, src[f])
-            assert v[1] <= v[0] <= v[2] and X_LO < v[1] and v[2] < X_HI, (arm, r["receiver"], v)
-            vals.append((r["receiver"], r["collection"], *v))
-        pts = np.array([v[2] for v in vals])
-        clear = sum(v[3] > BAND_DB for v in vals)
-
-        def stat(name, metric="cost_db", ref_arm=ref):
-            m = long_row(receiver="all_receivers", scene_group="ALLRX", arm=f"{arm}@stat={name}", ref_arm=ref_arm,
-                         metric=metric)
-            assert json.loads(m["note"])["n_receivers_scored"] == 12, (arm, name)
-            return float(m["point"])
-
-        assert abs(float(np.median(pts)) - stat("median")) < 1e-9, arm
-        assert abs(pts.min() - stat("min")) < 1e-9 and abs(pts.max() - stat("max")) < 1e-9, arm
-        assert clear == expected == int(stat("clear", "n_receivers_clear", "")), (arm, clear, expected)
-        out[arm] = dict(vals=vals, median=float(np.median(pts)), lo=float(pts.min()), hi=float(pts.max()),
-                        clear=clear)
-    return out
-
-
-def _fwd(x):
-    return np.arcsinh((np.asarray(x, dtype=float) - X_CENTRE) / LIN_DB)
-
-
-def _inv(u):
-    return X_CENTRE + LIN_DB * np.sinh(np.asarray(u, dtype=float))
-
-
-def _tint(hue, white):
-    """The hue mixed with white (white = 0 keeps the hue)."""
-    return tuple(c + (1.0 - c) * white for c in to_rgb(hue))
-
-
-def _outline(marker, ms, grow):
-    """Outline of a marker around its centre in points (a convex polygon, counter-clockwise), with every
-    side moved out by grow: half the edge width plus half the gap two markers keep."""
-    if marker == "o":
-        t = np.linspace(0.0, 2.0 * np.pi, 32, endpoint=False)
-        return np.column_stack([np.cos(t), np.sin(t)]) * (ms / 2.0 + grow)
-    r2 = np.sqrt(2.0)
-    unit = {"s": [(-1, -1), (1, -1), (1, 1), (-1, 1)], "D": [(0, -r2), (r2, 0), (0, r2), (-r2, 0)],
-            "^": [(-1, -1), (1, -1), (0, 1)], "v": [(1, 1), (-1, 1), (0, -1)]}[marker]
-    v = np.array(unit, dtype=float) * ms / 2.0
-    out = []
-    for i in range(len(v)):                                      # corner i: where its two moved sides meet
-        d1, d2 = v[i] - v[i - 1], v[(i + 1) % len(v)] - v[i]
-        d1, d2 = d1 / np.hypot(*d1), d2 / np.hypot(*d2)
-        n1, n2 = np.array([d1[1], -d1[0]]), np.array([d2[1], -d2[0]])
-        t = np.linalg.solve(np.column_stack([d1, -d2]), grow * (n2 - n1))[0]
-        out.append(v[i] + grow * n1 + t * d1)
-    return np.array(out)
-
-
-def _orders(n, extra):
-    """Orders in which the markers of a row are placed: left to right, right to left, then `extra` fixed
-    shuffles (a small linear congruential generator, so the figure is the same on every machine)."""
-    yield list(range(n))
-    yield list(range(n - 1, -1, -1))
-    state = 12345
-    for _ in range(extra):
-        order = list(range(n))
-        for i in range(n - 1, 0, -1):
-            state = (1103515245 * state + 12345) % 2 ** 31
-            j = (state >> 8) % (i + 1)
-            order[i], order[j] = order[j], order[i]
-        yield order
-
-
-def lanes(fig, ax, xs, shapes, gap_pt, reach_pt, step_pt=0.25, shuffles=300):
-    """Vertical offsets in points for the markers of one row at data positions xs.
-
-    shapes: (marker, size) per marker. Each marker sits on the row's centre line unless its outline would
-    come within gap_pt of a marker already placed; then it moves up or down by the smallest step that
-    keeps them apart, at most reach_pt. The result depends on the order in which the markers are placed,
-    so several orders are tried and the arrangement with the smallest largest offset (then the smallest
-    total offset) is kept. Horizontal positions are never changed.
-    """
-    k = fig.dpi / 72.0
-    px = [ax.transData.transform((x, 0.0))[0] / k for x in xs]
-    by_x = sorted(range(len(xs)), key=lambda j: px[j])
-    poly = [_outline(mk, ms, MEW / 2.0 + gap_pt / 2.0) for mk, ms in shapes]
-    far = 2.0 * max(np.abs(q).max() for q in poly)
-    steps = [0.0] + [sign * n * step_pt for n in range(1, int(round(reach_pt / step_pt)) + 1) for sign in (1, -1)]
-    best = None
-    for order in _orders(len(xs), shuffles):
-        placed, out = [], {}
-        for i in (by_x[j] for j in order):
-            for off in steps:
-                q = poly[i] + (px[i], off)
-                me = MplPath(np.vstack([q, q[:1]]), closed=True)
-                if not any(abs(px[i] - px[j]) < far and abs(off - o) < far and me.intersects_path(other, filled=True)
-                           for j, o, other in placed):
-                    break
-            else:
-                break                                            # no room for this marker in this order
-            placed.append((i, off, me))
-            out[i] = off
-        if len(out) == len(xs):
-            score = (max(abs(v) for v in out.values()), sum(abs(v) for v in out.values()))
-            if best is None or score < best[0]:
-                best = (score, out)
-    if best is None:
-        raise AssertionError(f"fig5(b): the markers of a row do not fit within {reach_pt} pt of its centre line")
-    return [best[1][i] for i in range(len(xs))]
-
-
-def draw_receivers(fig, ax, data):
-    ax.set_xscale("function", functions=(_fwd, _inv))
-    ax.set_xlim(X_LO, X_HI)
-    n = len(ERRORS)
-    ax.set_ylim(n - 0.5, -0.5)                                   # first error on top
-    ax.axvspan(X_LO, BAND_DB, facecolor=S.BAND, edgecolor="none", zorder=0.2)
-    ax.set_xticks(X_TICKS)
-    ax.set_xticklabels(S.ticklabels(X_TICKS))
-    ax.xaxis.set_minor_locator(NullLocator())
-    ax.grid(True, axis="x", zorder=0)
-    ax.set_yticks(range(n))
-    ax.set_yticklabels([label for _, label, _ in ERRORS], linespacing=1.0)
-    ax.tick_params(axis="y", length=0, pad=3.5)
-    ax.set_xlabel("Mean loss added (dB, compressed scale)")
-    fig.canvas.draw()
-    pt = 1.0 / (ax.get_window_extent().height / n * 72.0 / fig.dpi)   # one point in row units
-    style = {key: (mk, ms, hue) for key, _, mk, ms, hue, _ in COLLECTIONS}
-    count_at = offset_copy(blended_transform_factory(ax.transAxes, ax.transData), fig=fig, x=COUNT_PT, units="points")
-    counts = []
-    for row, (arm, _, _) in enumerate(ERRORS):
-        d = data[arm]
-        offs = lanes(fig, ax, [v[2] for v in d["vals"]], [style[v[1]][:2] for v in d["vals"]], LANE_GAP_PT,
-                     LANE_REACH_PT)
-        for (_, coll, p, lo, hi), off in zip(d["vals"], offs):
-            mk, ms, hue = style[coll]
-            y = row - off * pt                                   # the y axis points down
-            ax.plot([lo, hi], [y, y], color=_tint(hue, WHISKER_WHITE), lw=0.6, solid_capstyle="butt", zorder=2)
-            ax.plot([p], [y], ls="none", marker=mk, ms=ms, mfc=hue if lo > BAND_DB else "white", mec=hue, mew=MEW,
-                    zorder=4)
-        ax.plot([d["median"]] * 2, [row - MEDIAN_PT * pt, row + MEDIAN_PT * pt], color=S.BLACK, lw=1.2,
-                solid_capstyle="butt", zorder=3)
-        counts.append(ax.text(1.0, row, f"{d['clear']} of 12", transform=count_at, ha="right", va="center",
-                              fontsize=S.FS))
-    head_at = offset_copy(ax.transAxes, fig=fig, x=COUNT_PT, y=3.0, units="points")
-    counts.append(ax.text(1.0, 1.0, COUNT_HEAD, transform=head_at, ha="right", va="bottom", fontsize=S.FS))
-    handles = [Line2D([], [], ls="none", marker=mk, ms=ms, mfc=hue, mec=hue, mew=MEW, label=name)
-               for _, name, mk, ms, hue, _ in COLLECTIONS]
-    handles.append(Line2D([], [], ls="none", marker="o", ms=COLLECTIONS[0][3], mfc="white", mec=S.REF_D, mew=MEW,
-                          label=HOLLOW_NOTE))
-    return handles, counts
-
-
-def receivers_clear(fig, axa, axb, leg, counts, gap_in=0.10, clearance_pt=3.0):
-    """Stop when (b) runs into (a), its legend touches its frame or leaves the figure, or a count is clipped."""
-    fig.canvas.draw()
-    r = fig.canvas.get_renderer()
-    k = fig.dpi
-    if axb.get_tightbbox(r).x0 < axa.get_window_extent(r).x1 + gap_in * k:
-        raise AssertionError("fig5(b): the row labels come too close to (a)")
-    lb, ab = leg.get_window_extent(r), axb.get_window_extent(r)
-    if lb.y0 < ab.y1 + clearance_pt * k / 72.0:
-        raise AssertionError("fig5(b): the legend touches the frame")
-    if lb.x0 < axa.get_window_extent(r).x1 + gap_in * k or lb.x1 > fig.bbox.width or lb.y1 > fig.bbox.height:
-        raise AssertionError("fig5(b): the legend leaves its place")
-    right = {round(t.get_window_extent(r).x1, 3) for t in counts}
-    if len(right) != 1 or max(right) > fig.bbox.width - 0.01 * k:
-        raise AssertionError("fig5(b): the counts are not on one right edge inside the figure")
+            raise AssertionError("fig5(b): a placement marker touches the legend")
 
 
 def fig5():
+    # ------------------------------------------------------------ (a) values
+    knn = [loss(B1, "M1_KNN", "DS7", B) for B in BUDGETS]
+    net = [loss(B1, "LOCAL_TF", "DS7", B) for B in BUDGETS]
+    for lab, vs, q in (("lookup", knn, (2.62, 2.14, 1.84, 1.61, 1.48, 1.15)),
+                       ("network", net, (2.84, 2.19, 1.79, 1.52, 1.37, 1.11))):
+        for B, v, qq in zip(BUDGETS, vs, q):
+            S.check(f"local-only {lab}, {B} sweeps", v[0], qq)
+    probe, rec = loss(A1, "STRONG", "DS7", 0)[0], loss(A1, "PUB", "DS7", 0)[0]
+    rec_fit = loss(B1, "PUB_FIT", "DS7", FIT_SWEEPS)[0]
+    for lab, v, q in (("probe rule", probe, 2.77), ("record, no local sweeps", rec, 1.69),
+                      (f"record with {FIT_SWEEPS} local sweeps", rec_fit, 1.58)):
+        S.check(lab, v, q)
+    assert abs(loss(B1, "PUB_FIT", "DS7", 0)[0] - rec) < 1e-9          # B1's zero-sweep record is A1's PUB
+    loso = loss(B2, "LOSO_KNN", "DS7", 0)[0]
+    S.check("lookup trained on the six other scenes", loso, 1.45)
+    S.check("lookup trained on the six other scenes", loso, 1.448, nd=3)
+    eq = {}
+    for sweeps, ref, q in ((0, "LOCAL_TF", 127), (0, "M1_KNN", 155), (FIT_SWEEPS, "LOCAL_TF", 171),
+                           (FIT_SWEEPS, "M1_KNN", 220)):
+        eq[(sweeps, ref)] = equivalent(ref, sweeps)
+        S.check(f"equivalent local sweeps, record with {sweeps} local sweeps vs {ref}", eq[(sweeps, ref)], q, nd=0)
+    # ------------------------------------------------------------ (b) values
     strong, pub, all11, place, spacing = budget_data()
-    receivers = receivers_data()
+    assert abs(strong[KS.index(4)] - probe) < 1e-9 and abs(pub[KS.index(4)] - rec) < 1e-9
+
     W, H = S.W2, FIG_H
     fig = plt.figure(figsize=(W, H))
     axa = fig.add_axes([A_BOX[0] / W, A_BOX[1] / H, A_BOX[2] / W, A_BOX[3] / H])
-    axb = fig.add_axes([B_LEFT / W, A_BOX[1] / H, B_WIDTH / W, A_BOX[3] / H])
-    light, leg_a = draw_budget(fig, axa, strong, pub, all11, place, spacing)
-    handles, counts = draw_receivers(fig, axb, receivers)
-    leg_b = fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(B_LEGEND_X / W, 1.0 - 0.02 / H), ncol=2,
-                       handlelength=1.0, columnspacing=1.4, borderaxespad=0.0)
-    strip_clear_of_legend(fig, light, leg_a)
-    receivers_clear(fig, axa, axb, leg_b, counts)
-    S.panel_labels(fig, [(axa, "(a) Probe budget, Testbed 1"), (axb, "(b) The same errors on 12 receivers")])
+    axb = fig.add_axes([B_BOX[0] / W, B_BOX[1] / H, B_BOX[2] / W, B_BOX[3] / H])
+    notes = draw_sweeps(axa, knn, net, probe, rec, rec_fit, loso, eq)
+    S.texts_inside(fig, axa, notes, pad_pt=1.5)
+    light, leg = draw_budget(fig, axb, strong, pub, all11, place, spacing)
+    strip_clear_of_legend(fig, light, leg)
+    S.panel_labels(fig, [(axa, "(a) Worth in local full sweeps"), (axb, "(b) Probe budget")])
     S.save(fig, "fig5")
-    return H, receivers
+    return H
 
 
 if __name__ == "__main__":
-    H, receivers = fig5()
-    print(f"fig5: {S.W2:.2f} x {H:.2f} in")
-    for arm, _, _ in ERRORS:
-        d = receivers[arm]
-        print(f"  (b) {arm:13s} median {d['median']:.3f}  min {d['lo']:.3f}  max {d['hi']:.3f}  "
-              f"filled {d['clear']} of 12")
+    print(f"fig5: {S.W2:.2f} x {fig5():.2f} in")
     S.report()

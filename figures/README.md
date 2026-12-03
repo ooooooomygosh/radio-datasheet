@@ -5,9 +5,9 @@ row of a table; a script stops when a row is missing, ambiguous, or differs from
 
 | Script | Shows | Tables read |
 |---|---|---|
-| `fig3.py` | (a) mean loss added by one change to the record at a time; (b) loss added against the size of a gain, pointing or arrival-prior error | `results/A1.csv`, `X04.csv`, `T3.csv`, `T4.csv`, `V42.csv`, `results/earlier/E9.csv` |
-| `fig4.py` | (a) mean loss of four selectors on the seven main, four other and all eleven scenes; (b) worth of the record in local full sweeps | `results/A1.csv`, `B1.csv`, `B2.csv` |
-| `fig5.py` | (a) mean loss against the number of probes on Testbed 1; (b) six bookkeeping errors on 12 receivers of five public collections | `bench/results/X6.csv`, `results/A1.csv`, `X01.csv`, `G1.csv`, `G1_per_receiver_wide.csv`, `results/earlier/E3.csv` |
+| `fig3.py` | (a) mean loss added by one change at a time on Testbed 1; (b) six bookkeeping errors on 12 receivers of five public collections | `results/A1.csv`, `X04.csv`, `T4.csv`, `G1.csv`, `G1_per_receiver_wide.csv`, `results/earlier/E9.csv` |
+| `fig4.py` | (a) mean loss of four selectors on the seven main, four other and all eleven scenes; (b) loss added against the size of a gain, pointing or arrival-prior error | `results/A1.csv`, `B1.csv`, `T3.csv`, `T4.csv`, `V42.csv` |
+| `fig5.py` | (a) worth of the record in local full sweeps; (b) mean loss against the number of probes on Testbed 1 | `results/A1.csv`, `B1.csv`, `B2.csv`, `X01.csv`, `bench/results/X6.csv`, `results/earlier/E3.csv` |
 
 Redraw all three from the repository root:
 

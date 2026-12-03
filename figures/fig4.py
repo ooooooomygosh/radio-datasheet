@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Fig. 4: what a correct record buys (Testbed 1, four evenly spaced probes).
+"""Fig. 4: the response layer on Testbed 1 (four evenly spaced probes): what it buys and how exact it must be.
 
 (a) Mean loss of four selectors on the seven main scenes, the four other scenes and all eleven
     scenes, with 95 percent intervals: the probe rule, the idealized array, the record selector
     with no local sweeps, and the record selector with its noise floor fitted on 20 local sweeps
     per scene.
-(b) Worth of the record in measured sweeps on the seven main scenes: two learners trained on local
-    sweeps only against the number of full sweeps per scene, with four levels as horizontal lines
-    (probe rule; record with no local sweeps; record with 20 local sweeps; a lookup trained on the
-    unit's six other scenes). Open circles mark where the two local-only curves reach the two
-    record levels; the sweep counts are printed on the lines.
+(b) Loss added against the size of an error on the seven main scenes: a gain error per beam, a
+    pointing error per beam (both radio record) and a turned arrival prior (street). Three thin
+    lines repeat bookkeeping errors of Fig. 3(a).
 
-Tables read (K=4, layout anchor, ref_arm blank unless noted):
-  results/A1.csv    (a) mean_loss_db at local_sweeps 0: STRONG, NOM45, PUB on DS7 / NEW4 / ALL11
-  results/B1.csv    (a) PUB_FIT at 20 local sweeps; (b) M1_KNN and LOCAL_TF at 20 to 800 local sweeps,
-                    and equiv_local_sweeps of PUB_FIT against LOCAL_TF and M1_KNN
-  results/B2.csv    (b) LOSO_KNN on DS7 at local_sweeps 0
+Tables read (K=4, layout anchor):
+  results/A1.csv    (a) mean_loss_db at local_sweeps 0: STRONG, NOM45, PUB on DS7 / NEW4 / ALL11;
+                    (b) cost_db of the three bookkeeping errors drawn as lines
+  results/B1.csv    (a) PUB_FIT at 20 local sweeps
+  results/T3.csv    (b) gain error and pointing error per beam, 0.5 to 5
+  results/V42.csv   (b) gain error per beam, 0.05 to 0.25 dB (rows of table seed 11)
+  results/T4.csv    (b) arrival prior turned by 5 to 40 degrees
 
 Run from the repository root:  python3 figures/fig4.py   ->  figures/out/fig4.pdf, fig4.png
 """
@@ -33,10 +33,10 @@ from matplotlib.patches import Patch  # noqa: E402
 
 A1 = "results/A1.csv"
 B1 = "results/B1.csv"
-B2 = "results/B2.csv"
+T3 = "results/T3.csv"
+T4 = "results/T4.csv"
+V42 = "results/V42.csv"
 GROUPS = (("DS7", "Seven main scenes"), ("NEW4", "Four other scenes"), ("ALL11", "All eleven scenes"))
-BUDGETS = (20, 50, 100, 200, 300, 800)
-TICKS_B = (20, 50, 100, 200, 800)          # 300 is drawn but not labelled (keeps the axis clear)
 FIT_SWEEPS = 20
 HATCH = "//////"
 
@@ -47,6 +47,17 @@ SELECTORS = (
     ("PUB", "Record selector, no local sweeps", (1.69, 2.22, 1.88)),
     ("PUB_FIT", "Record selector, noise floor fitted\non 20 local sweeps per scene", (1.58, 1.90, 1.69)),
 )
+
+# (b) curves: expected values on the seven main scenes
+GAIN_FINE = ((0.05, 0.00), (0.1, 0.02), (0.15, 0.06), (0.25, 0.16))                            # V42, table seed 11
+GAIN = ((0.5, 0.48), (1, 1.07), (2, 1.57), (3, 1.81), (5, 2.41))                               # T3
+POINT = ((0.5, 0.09), (1, 0.32), (2, 0.75), (3, 0.99), (5, 1.36))                              # T3
+PRIOR = ((5, 0.12), (10, 0.21), (20, 0.51), (40, 0.67))                                        # T4
+V42_TABLE_SEED = [11]
+# (b) bookkeeping errors drawn as lines: label, arm, expected value on the seven main scenes
+LINES = ((("Index off", "by one"), "PUB_PLUS1", 0.33),
+         (("Beam order", "reversed"), "PUB_REV", 0.90),
+         (("Blocks", "swapped"), "PUB_SWAP16", 1.90))
 
 
 def loss(rel, arm, group, sweeps):
@@ -60,9 +71,11 @@ def selector(arm, group):
     return loss(A1, arm, group, 0)
 
 
-def equivalent(ref, sweeps):
-    return S.val_ok(B1, K=4, layout="anchor", arm="PUB_FIT", ref_arm=ref, scene_group="DS7",
-                    metric="equiv_local_sweeps", local_sweeps=sweeps)[0]
+def cost(rel, arm, ref, group, sweeps=None, optional=False, where=None):
+    keys = dict(K=4, layout="anchor", arm=arm, ref_arm=ref, scene_group=group, metric="cost_db")
+    if sweeps is not None:
+        keys["local_sweeps"] = sweeps
+    return S.val_ok(rel, optional=optional, where=where, **keys)
 
 
 def draw_selectors(ax, bars):
@@ -99,60 +112,76 @@ def draw_selectors(ax, bars):
               borderaxespad=0.4, columnspacing=1.4)
 
 
-def draw_sweeps(ax, knn, net, probe, rec, rec_fit, loso, eq):
+def curves():
+    seed11 = lambda note: note.get("table_seeds") == V42_TABLE_SEED          # noqa: E731
+    gain = []
+    for x, q in GAIN_FINE:
+        v = cost(V42, f"PUB@gain_sigma_db={x:g}", "PUB", "DS7", where=seed11)
+        S.check(f"gain error {x:g} dB (V42, table seed 11)", v[0], q)
+        gain.append((x, *v))
+    for x, q in GAIN:
+        v = cost(T3, f"PUB@gain_sigma_db={x:g}", "PUB", "DS7")
+        S.check(f"gain error {x:g} dB", v[0], q)
+        gain.append((x, *v))
+    for x in (0.5, 1):      # the fine grid joins the T3 curve: the same seed set gives the same T3 rows
+        a = cost(V42, f"PUB@gain_sigma_db={x:g}", "PUB", "DS7", where=seed11)
+        b = cost(T3, f"PUB@gain_sigma_db={x:g}", "PUB", "DS7")
+        assert max(abs(p - q) for p, q in zip(a, b)) < 1e-9, (x, a, b)
+    point = []
+    for x, q in POINT:
+        v = cost(T3, f"PUB@point_sigma_deg={x:g}", "PUB", "DS7")
+        S.check(f"pointing error {x:g} deg", v[0], q)
+        point.append((x, *v))
+    prior = []
+    for x, q in PRIOR:
+        v = cost(T4, f"PUB@prior_rot_deg=-{x:g}", "PUB", "DS7")
+        S.check(f"arrival prior turned {x:g} deg", v[0], q)
+        prior.append((x, *v))
+    return gain, point, prior
+
+
+def draw_tolerance(ax, gain, point, prior, refs):
     ax.set_xscale("log")
+    ax.axhspan(-0.15, 0.15, color=S.BAND, lw=0, zorder=0)
+    ax.axhline(0, color=S.BLACK, lw=0.5, zorder=1)
+    xl, xr = 0.04, 80.0
     notes = []
-    clear = dict(facecolor="white", edgecolor="none", pad=0.6)     # keeps lines and grid out of the labels
-    x_left, x_right = 17.7, 885
-    dashed = (0, (4.0, 1.8))
-    ax.axhline(probe, color=S.REF, lw=1.0, ls=(0, (6, 2, 1.5, 2)), zorder=2)
-    ax.axhline(rec, color=S.RADIO, lw=1.3, zorder=2)
-    ax.axhline(loso, color=S.STREET, lw=1.2, ls=(0, (1.0, 1.4)), zorder=2)
-    t = dict(fontsize=S.FS, linespacing=1.0, zorder=4)
-    notes.append(ax.text(x_right, probe + 0.035, f"Probe rule, {S.num(probe)}", ha="right", va="bottom",
-                         color=S.REF_D, **t))
-    notes.append(ax.text(x_left, rec + 0.03, f"Record, no local\nsweeps, {S.num(rec)}", ha="left", va="bottom",
-                         color=S.RADIO_D, **t))
-    inline = ax.text(x_left, rec_fit, f"Record with {FIT_SWEEPS} local sweeps, {S.num(rec_fit)}", ha="left",
-                     va="center", color=S.RADIO_D, **t)
-    notes.append(inline)
-    notes.append(ax.text(x_left, loso - 0.035, f"Lookup trained on the unit’s\nsix other scenes, {S.num(loso)}",
-                         ha="left", va="top", color=S.STREET_D, **t))
-    st = dict(lw=1.1, ms=4.0, mew=0.7, capsize=1.5, elinewidth=0.6, zorder=5)
-    for vs, lab, mk, ls, mfc in ((knn, "Nearest-neighbor lookup", "o", "-", S.STREET),
-                                 (net, "Network", "s", dashed, "white")):
-        y = [v[0] for v in vs]
-        err = [[v[0] - v[1] for v in vs], [v[2] - v[0] for v in vs]]
-        ax.errorbar(BUDGETS, y, yerr=err, color=S.STREET, marker=mk, ls=ls, mfc=mfc, mec=S.STREET, label=lab, **st)
-    # where the local-only curves reach the two record levels
-    xc = 530
-    for level, sweeps in ((rec, 0), (rec_fit, FIT_SWEEPS)):
-        a, b = eq[(sweeps, "LOCAL_TF")], eq[(sweeps, "M1_KNN")]
-        for x in (a, b):
-            ax.plot(x, level, marker="o", ms=3.2, mfc="white", mec=S.BLACK, mew=0.7, zorder=7, ls="none")
-        notes.append(ax.text(xc, level, f"{a:.0f} / {b:.0f}", ha="center", va="center", fontsize=S.FS,
-                             bbox=clear, zorder=4))
-    notes.append(ax.text(xc, rec + 0.055, "(network / lookup)", ha="center", va="bottom", fontsize=S.FS_SMALL,
-                         zorder=4))
-    ax.set_xlim(17, 950)
-    ax.set_xticks(TICKS_B)
-    ax.set_xticklabels([str(b) for b in TICKS_B])
-    ax.minorticks_off()
-    ax.set_ylim(0.95, 3.05)
-    ax.set_yticks([1.0, 1.5, 2.0, 2.5, 3.0])
-    ax.set_yticklabels(S.ticklabels([1.0, 1.5, 2.0, 2.5, 3.0], nd=1))
+    clear = dict(facecolor="white", edgecolor="none", pad=0.6)        # keeps grid lines out of the labels
+    # bookkeeping errors of Fig. 3(a): thin lines, each named above its left end
+    for lab, v in refs:
+        ax.axhline(v, color=S.RADIO, lw=0.6, zorder=2)
+        head, tail = lab
+        notes.append(ax.text(xl * 1.09, v + 0.045, f"{head}\n{tail}, {S.num(v)}", ha="left", va="bottom",
+                             fontsize=S.FS, color=S.RADIO_D, linespacing=1.0, zorder=3, bbox=clear))
+
+    def curve(pts, **kw):
+        x = [p[0] for p in pts]
+        y = [p[1] for p in pts]
+        err = [[p[1] - p[2] for p in pts], [p[3] - p[1] for p in pts]]
+        ax.errorbar(x, y, yerr=err, elinewidth=0.6, capsize=1.5, capthick=0.6, zorder=5, **kw)
+
+    curve(gain, color=S.RADIO, lw=1.3, ls="-", marker="o", ms=3.8, mfc=S.RADIO, mec=S.RADIO_D, mew=0.6,
+          ecolor=S.RADIO_D)
+    curve(point, color=S.RADIO, lw=1.1, ls=(0, (4.0, 1.8)), marker="s", ms=3.6, mfc="white", mec=S.RADIO_D,
+          mew=0.8, ecolor=S.RADIO_D)
+    curve(prior, color=S.STREET, lw=1.1, ls=(0, (5, 1.5, 1.2, 1.5)), marker="^", ms=4.0, mfc="white",
+          mec=S.STREET, mew=0.8, ecolor=S.STREET_D)
+    # direct labels
+    t = dict(fontsize=S.FS, zorder=8, bbox=clear, linespacing=1.0)
+    notes.append(ax.text(1.22, 1.47, "Gain error per beam (dB)", ha="right", va="center", color=S.RADIO_D, **t))
+    notes.append(ax.text(xr / 1.085, point[-1][1], "Pointing error\nper beam (degrees)", ha="right", va="center",
+                         multialignment="left", color=S.RADIO_D, **t))
+    notes.append(ax.text(xr / 1.085, -0.31, "Arrival prior turned (degrees)", ha="right", va="center",
+                         color=S.STREET_D, **t))
+    ax.set_xlim(xl, xr)
+    ax.set_xticks([0.1, 1, 10])
+    ax.set_xticklabels(["0.1", "1", "10"])
+    ax.set_ylim(-0.46, 2.78)
+    ax.set_yticks([0, 0.5, 1.0, 1.5, 2.0, 2.5])
+    ax.set_yticklabels(S.ticklabels([0, 0.5, 1.0, 1.5, 2.0, 2.5], nd=1))
     ax.grid(True, zorder=0)
-    ax.set_xlabel("Local full sweeps per scene")
-    ax.set_ylabel("Mean loss (dB)")
-    ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.86), title="Trained on local sweeps only",
-              title_fontsize=S.FS, borderaxespad=0.4)
-    # the dashed level starts where its own label ends (the label sits on the line)
-    fig = ax.figure
-    fig.canvas.draw()
-    bb = inline.get_window_extent(fig.canvas.get_renderer())
-    x0 = ax.transData.inverted().transform((bb.x1 + 2.0 * fig.dpi / 72.0, bb.y0))[0]
-    ax.plot([x0, 950], [rec_fit, rec_fit], color=S.RADIO, lw=1.3, ls=dashed, zorder=2, solid_capstyle="butt",
-            dash_capstyle="butt")
+    ax.set_xlabel("Error size (dB for gain, degrees for angles)")
+    ax.set_ylabel("Mean loss added (dB)")
     return notes
 
 
@@ -164,32 +193,22 @@ def fig4():
         for (g, name), v, q in zip(GROUPS, bars[arm], expected):
             S.check(f"{arm} mean loss, {name.lower()}", v[0], q)
     # ------------------------------------------------------------ (b) values
-    knn = [loss(B1, "M1_KNN", "DS7", B) for B in BUDGETS]
-    net = [loss(B1, "LOCAL_TF", "DS7", B) for B in BUDGETS]
-    for lab, vs, q in (("lookup", knn, (2.62, 2.14, 1.84, 1.61, 1.48, 1.15)),
-                       ("network", net, (2.84, 2.19, 1.79, 1.52, 1.37, 1.11))):
-        for B, v, qq in zip(BUDGETS, vs, q):
-            S.check(f"local-only {lab}, {B} sweeps", v[0], qq)
-    probe, rec, rec_fit = bars["STRONG"][0][0], bars["PUB"][0][0], bars["PUB_FIT"][0][0]
-    assert abs(loss(B1, "PUB_FIT", "DS7", 0)[0] - rec) < 1e-9          # B1's zero-sweep record is A1's PUB
-    loso = loss(B2, "LOSO_KNN", "DS7", 0)[0]
-    S.check("lookup trained on the six other scenes", loso, 1.45)
-    S.check("lookup trained on the six other scenes", loso, 1.448, nd=3)
-    eq = {}
-    for sweeps, ref, q in ((0, "LOCAL_TF", 127), (0, "M1_KNN", 155), (FIT_SWEEPS, "LOCAL_TF", 171),
-                           (FIT_SWEEPS, "M1_KNN", 220)):
-        eq[(sweeps, ref)] = equivalent(ref, sweeps)
-        S.check(f"equivalent local sweeps, record with {sweeps} local sweeps vs {ref}", eq[(sweeps, ref)], q, nd=0)
+    gain, point, prior = curves()
+    refs = []
+    for lab, arm, q in LINES:
+        v = cost(A1, arm, "PUB", "DS7", 0)[0]
+        S.check(" ".join(lab), v, q)
+        refs.append((lab, v))
 
     W, H = S.W2, 2.60
     fig = plt.figure(figsize=(W, H))
     axa = fig.add_axes([0.36 / W, 0.50 / H, 3.20 / W, 2.05 / H])
-    axb = fig.add_axes([4.06 / W, 0.50 / H, 3.02 / W, 2.05 / H])
+    axb = fig.add_axes([4.41 / W, 0.50 / H, 2.69 / W, 2.05 / H])
     draw_selectors(axa, bars)
-    notes = draw_sweeps(axb, knn, net, probe, rec, rec_fit, loso, eq)
-    S.texts_inside(fig, axb, notes, pad_pt=1.5)
+    notes = draw_tolerance(axb, gain, point, prior, refs)
+    S.texts_inside(fig, axb, notes, pad_pt=2.0)
     S.panel_labels(fig, [(axa, "(a) Selectors on the two scene groups"),
-                         (axb, "(b) Worth in local full sweeps")])
+                         (axb, "(b) Loss added against the size of an error")])
     S.save(fig, "fig4")
     return H
 
