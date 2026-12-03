@@ -190,4 +190,4 @@ The six files in [`../bench/results/`](../bench/results/) are older aggregate ta
 
 ## DERIVED.json
 
-`DERIVED.json` is a flat object of 486 named values that summarize or combine rows. Each entry has `value`, `lo`, `hi`, a `status`, and pointers to its source in `rows` and, for most entries, in `csv_lines` (file and line, with the header as line 1). Pointers written `results/NAME.csv` or `results_extra/NAME.csv` both refer to `NAME.csv` in this folder. Eighteen entries (keys starting `p0_`, `q1_`, `x12_`, `z1_`, and three `s4_new4_` keys) point to files that are not in this repository; their value is in the entry itself. `status` is `ok`, `gate_failed` (a threshold set for that quantity before the run was not met), or `blocked` (not computed).
+`DERIVED.json` holds six named values that combine rows and are cited by key in `NUMBERS.md`: the peak levels of the two edge beams in the published response file, the smallest and largest gain when one generator or lookup setting is changed at a time, and the per-beam gain errors at which nine tenths and half of the gain remain. Each entry has `value`, `lo`, `hi`, and pointers to its source rows.

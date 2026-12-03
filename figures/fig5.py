@@ -400,7 +400,7 @@ def draw_receivers(fig, ax, data):
     ax.set_yticks(range(n))
     ax.set_yticklabels([label for _, label, _ in ERRORS], linespacing=1.0)
     ax.tick_params(axis="y", length=0, pad=3.5)
-    ax.set_xlabel("Mean loss added (dB)")
+    ax.set_xlabel("Mean loss added (dB, compressed scale)")
     fig.canvas.draw()
     pt = 1.0 / (ax.get_window_extent().height / n * 72.0 / fig.dpi)   # one point in row units
     style = {key: (mk, ms, hue) for key, _, mk, ms, hue, _ in COLLECTIONS}
